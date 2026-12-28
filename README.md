@@ -44,6 +44,10 @@ You're welcome to share, copy and change the template and the prompt. Keep this 
 
 The full terms are in the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The credit doesn't mean that the creator endorses your version.
 
+## Support
+
+If this saved you some time, you can [buy Jeff a coffee](https://buymeacoffee.com/asianguy.based). The template and the prompt stay free either way.
+
 ## Please read
 
 This is unofficial. It isn't made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. The creator's rank and branch are for credit only and don't imply endorsement by the U.S. Army or the Department of Defense. It's informational only, not legal, medical or financial advice. Pay and ratings are estimates, so trust your award letter. An accredited VSO can check what applies to you for free: [find one on VA.gov](https://www.va.gov/get-help-from-accredited-representative/find-rep/).
