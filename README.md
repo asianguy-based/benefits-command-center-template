@@ -1,5 +1,7 @@
 # Benefits Command Center
 
+Created by **Jeffrey McConnell, SFC (Retired), US Army**
+
 A free, unofficial dashboard for keeping a veteran's VA benefits, family information and key dates in one place. It's a single HTML file that runs in your browser. No account, no install, and nothing you type is sent anywhere.
 
 ![Sample dashboard with placeholder values](benefits-dashboard-sample.png)
@@ -32,6 +34,16 @@ Dashboard, rating simulator, SMC planner, action tracker, meds and secondary con
 
 VA rates are the ones effective December 1, 2026, compared with VA.gov on December 27, 2026. They change every December, and Chapter 35 changes every October. To update them, edit the `RATES` block near the top of the script in the template.
 
+## Share it, with credit
+
+You're welcome to share, copy and change the template and the prompt. Keep this credit with them, and say if you changed something:
+
+> Benefits Command Center by Jeffrey McConnell, SFC (Retired), US Army
+> https://github.com/asianguy-based/benefits-command-center-template
+> Licensed under CC BY 4.0
+
+The full terms are in the [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). The credit doesn't mean that the creator endorses your version.
+
 ## Please read
 
-This is unofficial. It isn't made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. It's informational only, not legal, medical or financial advice. Pay and ratings are estimates, so trust your award letter. An accredited VSO can check what applies to you for free: [find one on VA.gov](https://www.va.gov/get-help-from-accredited-representative/find-rep/).
+This is unofficial. It isn't made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. The creator's rank and branch are for credit only and don't imply endorsement by the U.S. Army or the Department of Defense. It's informational only, not legal, medical or financial advice. Pay and ratings are estimates, so trust your award letter. An accredited VSO can check what applies to you for free: [find one on VA.gov](https://www.va.gov/get-help-from-accredited-representative/find-rep/).

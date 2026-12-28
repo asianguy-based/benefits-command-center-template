@@ -1,3 +1,7 @@
+Benefits Command Center prompt, created by Jeffrey McConnell, SFC (Retired), US Army
+https://github.com/asianguy-based/benefits-command-center-template
+Free to share and change with credit (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Keep these lines when you share it.
+
 Build me a personal VA benefits dashboard as ONE self-contained HTML file I can save and open in any browser.
 
 BEFORE YOU BUILD
@@ -45,6 +49,7 @@ HOW IT WORKS
 
 ON THE PAGE
 Say it is unofficial, not affiliated with the Department of Veterans Affairs, and informational only, not legal, medical or financial advice. Point to an accredited VSO for specifics (their help with claims is free).
+Put this credit in the page footer and in a comment at the top of the code: "Based on the Benefits Command Center prompt by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0. https://github.com/asianguy-based/benefits-command-center-template"
 
 WHEN YOU'RE DONE
 Give me the complete file, not pieces. Then list the rates you used with links, what you left blank, and anything you weren't sure of.
