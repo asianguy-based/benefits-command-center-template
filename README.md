@@ -1,0 +1,37 @@
+# Benefits Command Center
+
+A free, unofficial dashboard for keeping a veteran's VA benefits, family information and key dates in one place. It's a single HTML file that runs in your browser. No account, no install, and nothing you type is sent anywhere.
+
+![Sample dashboard with placeholder values](benefits-dashboard-sample.png)
+
+*An early sample with placeholder values. The template looks a little different.*
+
+## Pick one
+
+**Use the blank template**
+1. Open [benefits-dashboard-template.html](benefits-dashboard-template.html) and press the download button.
+2. Open the downloaded file in a desktop browser.
+3. Fill in the My Info tab. Everything else updates from it.
+
+**Have an AI build your own**
+1. Copy everything in [benefits-dashboard-prompt.txt](benefits-dashboard-prompt.txt).
+2. Paste it into an AI chat and answer its questions.
+3. Your answers will be inside the file it makes, so don't share that file.
+
+## What's in it
+
+Dashboard, rating simulator, SMC planner, action tracker, meds and secondary conditions, benefits and programs, a page for your family, milestones and a glossary.
+
+## Keep it private
+
+- Never enter a Social Security number, VA file number, bank details or passwords.
+- Your entries save in your browser. Export a backup now and then, and keep it somewhere private, because it's plain text.
+- Don't post your filled-in dashboard or a backup file here, including in an issue.
+
+## Rates
+
+VA rates are the ones effective December 1, 2026, compared with VA.gov on December 27, 2026. They change every December, and Chapter 35 changes every October. To update them, edit the `RATES` block near the top of the script in the template.
+
+## Please read
+
+This is unofficial. It isn't made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. It's informational only, not legal, medical or financial advice. Pay and ratings are estimates, so trust your award letter. An accredited VSO can check what applies to you for free: [find one on VA.gov](https://www.va.gov/get-help-from-accredited-representative/find-rep/).

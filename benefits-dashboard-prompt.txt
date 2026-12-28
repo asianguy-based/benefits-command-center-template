@@ -1,0 +1,50 @@
+Build me a personal VA benefits dashboard as ONE self-contained HTML file I can save and open in any browser.
+
+BEFORE YOU BUILD
+Ask me these in one short message, tell me I can skip any of them, and wait for my answers:
+- My rated conditions: rating %, left or right side, and body area
+- My combined rating, whether my letter says Permanent and Total (P&T), and since when
+- Spouse, children, dependent parents: first names or initials, birthdays if I want age reminders, and which children are in school
+- My state, and whether I'm a military retiree
+- Family health coverage (TRICARE, CHAMPVA, other) and my monthly VA amount if I know it
+Tell me NOT to give you a Social Security number, VA file number, bank or card details, or passwords. If I paste one, don't use it, and tell me to remove it.
+
+FACTS
+- Look up current rates on VA.gov (disability compensation, SMC, DIC, Chapter 35). Show the effective date and a link for each. Most change every December 1. Chapter 35 changes every October 1.
+- If you can't open VA.gov, ask me to paste the tables. Never guess or use remembered rates. Leave a labeled blank instead.
+- Put every rate in one commented block at the top of the script so I can update it each year.
+- Combined rating: sort high to low, apply each rating to what's left, round to a whole number at each step, then round once at the end to the nearest 10 (38 CFR 4.25). If both arms or both legs have ratings of 10% or more, combine those first and add 10% of that value (the bilateral factor, 38 CFR 4.26). If both pairs qualify, combine all of them first. If leaving the factor out gives a higher total, leave it out. Check: 50 and 30 give 65, so 70%. 60, 20, and 10 on each leg give 74, so 70%.
+- A child can't be paid Chapter 35 and also bring in the school-child add-on (VA Form 21-674). It's a choice, and starting school on Chapter 35 is final (38 CFR 21.3023). Say so wherever either one appears.
+- Work out my pay from the rating on my letter. If I didn't give one, use the calculated rating and call it an estimate. A monthly amount from my letter beats both.
+- Check program rules, form numbers and phone numbers on official sites too. List any you couldn't check.
+- If I skipped something, use a clear placeholder or a value marked "Example". Never make up my details.
+
+TABS
+1. Dashboard: combined rating dial, monthly total, P&T status, household, health coverage, my VSO, one thing worth asking about, and the next key date
+2. Rating Simulator: change any rating and see the new combined rating. Never overwrites my real ratings
+3. SMC Planner: SMC-S check (one condition at 100%, or TDIU based on one condition, plus others in a different body area that reach 60%; mention that being permanently housebound is another way in), SMC-K checklist, and projected pay
+4. Action Tracker: to-dos with priority, reason, form number, status and notes. I can add and remove items
+5. Meds & Secondary: medicines, what each is for, and side effects to raise with my doctor. Don't tell me I have a condition
+6. Benefits & Programs: federal programs with who qualifies, plus a section for my state
+7. For My Family: first steps and phone numbers if I die, what survivors may receive, where papers are kept, contacts
+8. Milestones: a timeline counted from today: children turning 18, 21 and 23, spouse turning 55 and 65, ten years at 100%, the December rate change, a yearly review on January 15, and dates I add. Done boxes and notes
+9. Glossary: plain-English terms
+
+Add a "My Info" tab after the Dashboard where I can edit my ratings, family, dates, contacts and pay without touching code.
+
+LOOK
+Navy (#14202e) header and tab bar, brass (#b08d3f) accents, white cards on pale gray-blue (#eef1f6). Serif headings, clean sans-serif body, monospace numbers. The dial is a brass ring. The tabs scroll sideways on a phone. Plain words, readable contrast, works with a keyboard. No seals, eagles, agency logos or anything that looks like an official government page.
+
+HOW IT WORKS
+- Plain HTML, CSS and JavaScript in one file. No libraries, web fonts, trackers or network requests. Works offline.
+- Save to localStorage as I type, with a unique key prefix. If saving is blocked, keep working and tell me.
+- Export everything to a dated JSON file, and import it back. Check an imported file before using it. Remind me the backup is plain text and private.
+- My answers will be inside the file you build, so tell me not to share that file. Add an "Erase everything" button that leaves the page blank and doesn't bring my answers back.
+- Treat everything I type as text, never as HTML.
+- If an entry looks like an SSN or account number, don't save it. Keep the last safe value and tell me why.
+
+ON THE PAGE
+Say it is unofficial, not affiliated with the Department of Veterans Affairs, and informational only, not legal, medical or financial advice. Point to an accredited VSO for specifics (their help with claims is free).
+
+WHEN YOU'RE DONE
+Give me the complete file, not pieces. Then list the rates you used with links, what you left blank, and anything you weren't sure of.
