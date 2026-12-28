@@ -177,7 +177,7 @@
       </ul>
     </details>
     <div class="grid cols-3">
-      <section class="card"><div class="dialwrap" style="justify-content:center;height:100%"><div class="dial" id="dDial"><div class="inner"><b id="dPct"></b><span>Combined</span></div></div></div></section>
+      <section class="card"><div class="dialwrap" style="justify-content:center;align-content:center;flex-direction:column;gap:10px;height:100%"><div class="dial" id="dDial"><div class="inner"><b id="dPct"></b><span>Combined</span></div></div><div class="note" id="dRound"></div></div></section>
       <section class="card">
         <div class="k">Monthly benefit income</div>
         <div class="big green" id="dPay"></div>
@@ -264,12 +264,12 @@
         <div class="row"><button class="btn ghost" data-act="sim-reset">Reset</button></div></section>
       <section class="card"><h3>Result</h3>
         <div class="dialwrap" style="margin:14px 0"><div class="dial" id="sDial"><div class="inner"><b id="sPct"></b><span>What if</span></div></div>
-          <div><div class="note">Now</div><div class="big" id="sNow"></div><div class="note" style="margin-top:8px">Before rounding</div><div id="sExact" style="font-family:var(--mono)"></div></div></div>
+          <div><div class="note">Now</div><div class="big" id="sNow"></div><div class="note" style="margin-top:8px">VA rounding, what if</div><div id="sExact" style="font-family:var(--mono)"></div></div></div>
         <table><tr><td>Estimated VA pay now</td><td class="num" id="sPayNow"></td></tr><tr><td><b>Estimated VA pay, what if</b></td><td class="num" id="sPayNew"></td></tr></table>
         <div class="callout" id="sNote"></div>
       </section>
     </div>
-    <details><summary>How the math works</summary><p class="note">Ratings don't add up like normal numbers. VA starts with the highest and applies each next one to what is left, then rounds once at the end to the nearest 10% (38 CFR 4.25). So 50% and 30% make 65%, which rounds to 70%. When both arms or both legs have a rating of 10% or more, a small bilateral factor is added first (38 CFR 4.26). This page does both. VA's own calculation decides.</p></details>
+    <details><summary>How the math works</summary><p class="note">Ratings don't add up like normal numbers. VA starts with the highest and applies each next one to what is left, then rounds once at the end to the nearest 10% (38 CFR 4.25). Totals ending in 1 to 4 round down, and 5 to 9 round up. So 48% pays as 50%, but 44% pays as 40%. When both arms or both legs have a rating of 10% or more, a small bilateral factor is added first (38 CFR 4.26). This page does both. VA's own calculation decides.</p></details>
   </div>
 
   <!-- SMC PLANNER -->
@@ -366,11 +366,17 @@
   <div class="view" id="v-family">
     <div class="lead">For My Family</div>
     <p class="note">If something happens to the veteran, start here.</p>
+    <section class="card" style="border-color:var(--brass)"><h3>File for DIC within one year</h3>
+      <p style="font-size:14px;margin:8px 0">DIC is the monthly survivor payment. If VA gets the claim (VA Form 21P-534EZ) within one year of the death, pay can go back to the first day of the month the veteran died. After one year, it starts from the date VA gets the claim, and the earlier months are lost.</p>
+      <label class="fld" style="max-width:280px">Date of death, only if it's needed<input class="fill" type="date" data-bind="contacts.passed"></label>
+      <div class="callout" id="dicClock" role="status"></div>
+      <p class="note">Source: <a href="https://www.va.gov/disability/effective-date/" target="_blank" rel="noopener noreferrer">effective dates on VA.gov</a>. Survivors who never filed can still apply after a year.</p>
+    </section>
     <section class="card"><h3>First steps</h3><ol class="steps">
       <li><b>Call VA</b> at 1-800-827-1000 to report the death and ask about survivor and burial benefits.</li>
       <li><b>If retired from the military, call DFAS</b> at 1-800-321-1080. Retired pay stops, and any SBP payment to the spouse starts with them.</li>
       <li><b>Call Social Security</b> at 1-800-772-1213 about survivor benefits.</li>
-      <li><b>Contact the VSO</b><span id="fVso"></span> about filing VA Form 21P-534EZ for DIC, the monthly survivor payment.</li>
+      <li><b>Contact the VSO</b><span id="fVso"></span> about filing VA Form 21P-534EZ for DIC. The one-year clock is above.</li>
       <li><b>Gather papers:</b> DD-214, marriage and birth certificates, VA letters and retirement papers.</li>
     </ol>
     <p class="note">Payments that arrive after a death usually have to be returned, so leave that money alone.</p></section>
@@ -575,7 +581,7 @@ function blank(){
   return {profile:{title:"",vso:"",rating:"",since:"",retired:"",health:"",pt:false,vaPay:"",parents:"0"},
     spouse:{on:false,name:"",dob:""}, kids:[], conditions:[], pay:[], meds:[],
     tracker:{state:{},removed:[],custom:[]}, state:{office:"",county:"",tax:"",edu:"",other:"",health:""},
-    contacts:{vso:"",other:"",papers:"",logins:"",sbp:"",reviewed:"",notes:""},
+    contacts:{vso:"",other:"",papers:"",logins:"",sbp:"",reviewed:"",passed:"",notes:""},
     smcK:[], ms:{state:{},custom:[]}};
 }
 function txt(v,max){ v = typeof v==="string"||typeof v==="number" ? String(v).slice(0,max||160) : ""; return looksLikeId(v)?"":v; }
@@ -598,7 +604,7 @@ function clean(d){
   s.tracker.removed=(Array.isArray(t.removed)?t.removed:[]).filter(function(x){ return STARTERS.some(function(r){ return r[0]===x; }); });
   s.tracker.custom=rows(t.custom,function(k){ return {id:safeId(k.id), pri:oneOf(k.pri,["High","Med","Low"],"Med"), title:txt(k.title,120), where:txt(k.where,120)}; });
   Object.keys(s.state).forEach(function(k){ s.state[k]=txt(st[k],600); });
-  Object.keys(s.contacts).forEach(function(k){ s.contacts[k]= k==="reviewed" ? day(c[k]) : txt(c[k],k==="notes"?1500:160); });
+  Object.keys(s.contacts).forEach(function(k){ s.contacts[k]= k==="reviewed"||k==="passed" ? day(c[k]) : txt(c[k],k==="notes"?1500:160); });
   s.smcK=(Array.isArray(d.smcK)?d.smcK:[]).filter(function(i){ return Number.isInteger(i)&&i>=0&&i<SMCK.length; });
   if(m.state&&typeof m.state==="object") Object.keys(m.state).slice(0,300).forEach(function(k){ var v=m.state[k]||{}; if(safeId(k)===k) s.ms.state[k]={done:v.done===true, doneFor:day(v.doneFor), note:txt(v.note,300)}; });
   s.ms.custom=rows(m.custom,function(k){ return {id:safeId(k.id), title:txt(k.title,120), todo:txt(k.todo,300), date:day(k.date), yearly:k.yearly===true}; }).filter(function(k){ return k.date&&k.title; });
@@ -634,6 +640,8 @@ function combined(list){
   if(pair.length){ var b=combineList(pct(pair)); b=Math.min(100,Math.round(b*1.1+1e-9)); exact=Math.max(plain,combineList(pct(rest).concat(b))); }
   return {exact:exact, rounded:Math.min(100,Math.round(exact/10+1e-9)*10), bilateral:pair.length>0};
 }
+/* For example: 48% rounds up to 50% */
+function rounding(c){ return c.exact===c.rounded?c.exact+"%, no rounding needed":c.exact+"% rounds "+(c.rounded>c.exact?"up":"down")+" to "+c.rounded+"%"; }
 function currentRating(){ return S.profile.rating!=="" ? +S.profile.rating : S.conditions.length ? combined(S.conditions).rounded : null; }
 function household(){
   var f={minor:0,school:0}; S.kids.forEach(function(k){ if(k.status==="minor"||k.status==="helpless") f.minor++; else if(k.status==="school") f.school++; });
@@ -657,6 +665,8 @@ function smcS(tdiuId){
 }
 
 /* ---------- Milestones ---------- */
+/* One year from the date of death, or null when no date (or a future one) is entered */
+function dicDeadline(){ var p=S.contacts.passed; return p&&days(parseYMD(p))<=0?plusYears(p,1):null; }
 function milestones(){
   var out=[], t=today(), h=S.profile.health;
   function add(id,date,title,todo,keepUntil){ if(!date) return; if(days(date)<-365 && !(keepUntil&&days(keepUntil)>0)) return; out.push({id:id,date:date,title:title,todo:todo}); }
@@ -668,6 +678,7 @@ function milestones(){
     if(S.spouse.on) add("m-8yr",plusYears(S.profile.since,8),"Eight years rated totally disabled","If the veteran dies after eight full years rated totally disabled and married to the same spouse, DIC pays the spouse an extra "+money(RATES.dicEightYear)+" a month at current rates.");
     add("m-10yr",plusYears(S.profile.since,10),"Ten years rated totally disabled","From here, survivors can qualify for DIC whatever the cause of death. Nothing to file now. Make sure the family knows.");
   }
+  if(dicDeadline()) add("m-dic",dicDeadline(),"Last day to file for DIC with full back pay","VA needs the claim (VA Form 21P-534EZ) by this date to pay back to the month of the death. Don't wait for the last week.");
   S.kids.forEach(function(k){
     if(!k.dob) return; var n=k.name||"Child", hl=k.status==="helpless", d23=plusYears(k.dob,23);
     if(hl){ add("m-"+k.id+"-18",plusYears(k.dob,18),n+" turns 18","Confirm VA has approved "+n+" as permanently disabled before 18, so benefits continue."); return; }
@@ -707,7 +718,7 @@ var sim={};
 function drawSim(){ $("simRows").innerHTML=S.conditions.map(function(c){ return '<tr><td>'+esc(c.name||"Unnamed condition")+'</td><td style="font-family:var(--mono)">'+c.pct+'%</td><td><select data-sim="'+esc(c.id)+'" aria-label="What-if rating">'+pctOpts(c.id in sim?sim[c.id]:c.pct)+'</select></td></tr>'; }).join("")||none(3,"Add conditions on My Info first."); updateSim(); }
 function updateSim(){
   var now=S.conditions.length?combined(S.conditions):null, nw=now&&combined(S.conditions.map(function(c){ return {pct:c.id in sim?sim[c.id]:c.pct, side:c.side}; }));
-  $("sDial").style.setProperty("--p",nw?nw.rounded:0); $("sPct").textContent=nw?nw.rounded+"%":"—"; $("sNow").textContent=now?now.rounded+"%":"—"; $("sExact").textContent=nw?nw.exact+"%":"—";
+  $("sDial").style.setProperty("--p",nw?nw.rounded:0); $("sPct").textContent=nw?nw.rounded+"%":"—"; $("sNow").textContent=now?now.rounded+"%":"—"; $("sExact").textContent=nw?rounding(nw):"—";
   $("sPayNow").textContent=now?money(estimate(now.rounded)):"—"; $("sPayNew").textContent=nw?money(estimate(nw.rounded)):"—";
   $("sNote").textContent=!nw?"Your ratings will show here.":nw.rounded===now.rounded?"No change to the combined rating.":(nw.rounded>now.rounded?"Up":"Down")+" from "+now.rounded+"% to "+nw.rounded+"%."+(nw.bilateral?" Includes the bilateral factor.":"");
 }
@@ -755,7 +766,7 @@ function refresh(){
   var place=p.title||"Blank template. Start on My Info.";
   $("hdrSub").textContent=place;
   $("hdrChips").innerHTML='<div class="chip">Combined <b>'+(r===null?dash:r+"%")+'</b>'+(p.pt?" P&amp;T":"")+'</div><div class="chip">Monthly <b>'+(known?money(va+extra):dash)+'</b></div>';
-  $("dDial").style.setProperty("--p",r||0); $("dPct").textContent=r===null?dash:r+"%";
+  $("dDial").style.setProperty("--p",r||0); $("dPct").textContent=r===null?dash:r+"%"; $("dRound").textContent=p.rating!==""?"From your award letter":S.conditions.length?rounding(combined(S.conditions)):"";
   $("dPay").textContent=known?money(va+extra):dash;
   $("dPayNote").textContent=!known?"Shows once you add ratings.":"VA "+money(va)+(num(p.vaPay)?" (from your letter)":" (estimate)")+S.pay.filter(function(x){ return num(x.amt); }).map(function(x){ return " + "+(x.name||"Other")+" "+money(num(x.amt)); }).join("");
   $("dStatus").innerHTML=(p.pt?'<span class="badge yes">Permanent and Total</span>':'<span class="badge">'+(r===null?"Not set":"Not marked P&amp;T")+'</span>')+(p.since?' <span class="note">since '+fmt(parseYMD(p.since))+'</span>':'');
@@ -763,7 +774,7 @@ function refresh(){
   $("dHouse").textContent=h.join(", ")||dash; $("dHealth").textContent={"":dash,tricare:"TRICARE",champva:"CHAMPVA",other:"Other"}[p.health]; $("dVso").textContent=p.vso||dash; $("fVso").textContent=p.vso?" ("+p.vso+")":"";
   $("dMove").innerHTML=topMove();
   $("estPay").textContent=r===null?dash:money(estimate(r));
-  if(S.conditions.length){ var c=combined(S.conditions); $("condSum").textContent="These combine to "+c.exact+"%, which rounds to "+c.rounded+"%."+(p.rating!==""&&+p.rating!==c.rounded?" Your letter says "+p.rating+"%, so check the ratings and sides. The page is using your letter.":""); } else $("condSum").textContent="";
+  if(S.conditions.length){ var c=combined(S.conditions); $("condSum").textContent="Combined: "+rounding(c)+"."+(p.rating!==""&&+p.rating!==c.rounded?" Your letter says "+p.rating+"%, so check the ratings and sides. The page is using your letter.":""); } else $("condSum").textContent="";
   $("kidWarn").textContent=S.kids.filter(function(k){ return k.dob&&((k.status==="minor"&&age(k.dob)>=18)||(k.status==="school"&&(age(k.dob)<18||age(k.dob)>=23))); }).map(function(k){ return (k.name||"A child")+" is "+age(k.dob)+", so check the \"On the award as\" choice."; }).join(" ");
   drawSmc(); drawSurvivors(); summary();
 }
@@ -779,9 +790,12 @@ function drawSmc(){
 }
 
 function drawSurvivors(){
+  var dl=dicDeadline(), left=dl?days(dl):0;
+  $("dicClock").className="callout"+(dl?(left<0?" red":left<=90?" amber":" green"):"");
+  $("dicClock").textContent=!dl?(S.contacts.passed?"That date is in the future, so check it.":"The clock starts when a date is entered. Until then, this is here so the family knows about it."):left<0?"The one-year mark was "+fmt(dl)+". File as soon as you can, because DIC now starts from the date VA gets the claim.":"File by "+fmt(dl)+" ("+(left<60?countdown(left):countdown(left)+", "+left+" days")+") to keep the full back pay.";
   var minors=S.kids.filter(function(k){ return k.status==="minor"; }).length, d=RATES.dic+minors*RATES.dicChild, first=minors?RATES.dicFirstTwoYears:0, ten=S.profile.since?plusYears(S.profile.since,10):null;
   var R=[
-    ["DIC","Tax-free monthly pay to a surviving spouse: "+money(RATES.dic)+", plus "+money(RATES.dicChild)+" for each child under 18."+(S.spouse.on?" With the family entered here, about "+money(d+first)+" a month"+(first?" for the first two years, then "+money(d):"")+".":""),"For a service-connected death. Also payable for any cause after ten years rated totally disabled"+(ten?", which here is "+fmt(ten):"")+"."],
+    ["DIC","Tax-free monthly pay to a surviving spouse: "+money(RATES.dic)+", plus "+money(RATES.dicChild)+" for each child under 18."+(S.spouse.on?" With the family entered here, about "+money(d+first)+" a month"+(first?" for the first two years, then "+money(d):"")+".":""),"File within one year of the death to keep the full back pay. For a service-connected death. Also payable for any cause after ten years rated totally disabled"+(ten?", which here is "+fmt(ten):"")+"."],
     ["SBP","Part of the military retired pay, if the retiree chose it.","Since 2023 a spouse can receive full SBP and full DIC together. DFAS can confirm the election."],
     ["Health coverage",S.profile.health==="tricare"?"TRICARE can continue for a retiree's survivors.":S.profile.health==="champva"?"CHAMPVA can continue for eligible survivors.":"TRICARE or CHAMPVA may be available, depending on service.","Report the change so cards stay valid."],
     ["Chapter 35","Education money for the spouse and children.","About "+money(RATES.dea)+" a month for full-time college. A child gives up their own DIC when starting it. A spouse doesn't."],

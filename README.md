@@ -24,6 +24,14 @@ A free, unofficial dashboard for keeping a veteran's VA benefits, family informa
 
 Dashboard, rating simulator, SMC planner, action tracker, meds and secondary conditions, benefits and programs, a page for your family, milestones and a glossary.
 
+## What's new
+
+**December 28, 2026**, both suggested by readers on Reddit:
+- The family page has a one-year clock for filing a DIC claim, so survivors don't lose back pay.
+- Ratings show the total before and after VA rounding, like "48% rounds up to 50%". The math was already rounding, but it wasn't easy to see.
+
+Already using an older copy? Export a backup from it, download the new template, and import the backup there.
+
 ## Keep it private
 
 - Never enter a Social Security number, VA file number, bank details or passwords.

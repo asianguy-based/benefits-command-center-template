@@ -18,6 +18,7 @@ FACTS
 - If you can't open VA.gov, ask me to paste the tables. Never guess or use remembered rates. Leave a labeled blank instead.
 - Put every rate in one commented block at the top of the script so I can update it each year.
 - Combined rating: sort high to low, apply each rating to what's left, round to a whole number at each step, then round once at the end to the nearest 10 (38 CFR 4.25). If both arms or both legs have ratings of 10% or more, combine those first and add 10% of that value (the bilateral factor, 38 CFR 4.26). If both pairs qualify, combine all of them first. If leaving the factor out gives a higher total, leave it out. Check: 50 and 30 give 65, so 70%. 60, 20, and 10 on each leg give 74, so 70%.
+- Always show the total before and after rounding, like "48% rounds up to 50%" or "44% rounds down to 40%".
 - A child can't be paid Chapter 35 and also bring in the school-child add-on (VA Form 21-674). It's a choice, and starting school on Chapter 35 is final (38 CFR 21.3023). Say so wherever either one appears.
 - Work out my pay from the rating on my letter. If I didn't give one, use the calculated rating and call it an estimate. A monthly amount from my letter beats both.
 - Check program rules, form numbers and phone numbers on official sites too. List any you couldn't check.
@@ -30,7 +31,7 @@ TABS
 4. Action Tracker: to-dos with priority, reason, form number, status and notes. I can add and remove items
 5. Meds & Secondary: medicines, what each is for, and side effects to raise with my doctor. Don't tell me I have a condition
 6. Benefits & Programs: federal programs with who qualifies, plus a section for my state
-7. For My Family: first steps and phone numbers if I die, what survivors may receive, where papers are kept, contacts
+7. For My Family: first steps and phone numbers if I die, what survivors may receive, where papers are kept, contacts. Put a one-year DIC clock at the top: if VA gets the claim within one year of the death, pay can go back to the first of that month, and after that it starts when VA gets the claim. An optional date of death starts a countdown. Check this at va.gov/disability/effective-date
 8. Milestones: a timeline counted from today: children turning 18, 21 and 23, spouse turning 55 and 65, ten years at 100%, the December rate change, a yearly review on January 15, and dates I add. Done boxes and notes
 9. Glossary: plain-English terms
 
