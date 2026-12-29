@@ -26,6 +26,9 @@ Dashboard, rating simulator, SMC planner, action tracker, meds and secondary con
 
 ## What's new
 
+**December 29, 2026**
+- The VA figures and their **Update VA figures** button are now inside **New to this? Read me first** on the Dashboard, and the footer is simpler.
+
 **December 28, 2026**
 - The Dashboard has an **Update VA figures** button. It refreshes every rate on the page at once: disability pay, dependents, SMC, DIC and Chapter 35. If the rates are more than a year old, a reminder shows at the top of every tab.
 - The next two were suggested by readers on Reddit.
@@ -42,7 +45,7 @@ Already using an older copy? Export a backup from it, download the new template,
 
 ## Rates
 
-VA pay rates change every December 1, and Chapter 35 changes every October 1. Press **Update VA figures** on the Dashboard to get the latest ones.
+VA pay rates change every December 1, and Chapter 35 changes every October 1. On the Dashboard, open **New to this? Read me first** and press **Update VA figures** to get the latest ones.
 
 - The button downloads [rates.json](rates.json) from this page, because VA.gov doesn't let other pages read its tables directly. It sends nothing you typed and doesn't change your entries.
 - A daily job here compares that file with VA.gov and saves new rates when VA posts them. If something on VA's pages looks off, it changes nothing and flags it for a person. The file shows when it was last compared.

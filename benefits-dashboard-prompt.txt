@@ -26,7 +26,7 @@ FACTS
 - If I skipped something, use a clear placeholder or a value marked "Example". Never make up my details.
 
 TABS
-1. Dashboard: combined rating dial, monthly total, P&T status, household, health coverage, my VSO, one thing worth asking about, the next key date, and the "Update VA figures" button with the date the figures took effect
+1. Dashboard: combined rating dial, monthly total, P&T status, household, health coverage, my VSO, one thing worth asking about, and the next key date. At the top, a fold-out section called "New to this? Read me first" with what each tab is for, then a boxed "VA figures on this page" with the dates they took effect and the "Update VA figures" button. It starts open until I've added my info
 2. Rating Simulator: change any rating and see the new combined rating. Never overwrites my real ratings
 3. SMC Planner: SMC-S check (one condition at 100%, or TDIU based on one condition, plus others in a different body area that reach 60%; mention that being permanently housebound is another way in), SMC-K checklist, and projected pay
 4. Action Tracker: to-dos with priority, reason, form number, status and notes. I can add and remove items
@@ -59,8 +59,8 @@ HOW IT WORKS
 - If an entry looks like an SSN or account number, don't save it. Keep the last safe value and tell me why.
 
 ON THE PAGE
-Say it is unofficial, not affiliated with the Department of Veterans Affairs, and informational only, not legal, medical or financial advice. Point to an accredited VSO for specifics (their help with claims is free).
-Put this credit in the page footer and in a comment at the top of the code: "Based on the Benefits Command Center prompt by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0. https://github.com/asianguy-based/benefits-command-center-template"
+Center the footer. It says UNOFFICIAL on its own line, then: "Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: find one on VA.gov." Link the last words to https://www.va.gov/get-help-from-accredited-representative/find-rep/
+Put this credit under it, and in a comment at the top of the code: "Based on the Benefits Command Center prompt by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0. https://github.com/asianguy-based/benefits-command-center-template"
 
 WHEN YOU'RE DONE
 Give me the complete file, not pieces. Then list the rates you used with links, what you left blank, and anything you weren't sure of.

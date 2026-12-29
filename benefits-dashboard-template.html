@@ -120,6 +120,10 @@
   .facts dd{margin:2px 0 12px;font-size:14px}
   details{border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:14px 0;background:var(--soft)}
   summary{cursor:pointer;font-weight:600;padding:10px 0}
+  .panel{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .panel .pt{font-size:14px;margin:6px 0 12px}
+  .panel .note{margin:10px 0 0}
+  .panel .callout{margin:12px 0 0}
   ul.plain{padding-left:18px;margin:8px 0;line-height:1.7;font-size:14px}
   ol.steps{padding-left:20px;margin:8px 0;line-height:1.7;font-size:14px}
   .gloss dt{font-family:var(--display);font-size:16px;color:var(--ink);margin-top:14px}
@@ -137,7 +141,9 @@
   .tl .row input[type=text]{flex:1 1 180px;min-width:0}
   #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;font-size:13.5px;max-width:92vw;z-index:50;display:none}
   #toast.show{display:block}
-  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:12px;margin-top:24px}
+  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:12px;margin-top:24px;text-align:center}
+  footer p{max-width:680px;margin:0 auto 12px}
+  footer .un{font-family:var(--mono);font-weight:700;letter-spacing:2px;font-size:13px}
   @media print{nav,.btn,.linkbtn,#toast{display:none!important}.view{display:block!important}}
 </style>
 </head>
@@ -163,14 +169,6 @@
   <div class="view" id="v-dashboard">
     <div class="lead">Where things stand</div>
     <p class="note">What the veteran receives, what the family may be entitled to, and what to look into next. Built so anyone in the family can pick it up.</p>
-    <section class="card" id="rateCard" style="padding:14px 18px">
-      <div class="row" style="margin-top:0;justify-content:space-between;align-items:center">
-        <div style="flex:1 1 300px"><div class="k">VA figures on this page</div><div id="rateDates" style="font-size:14px;margin-top:4px"></div></div>
-        <button class="btn" type="button" data-act="rates">Update VA figures</button>
-      </div>
-      <div class="callout" id="rateMsg" role="status" style="display:none;margin:12px 0 0"></div>
-      <p class="note" style="margin:8px 0 0">Downloads the latest public rates. Nothing you typed is sent or changed. VA's own tables: <span id="rateLinks"></span>.</p>
-    </section>
     <details id="readMe">
       <summary>New to this? Read me first</summary>
       <p style="font-size:14px">Start on <b>My Info</b>. Add your ratings, dependents and dates, and the other tabs fill in. Not ready? Load the sample there to look around, then clear it.</p>
@@ -184,6 +182,13 @@
         <li><b>Milestones:</b> dates that change benefits, counted from today.</li>
         <li><b>Glossary:</b> plain-English definitions.</li>
       </ul>
+      <div class="panel" id="rateCard">
+        <div class="k">VA figures on this page</div>
+        <div id="rateDates" class="pt"></div>
+        <button class="btn" type="button" data-act="rates">Update VA figures</button>
+        <div class="callout" id="rateMsg" role="status" style="display:none"></div>
+        <p class="note">Downloads the latest public rates. Nothing you typed is sent or changed. VA's own tables: <span id="rateLinks"></span>.</p>
+      </div>
     </details>
     <div class="grid cols-3">
       <section class="card"><div class="dialwrap" style="justify-content:center;align-content:center;flex-direction:column;gap:10px;height:100%"><div class="dial" id="dDial"><div class="inner"><b id="dPct"></b><span>Combined</span></div></div><div class="note" id="dRound"></div></div></section>
@@ -431,9 +436,10 @@
   </div>
 
   <footer>
-    <b>Unofficial.</b> Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: <a href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">find one on VA.gov</a>.
-    <br><span id="rateNote"></span>
-    <br><span id="credit">Template created by <b>Jeffrey McConnell, SFC (Retired), US Army</b>. Free to share and change if you keep this credit: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://github.com/asianguy-based/benefits-command-center-template" target="_blank" rel="noopener noreferrer">Get a blank copy</a>.</span>
+    <p class="un">UNOFFICIAL</p>
+    <p>Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: <a href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">find one on VA.gov</a>.</p>
+    <p id="credit">Template created by <b>Jeffrey McConnell, SFC (Retired), US Army</b>. Free to share and change if you keep this credit: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://github.com/asianguy-based/benefits-command-center-template" target="_blank" rel="noopener noreferrer">Get a blank copy</a>.</p>
+    <p><a href="https://buymeacoffee.com/asianguy.based" target="_blank" rel="noopener noreferrer">https://buymeacoffee.com/asianguy.based</a></p>
   </footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -695,7 +701,6 @@ function drawRates(){
   var o=overdue(), links=SOURCES.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+["disability pay","SMC","DIC","Chapter 35"][i]+'</a>'; }).join(", ");
   $("rateDates").innerHTML='VA pay took effect <b>'+fmt(parseYMD(RATES.effective))+'</b>. Chapter 35 took effect <b>'+fmt(parseYMD(RATES.deaEffective))+'</b>. Last compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'.';
   $("rateLinks").innerHTML=links;
-  $("rateNote").innerHTML='VA rates effective '+fmt(parseYMD(RATES.effective))+', compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'. They change every December, and Chapter 35 every October. Sources: '+links+'.';
   $("staleRates").style.display=o.length?"block":"none";
   $("staleText").textContent=o.length?"The "+o.join(" and ")+" figures here are more than a year old, so VA has likely changed them.":"";
   $("progRows").innerHTML=PROGRAMS.map(function(p){ return '<tr><td><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(p[0])+'</b></a></td><td>'+esc(typeof p[1]==="function"?p[1]():p[1])+'</td><td class="note">'+esc(p[2])+'</td></tr>'; }).join("");
@@ -703,9 +708,9 @@ function drawRates(){
 function rateMsg(kind,t){ var m=$("rateMsg"); m.className="callout"+(kind?" "+kind:""); m.textContent=t; m.style.display="block"; }
 var busy=false;
 function updateRates(){
-  if(busy) return; busy=true; go("dashboard"); rateMsg("","Checking for newer figures…");
+  if(busy) return; busy=true; go("dashboard"); $("readMe").open=true; rateMsg("","Checking for newer figures…");
   var had=fmt(parseYMD(RATES.effective)), stop=typeof AbortController==="function"?new AbortController():null, timer=setTimeout(function(){ if(stop) stop.abort(); },15000);
-  function fail(why){ rateMsg("amber",why+" Nothing changed. This page still uses the VA pay that took effect "+had+". Try again later, or compare with VA's tables below."); }
+  function fail(why){ rateMsg("amber",why+" Nothing changed. This page still uses the VA pay that took effect "+had+". Try again later, or compare with VA's own tables below."); }
   Promise.resolve().then(function(){ return fetch(RATES_URL,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:stop?stop.signal:undefined}); })
     .then(function(r){ if(!r.ok) throw 0; return r.text(); })
     .then(function(t){
