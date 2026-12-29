@@ -45,8 +45,8 @@ Already using an older copy? Export a backup from it, download the new template,
 VA pay rates change every December 1, and Chapter 35 changes every October 1. Press **Update VA figures** on the Dashboard to get the latest ones.
 
 - The button downloads [rates.json](rates.json) from this page, because VA.gov doesn't let other pages read its tables directly. It sends nothing you typed and doesn't change your entries.
-- The file has the rates effective December 1, 2026, and Chapter 35 from October 1, 2026, compared with VA.gov on December 28, 2026.
-- After a yearly change there can be a wait before the new rates are here. The dashboard says so and links to VA's own tables. If your award letter shows a different amount, trust the letter.
+- A daily job here compares that file with VA.gov and saves new rates when VA posts them. If something on VA's pages looks off, it changes nothing and flags it for a person. The file shows when it was last compared.
+- After a yearly change there can be a wait before VA posts the new rates and they show up here. The dashboard says so and links to VA's own tables. If your award letter shows a different amount, trust the letter.
 
 ## Share it, with credit
 
