@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- This rule lets the page contact one place only: the public file of VA figures that the "Update VA figures" button downloads.
-     The page asks for that file and sends nothing you typed. What you type stays in your browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com/asianguy-based/benefits-command-center-template/; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+     The page asks for that file and sends nothing you typed. What you type stays in your browser.
+     The online copy may also load its own app icon and offline files from the address it was opened from. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com/asianguy-based/benefits-command-center-template/; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'">
 <title>Benefits Command Center (blank template)</title>
 <meta name="description" content="A blank, unofficial template for keeping a veteran's VA benefits, family information and key dates in one place.">
 <meta name="theme-color" content="#14202e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314202e'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Benefits">
 <!--
   BENEFITS COMMAND CENTER: BLANK TEMPLATE
   Created by Jeffrey McConnell, SFC (Retired), US Army
@@ -124,6 +127,8 @@
   .panel .pt{font-size:14px;margin:6px 0 12px}
   .panel .note{margin:10px 0 0}
   .panel .callout{margin:12px 0 0}
+  .panel ol{margin:8px 0;padding-left:20px}
+  .panel li{margin:4px 0}
   ul.plain{padding-left:18px;margin:8px 0;line-height:1.7;font-size:14px}
   ol.steps{padding-left:20px;margin:8px 0;line-height:1.7;font-size:14px}
   .gloss dt{font-family:var(--display);font-size:16px;color:var(--ink);margin-top:14px}
@@ -188,6 +193,12 @@
         <button class="btn" type="button" data-act="rates">Update VA figures</button>
         <div class="callout" id="rateMsg" role="status" style="display:none"></div>
         <p class="note">Downloads the latest public rates. Nothing you typed is sent or changed. VA's own tables: <span id="rateLinks"></span>.</p>
+      </div>
+      <div class="panel" id="instCard">
+        <div class="k">Install it as an app</div>
+        <div id="instText" class="pt">Put it on your home screen and open it like any other app. It's free, and there's no app store or account.</div>
+        <div class="row" id="instBtns" style="margin-top:0"><button class="btn" type="button" data-act="install" data-os="ios">Install on iPhone or iPad</button><button class="btn" type="button" data-act="install" data-os="android">Install on Android</button></div>
+        <div class="callout" id="instMsg" role="status" style="display:none"></div>
       </div>
     </details>
     <div class="grid cols-3">
@@ -728,6 +739,26 @@ function updateRates(){
     .then(function(){ clearTimeout(timer); busy=false; });
 }
 
+/* ---------- Installing on a phone. Phones only install a page from a web address, never from a saved file ---------- */
+var APP_HOME="https://asianguy-based.github.io/benefits-command-center-template/";
+var online=location.protocol==="https:"&&window.top===window, askInstall=null;
+function isApp(){ try{ return navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }
+function drawInstall(){ if(!isApp()) return; $("instText").textContent="You're using the installed app. Export a backup now and then from My Info, because your info is only on this device."; $("instBtns").style.display="none"; $("instMsg").style.display="none"; }
+function installMsg(h){ $("instMsg").innerHTML=h; $("instMsg").style.display="block"; }
+function install(os){
+  var move='<p style="margin:8px 0 0"><b>Already added your info?</b> Export a backup from My Info first, then import it in the app.', ios=os==="ios";
+  if(!online){ installMsg('Phones install from a web address, not from a saved file. On your '+(ios?"iPhone or iPad, open this in Safari":"Android phone, open this in Chrome")+', then press the button there: <a href="'+APP_HOME+'" target="_blank" rel="noopener noreferrer">'+APP_HOME.replace("https://","")+'</a>'+move+'</p>'); return; }
+  if(ios){ installMsg('<b>On your iPhone or iPad:</b><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>. On newer iPhones it can be behind the <b>...</b> button.</li><li>Tap <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.</li><li>Tap <b>Add</b>.</li></ol>'+move+' The app keeps its own info, apart from Safari.</p>'); return; }
+  if(askInstall){ var e=askInstall; askInstall=null; e.prompt(); return; }
+  installMsg('<b>On your Android phone:</b><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>three dots</b> at the top.</li><li>Tap <b>Install app</b> or <b>Add to home screen</b>, then <b>Install</b>.</li></ol>');
+}
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); askInstall=e; });
+window.addEventListener("appinstalled",function(){ installMsg("Installed. Look for <b>Benefits</b> with your other apps."); });
+if(online){
+  var man=document.createElement("link"); man.rel="manifest"; man.href="manifest.webmanifest"; document.head.appendChild(man);
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+
 /* ---------- Milestones ---------- */
 /* One year from the date of death, or null when no date (or a future one) is entered */
 function dicDeadline(){ var p=S.contacts.passed; return p&&days(parseYMD(p))<=0?plusYears(p,1):null; }
@@ -913,6 +944,7 @@ document.addEventListener("click",function(ev){
   else if(a==="sample"){ if(isBlank()||twice(b,"Replace what's here? Tap again")){ S=clean(sampleState()); redraw(); toast("Sample loaded. Every name and rating in it is made up."); } }
   else if(a==="clear"){ if(twice(b,"Erase everything? Tap again")){ S=blank(); redraw(); toast("Cleared."); } }
   else if(a==="rates") updateRates();
+  else if(a==="install") install(b.dataset.os);
   else if(a==="export") exportData();
   else if(a==="import") $("impFile").click();
 });
@@ -923,7 +955,12 @@ $("msForm").addEventListener("submit",function(ev){ ev.preventDefault(); var t=$
 /* ---------- Backup ---------- */
 function exportData(){
   try{
-    var name="benefits-backup-"+ymd(new Date())+".json", url=URL.createObjectURL(new Blob([JSON.stringify({app:APP_ID,version:1,exported:new Date().toISOString(),data:S},null,2)],{type:"application/json"})), a=document.createElement("a");
+    var name="benefits-backup-"+ymd(new Date())+".json", json=JSON.stringify({app:APP_ID,version:1,exported:new Date().toISOString(),data:S},null,2);
+    if(navigator.standalone===true&&navigator.canShare){ /* the installed iPhone app saves through the share sheet */
+      var f=new File([json],name,{type:"application/json"});
+      if(navigator.canShare({files:[f]})){ navigator.share({files:[f]}).then(function(){ toast("Backup shared. Keep it somewhere private."); },function(){}); return; }
+    }
+    var url=URL.createObjectURL(new Blob([json],{type:"application/json"})), a=document.createElement("a");
     a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },1500);
     toast("Exported "+name+". Keep it somewhere private.");
   }catch(e){ toast("This browser blocked the export. Open the saved file in a desktop browser and try again."); }
@@ -939,7 +976,7 @@ $("ratingSel").innerHTML='<option value="">Work it out from my conditions</optio
 $("gloss").innerHTML=GLOSSARY.map(function(g){ return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'; }).join("");
 if(!canSave) $("noSave").style.display="block";
 if(isBlank()) $("readMe").open=true;
-drawRates(); drawLists(); refresh(); go("dashboard");
+drawRates(); drawInstall(); drawLists(); refresh(); go("dashboard");
 </script>
 </body>
 </html>

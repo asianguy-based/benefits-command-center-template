@@ -1,0 +1,16 @@
+{
+  "name": "Benefits Command Center",
+  "short_name": "Benefits",
+  "description": "An unofficial, free dashboard for a veteran's VA benefits. Not affiliated with the U.S. Department of Veterans Affairs.",
+  "id": "./",
+  "start_url": "benefits-dashboard-template.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14202e",
+  "theme_color": "#14202e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
