@@ -1,0 +1,39 @@
+# Reads the public rate tables on VA.gov once a day and saves new figures to rates.json.
+# The "Update VA figures" button in the dashboard downloads that file.
+name: Check VA rates
+on:
+  schedule:
+    - cron: "17 11 * * *"   # every day, about 6 or 7 AM Eastern
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-rates.yml", ".github/scripts/**"]
+permissions:
+  contents: write   # to save rates.json
+  issues: write     # to tell the owner when the check needs a person
+concurrency: check-va-rates
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with VA.gov
+        env:
+          REFRESH: ${{ github.event_name != 'schedule' }}   # a run by hand always saves today's "checked" date
+        run: python3 .github/scripts/update_rates.py rates.json
+      - name: Save new figures
+        run: |
+          git diff --quiet rates.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update VA rates from VA.gov" rates.json
+          git push
+      - name: Open one issue if the check failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          t="VA rate check needs a look"
+          [ "$(gh issue list --state open --search "\"$t\" in:title" --json number --jq length)" = 0 ] || exit 0
+          gh issue create --title "$t" --body "The daily check couldn't read VA.gov or didn't trust what it read, so rates.json wasn't changed. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
