@@ -1,4 +1,4 @@
-Benefits Command Center prompt, created by Jeffrey McConnell, SFC (Retired), US Army
+Military Benefits Command Center prompt, created by Jeffrey McConnell, SFC (Retired), US Army
 https://github.com/asianguy-based/benefits-command-center-template
 Free to share and change with credit (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Keep these lines when you share it.
 
@@ -6,21 +6,24 @@ Build me a personal VA benefits dashboard as ONE self-contained HTML file I can 
 
 BEFORE YOU BUILD
 Ask me these in one short message, tell me I can skip any of them, and wait for my answers:
-- My rated conditions: rating %, left or right side, and body area
+- My rated conditions: rating %, left or right side and body area
 - My combined rating, whether my letter says Permanent and Total (P&T), and since when
-- Spouse, children, dependent parents: first names or initials, birthdays if I want age reminders, and which children are in school
+- Spouse (and whether they're on my VA award), children, dependent parents: first names or initials, birthdays if I want age reminders, and which children are in school
+- Whether I'm paid at the 100% rate for TDIU
 - My state, and whether I'm a military retiree
 - Family health coverage (TRICARE, CHAMPVA, other) and my monthly VA amount if I know it
 Tell me NOT to give you a Social Security number, VA file number, bank or card details, or passwords. If I paste one, don't use it, and tell me to remove it.
 
 FACTS
 - Look up current rates on VA.gov (disability compensation, SMC, DIC, Chapter 35). Show the effective date and a link for each. Most change every December 1. Chapter 35 changes every October 1.
-- If you can't open VA.gov, ask me to paste the tables. Never guess or use remembered rates. Leave a labeled blank instead.
+- If you can't open VA.gov, ask me to paste the tables. Never guess rates. Leave a labeled blank instead.
 - Put every rate in one commented block at the top of the script, as the starting figures.
 - Add an "Update VA figures" button on the Dashboard, as described under UPDATE BUTTON. VA.gov blocks other pages from reading it, so don't try to fetch VA.gov from the page.
-- Combined rating: sort high to low, apply each rating to what's left, round to a whole number at each step, then round once at the end to the nearest 10 (38 CFR 4.25). If both arms or both legs have ratings of 10% or more, combine those first and add 10% of that value (the bilateral factor, 38 CFR 4.26). If both pairs qualify, combine all of them first. If leaving the factor out gives a higher total, leave it out. Check: 50 and 30 give 65, so 70%. 60, 20, and 10 on each leg give 74, so 70%.
+- Combined rating: sort high to low, apply each rating to what's left, round to a whole number at each step, then round once at the end to the nearest 10 (38 CFR 4.25). If both arms or both legs have ratings of 10% or more, combine those first and add 10% of that value (the bilateral factor, 38 CFR 4.26). If both pairs qualify, combine all of them first. If leaving the factor out, or leaving one condition out of it, gives a higher total, do that. Check: 50 and 30 give 65, so 70%. 60, 20 and 10 on each leg give 74, so 70%.
 - Always show the total before and after rounding, like "48% rounds up to 50%" or "44% rounds down to 40%".
-- A child can't be paid Chapter 35 and also bring in the school-child add-on (VA Form 21-674). It's a choice, and starting school on Chapter 35 is final (38 CFR 21.3023). Say so wherever either one appears.
+- Chapter 35 needs a P&T veteran, or one who died of a service-connected condition. From age 18, a child can't be paid Chapter 35 and also bring in the school-child add-on (VA Form 21-674). It's a choice, and it's final once the first Chapter 35 payment is made (38 CFR 21.3023). Say so wherever either one appears.
+- TDIU pays at the 100% rate without changing the rating. If I'm on it, use the 100% rate for my pay.
+- A law signed December 28, 2026 (H.R. 9237, the Major Richard Star Take Care of America's Veterans Act) changes retired pay for medical retirees with combat-related disabilities, remarriage rules for DIC and SBP, and the DIC rate. Check VA and DFAS for today's rules on these.
 - Work out my pay from the rating on my letter. If I didn't give one, use the calculated rating and call it an estimate. A monthly amount from my letter beats both.
 - Check program rules, form numbers and phone numbers on official sites too. List any you couldn't check.
 - If I skipped something, use a clear placeholder or a value marked "Example". Never make up my details.
@@ -28,12 +31,12 @@ FACTS
 TABS
 1. Dashboard: combined rating dial, monthly total, P&T status, household, health coverage, my VSO, one thing worth asking about, and the next key date. At the top, a fold-out section called "New to this? Read me first" with what each tab is for, then a boxed "VA figures on this page" with the dates they took effect and the "Update VA figures" button. It starts open until I've added my info
 2. Rating Simulator: change any rating and see the new combined rating. Never overwrites my real ratings
-3. SMC Planner: SMC-S check (one condition at 100%, or TDIU based on one condition, plus others in a different body area that reach 60%; mention that being permanently housebound is another way in), SMC-K checklist, and projected pay
+3. SMC Planner: SMC-S check (it always needs one single condition at 100%, or TDIU based on one condition; then either others in a different body area that combine to 60%, or being permanently housebound), SMC-K checklist with a note that the law limits the total, and projected pay
 4. Action Tracker: to-dos with priority, reason, form number, status and notes. I can add and remove items
 5. Meds & Secondary: medicines, what each is for, and side effects to raise with my doctor. Don't tell me I have a condition
 6. Benefits & Programs: federal programs with who qualifies, plus a section for my state
-7. For My Family: first steps and phone numbers if I die, what survivors may receive, where papers are kept, contacts. Put a one-year DIC clock at the top: if VA gets the claim within one year of the death, pay can go back to the first of that month, and after that it starts when VA gets the claim. An optional date of death starts a countdown. Check this at va.gov/disability/effective-date
-8. Milestones: a timeline counted from today: children turning 18, 21 and 23, spouse turning 55 and 65, ten years at 100%, the December rate change, a yearly review on January 15, and dates I add. Done boxes and notes
+7. For My Family: first steps and phone numbers if I die, which payments a spouse may keep and which go back, what survivors may receive, where papers are kept, contacts. Near the top, put a one-year DIC clock: if VA gets the claim within one year of the death, pay can go back to the first of that month, and after that it starts when VA gets the claim. An optional date of death starts a countdown. Mention that an intent to file can hold the date. Check this at va.gov/disability/effective-date
+8. Milestones: a timeline counted from today: children turning 18, 21 and 23, spouse turning 65 (and 55 if on CHAMPVA), eight and ten years at 100% (for DIC), the December rate change, a yearly review, and dates I add. Done boxes and notes
 9. Glossary: plain-English terms
 
 Add a "My Info" tab after the Dashboard where I can edit my ratings, family, dates, contacts and pay without touching code.
@@ -48,7 +51,12 @@ UPDATE BUTTON
 - When a figure is more than a year past its date, show a warning at the top of every tab with the same button in it.
 
 LOOK
-Navy (#14202e) header and tab bar, brass (#b08d3f) accents, white cards on pale gray-blue (#eef1f6). Serif headings, clean sans-serif body, monospace numbers. The dial is a brass ring. The tabs scroll sideways on a phone. Plain words, readable contrast, works with a keyboard. No seals, eagles, agency logos or anything that looks like an official government page.
+Navy (#14202e) header and tab bar, brass (#b08d3f) accents, white cards on pale gray-blue (#eef1f6). Serif headings, clean sans-serif body, monospace numbers. The dial is a brass ring. On a phone, one menu button opens all the sections, and wide tables turn into cards. Plain words. No seals, eagles, agency logos or anything that looks like an official government page.
+
+ACCESSIBILITY
+- Build to WCAG 2.2 Level AA: works with a keyboard and a screen reader, a skip link, clear focus, real headings, a label on every field, errors shown next to the field, text contrast of 4.5 to 1, buttons at least 44 pixels tall, no sideways scrolling at 320 pixels wide, and no time limits. Follow the phone's dark mode.
+- Give each section its own address, so the Back button works.
+- Don't claim it's certified or compliant.
 
 HOW IT WORKS
 - Plain HTML, CSS and JavaScript in one file. No libraries, web fonts or trackers. The update button is the only network request. Everything else works offline.
@@ -57,11 +65,13 @@ HOW IT WORKS
 - Export everything to a dated JSON file, and import it back. Check an imported file before using it. Remind me the backup is plain text and private.
 - My answers will be inside the file you build, so tell me not to share that file. Add an "Erase everything" button that leaves the page blank and doesn't bring my answers back.
 - Treat everything I type as text, never as HTML.
-- If an entry looks like an SSN or account number, don't save it. Keep the last safe value and tell me why.
+- If an entry looks like an SSN or account number, don't save any part of it. Go back to what the field held before, and tell me why next to the field. Phone numbers and dates are fine.
+- Deleting, erasing and importing over my info each ask once more first.
 
 ON THE PAGE
+Above the footer, put the Veterans Crisis Line: call 988 and press 1, or text 838255.
 Center the footer. It says UNOFFICIAL on its own line, then: "Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: find one on VA.gov." Link the last words to https://www.va.gov/get-help-from-accredited-representative/find-rep/
-Put this credit under it, and in a comment at the top of the code: "Based on the Benefits Command Center prompt by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0. https://github.com/asianguy-based/benefits-command-center-template"
+Put this credit under it, and in a comment at the top of the code: "Based on the Military Benefits Command Center prompt by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0. https://github.com/asianguy-based/benefits-command-center-template"
 
 WHEN YOU'RE DONE
 Give me the complete file, not pieces. Then list the rates you used with links, what you left blank, and anything you weren't sure of.

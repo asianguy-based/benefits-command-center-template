@@ -7,14 +7,21 @@
      The page asks for that file and sends nothing you typed. What you type stays in your browser.
      The online copy may also load its own app icon and offline files from the address it was opened from. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com/asianguy-based/benefits-command-center-template/; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'">
-<title>Benefits Command Center (blank template)</title>
-<meta name="description" content="A blank, unofficial template for keeping a veteran's VA benefits, family information and key dates in one place.">
+<title>Military Benefits Command Center (unofficial)</title>
+<meta name="description" content="A free, unofficial dashboard for a veteran's VA and military retirement benefits, family information and key dates. What you type stays on your device.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Military Benefits Command Center (unofficial)">
+<meta property="og:description" content="A free dashboard for a veteran's VA benefits, family information and key dates. What you type stays on your device.">
+<meta property="og:url" content="https://asianguy-based.github.io/benefits-command-center-template/">
+<meta property="og:image" content="https://asianguy-based.github.io/benefits-command-center-template/social-card.png">
+<meta property="og:image:alt" content="Military Benefits Command Center: a brass chevron over a white house inside a gauge, on navy.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14202e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314202e'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='%23c9a24b' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='104' fill='%2314202e'/%3E%3Cpath d='M76 262L256 96L436 262' fill='none' stroke='%23c9a24b' stroke-width='64' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M146 326L256 224L366 326V410a24 24 0 0 1-24 24H170a24 24 0 0 1-24-24Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Benefits">
+<meta name="apple-mobile-web-app-title" content="Mil Benefits">
 <!--
-  BENEFITS COMMAND CENTER: BLANK TEMPLATE
+  MILITARY BENEFITS COMMAND CENTER: BLANK TEMPLATE
   Created by Jeffrey McConnell, SFC (Retired), US Army
   https://github.com/asianguy-based/benefits-command-center-template
 
@@ -23,7 +30,7 @@
 
   How to use it
     1. Save this file and open it in a web browser. There is nothing to install.
-    2. Go to the My Info tab and fill in what you want. Everything else updates from it.
+    2. Go to My Info and fill in what you want. Everything else updates from it.
     3. Export a backup now and then. It is a plain file, so keep it somewhere private.
 
   Your entries are saved in your browser, not in this file. A copy of this file is still blank,
@@ -39,182 +46,266 @@
 -->
 <style>
   :root{
+    color-scheme:light dark;
     --ink:#14202e; --ink2:#1e2b3c; --panel:#fff; --bg:#eef1f6; --soft:#f6f8fb;
-    --line:#d8dee7; --text:#1f2733; --mute:#5d6878;
-    --brass:#b08d3f; --brass2:#c9a24b; --brassbtn:#8a6a24; --green:#2e7d46; --greenbg:#e7f2eb;
-    --red:#9b2c2c; --redbg:#f8d7da; --amber:#7a5f17; --amberbg:#fbf3dd; --link:#1a56b0; --inputbg:#fffaea;
+    --line:#d8dee7; --edge:#76818f; --text:#1f2733; --mute:#525d6d; --head:#14202e;
+    --brass:#b08d3f; --brass2:#c9a24b; --btn:#7d5f1f; --btntext:#fff; --track:#dfe4ec;
+    --green:#256b3a; --greenbg:#e7f2eb; --red:#9b2c2c; --redbg:#fbe4e6; --amber:#6e5514; --amberbg:#fbf3dd;
+    --link:#1a56b0; --focus:#1a56b0; --inputbg:#fffaea; --tag:#e9ecf1; --tagtext:#465163;
     --display:Fraunces,Georgia,"Times New Roman",serif;
     --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   }
+  @media(prefers-color-scheme:dark){:root{
+    --panel:#182433; --bg:#0d1520; --soft:#1e2c3d; --line:#33445a; --edge:#8593a5; --text:#e6ebf2; --mute:#b0bccb; --head:#f1f4f8;
+    --track:#33445a; --green:#86d3a0; --greenbg:#17332a; --red:#f5abab; --redbg:#43222a; --amber:#ecca7c; --amberbg:#383018;
+    --link:#9cc3ff; --focus:#9cc3ff; --inputbg:#223144; --btn:#d2ac57; --btntext:#14202e; --tag:#2c3c50; --tagtext:#d2dae5;
+  }}
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0}
-  body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.5;font-size:15px}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:5rem}
+  body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.55;font-size:1rem;overflow-wrap:break-word}
   a{color:var(--link)}
-  h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:.2px;margin:0}
-  h3{font-size:18px}
+  a[href^=tel],a[href^=sms]{white-space:nowrap}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:.2px;margin:0;color:var(--head);line-height:1.25;overflow-wrap:anywhere}
+  h2{font-size:1.6rem} h3{font-size:1.2rem} h4{font-size:1.06rem}
+  h2:focus{outline:none}
+  p{margin:.5rem 0}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .skip{position:absolute;left:12px;top:-80px;z-index:60;background:#fff;color:#14202e;font-weight:700;padding:12px 18px;border-radius:0 0 10px 10px}
+  .skip:focus{top:0}
   .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header{background:linear-gradient(160deg,var(--ink),var(--ink2));color:#eaf0f7}
-  .hdr{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:20px}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--brass2)}
-  .hdr h1{font-size:30px;color:#fff;margin-top:4px;line-height:1.05}
-  .hdr .sub{color:#aebccd;font-size:13px;margin-top:6px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+  header :focus-visible,nav :focus-visible{outline-color:#fff}
+
+  header{background:linear-gradient(160deg,#14202e,#1e2b3c);color:#eaf0f7}
+  .hdr{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:18px}
+  .brand{display:flex;gap:16px;align-items:center;min-width:0;flex:1 1 300px}
+  .brand svg{width:68px;height:68px;flex:0 0 auto;border:1px solid rgba(201,162,75,.45);border-radius:15px}
+  .eyebrow{font-size:.85rem;font-weight:600;color:#dcb965}
+  h1{font-size:clamp(1.35rem,1.05rem + 1.6vw,1.95rem);color:#fff;margin-top:2px;line-height:1.12}
+  .sub{color:#c3cedb;font-size:.9rem;margin-top:5px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:rgba(255,255,255,.07);border:1px solid rgba(201,162,75,.4);border-radius:999px;padding:7px 13px;font-size:12.5px;white-space:nowrap}
-  .chip b{font-family:var(--mono);color:var(--brass2)}
-  nav{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:3px solid var(--brass)}
-  .navinner{display:flex;gap:2px;overflow-x:auto;max-width:1080px;margin:0 auto;padding:0 10px;scrollbar-width:thin}
-  .navinner button{flex:0 0 auto;background:none;border:none;color:#aebccd;font-family:var(--body);font-weight:600;font-size:13.5px;padding:13px 11px;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
-  .navinner button:hover{color:#fff}
-  .navinner button.active{color:#fff;border-bottom-color:var(--brass2)}
-  main{padding-top:24px;padding-bottom:60px}
+  .chip{background:rgba(255,255,255,.08);border:1px solid rgba(201,162,75,.55);border-radius:999px;padding:6px 14px;font-size:.88rem}
+  .chip b{font-family:var(--mono);color:#e0bd68}
+  nav{position:sticky;top:0;z-index:20;background:#14202e;border-bottom:3px solid var(--brass)}
+  #nav{list-style:none;display:flex;flex-wrap:wrap;gap:0 2px;max-width:1080px;margin:0 auto;padding:0 8px}
+  #nav a{display:block;color:#c3cedb;font-weight:600;font-size:.92rem;padding:11px 10px 9px;text-decoration:none;border-bottom:3px solid transparent}
+  #nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+  #nav a[aria-current]{color:#fff;border-bottom-color:var(--brass2)}
+  #menuBtn{display:none}
+  @media(max-width:56.19em){
+    #menuBtn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;min-height:52px;background:none;border:0;color:#fff;font:600 1.02rem var(--body);padding:8px 18px;cursor:pointer;text-align:left}
+    #menuBtn .m{margin-left:auto;display:inline-flex;align-items:center;gap:9px;border:1px solid #c9a24b;border-radius:8px;padding:6px 12px;font-size:.92rem}
+    #menuBtn svg{width:16px;height:16px}
+    #nav{display:none;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding:4px 14px 16px;max-height:calc(100vh - 60px);overflow-y:auto}
+    nav.open #nav{display:grid}
+    #nav a{border:1px solid #4a5b70;border-radius:9px;padding:11px 12px;min-height:46px;height:100%}
+    #nav a[aria-current]{border-color:var(--brass2);background:#26364a}
+  }
+  @media(max-height:420px){nav{position:static}}
+
+  main{padding-top:24px;padding-bottom:12px}
   .view{display:none}
   .view.active{display:block}
-  .lead{font-family:var(--display);font-size:22px;margin-bottom:4px}
-  .note{color:var(--mute);font-size:13px}
-  section.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(20,32,46,.04)}
+  .note{color:var(--mute);font-size:.92rem}
+  .lead{max-width:720px;color:var(--mute);margin:.35rem 0 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(20,32,46,.05)}
+  .card.first{border-color:var(--brass)}
   .grid{display:grid;gap:16px;margin:16px 0}
-  .grid > section.card{margin:0}
   .grid > *{min-width:0}
-  @media(min-width:760px){.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:1fr 1fr 1fr}}
-  .k{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
-  .big{font-family:var(--display);font-size:26px;margin-top:4px}
+  .grid > .card,.grid > .callout{margin:0}
+  @media(min-width:47.5em){.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:1fr 1fr 1fr}}
+  #kRate{font-family:var(--body);font-weight:400;letter-spacing:0}
+  .gap{display:block;margin-top:.5rem}
+  .k{font-size:.88rem;font-weight:600;color:var(--mute)}
+  h3.k{font-family:var(--body);letter-spacing:0}
+  .panel h3.k{text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+  .big{font-family:var(--display);font-size:1.65rem;margin-top:2px;color:var(--head);line-height:1.2}
   .big.green{color:var(--green)}
-  .stat{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px}
+  hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   .dialwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-  .dial{--p:0;width:168px;height:168px;border-radius:50%;flex:0 0 auto;background:conic-gradient(var(--brass) calc(var(--p)*1%), #dfe4ec 0);display:grid;place-items:center;position:relative}
-  .dial::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+  .dialwrap.mid{justify-content:center;align-content:center;flex-direction:column;gap:10px;height:100%;text-align:center}
+  .dial{--p:0;width:10.5rem;height:10.5rem;border-radius:50%;flex:0 0 auto;background:conic-gradient(var(--brass) calc(var(--p)*1%),var(--track) 0);display:grid;place-items:center;position:relative}
+  .dial::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
   .dial .inner{position:relative;z-index:1;text-align:center}
-  .dial .inner b{font-family:var(--display);font-size:40px;line-height:1;display:block}
-  .dial .inner span{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mute)}
-  .tablewrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);font-weight:600}
-  tr:last-child td{border-bottom:none}
+  .dial .inner b{font-family:var(--display);font-size:2.5rem;line-height:1;display:block;color:var(--head)}
+  .dial .inner span{font-size:.85rem;color:var(--mute)}
+
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  caption{text-align:left}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{font-size:.85rem;color:var(--mute);font-weight:600;vertical-align:bottom}
+  tbody th{font-weight:600}
+  tr:last-child > *{border-bottom:none}
   td.num{text-align:right;font-family:var(--mono);white-space:nowrap}
-  input,select,textarea{font-family:var(--body);font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--text);max-width:100%}
-  input[type=checkbox]{width:17px;height:17px;flex:0 0 auto;margin:2px 0 0}
+  @media(max-width:47.49em){th,td{padding:10px 6px;overflow-wrap:anywhere}}
+  /* On a narrow screen each row becomes a small card, so nothing scrolls sideways */
+  @media(max-width:56.19em){
+    .stack,.stack tbody,.stack td,.stack th{display:block;width:100%!important}
+    .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .stack tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:10px 14px;margin:0 0 12px}
+    .card > .stack{margin-top:12px}
+    .stack tr > *{grid-column:1/-1}
+    .stack tr > .half{grid-column:auto}
+    .stack tr > .t1{order:-3}.stack tr > .t2{order:-2}
+    .stack tr.none{background:none;border-style:dashed}
+    .stack td,.stack tbody th{border:0;padding:5px 0}
+    .stack [data-l]::before{content:attr(data-l);content:attr(data-l) / "";display:block;font-size:.85rem;font-weight:600;color:var(--mute);margin-bottom:3px}
+    .stack input:not([type=checkbox]),.stack select{width:100%}
+  }
+
+  input,select,textarea,button{font-family:var(--body);font-size:1rem}
+  input,select,textarea{padding:9px 10px;min-height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--panel);color:var(--text);max-width:100%}
+  ::placeholder{color:var(--mute);opacity:1}
+  input[type=checkbox]{width:24px;height:24px;min-height:0;flex:0 0 auto;margin:0;accent-color:var(--btn)}
   .fill{background:var(--inputbg);width:100%}
-  textarea.fill{min-height:64px;resize:vertical}
-  .blocked{border-color:var(--red)!important;background:var(--redbg)!important}
-  :focus-visible{outline:2px solid var(--brass);outline-offset:1px}
-  .form{display:grid;gap:12px;margin-top:12px}
-  @media(min-width:760px){.form{grid-template-columns:1fr 1fr}.form.three{grid-template-columns:2fr 1fr 1fr}.form .wide{grid-column:1/-1}}
-  .form label,.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-  label.chk{display:flex;flex-direction:row;gap:8px;align-items:flex-start;font-size:14px;color:var(--text);cursor:pointer}
-  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.5px;padding:2px 8px;border-radius:999px;text-transform:uppercase;background:#edeff2;color:#4f5968}
-  .pill.soon{background:var(--brassbtn);color:#fff}.pill.past{background:var(--redbg);color:var(--red)}.pill.done{background:var(--greenbg);color:var(--green)}
-  .badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:600;background:#eef0f3;color:var(--mute)}
+  textarea.fill{min-height:84px;resize:vertical}
+  [aria-invalid=true]{border:2px solid var(--red)!important;background:var(--redbg)!important}
+  .err{display:block;color:var(--red);font-size:.9rem;font-weight:600;margin-top:4px}
+  .form{display:grid;gap:14px;margin-top:12px}
+  @media(min-width:47.5em){.form{grid-template-columns:1fr 1fr}.form.three{grid-template-columns:2fr 1fr 1fr}.form .wide{grid-column:1/-1}}
+  .form > *{min-width:0}
+  .form label,.fld{display:flex;flex-direction:column;gap:5px;font-size:.94rem;font-weight:600;color:var(--text)}
+  .form label > input,.form label > select,.form label > textarea{font-weight:400}
+  .form label .hint{font-weight:400;color:var(--mute);font-size:.88rem;margin-top:-3px}
+  label.chk{display:flex;flex-direction:row;gap:11px;align-items:center;min-height:44px;font-size:1rem;font-weight:400;color:var(--text);cursor:pointer}
+  .form.three{align-items:end}
+  .pill{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tag);color:var(--tagtext)}
+  .pill.soon{background:#7d5f1f;color:#fff}.pill.past{background:var(--redbg);color:var(--red)}.pill.done{background:var(--greenbg);color:var(--green)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:.9rem;font-weight:600;background:var(--tag);color:var(--tagtext)}
   .badge.yes{background:var(--greenbg);color:var(--green)}.badge.maybe{background:var(--amberbg);color:var(--amber)}
-  .btn{font-family:var(--body);font-weight:600;font-size:13px;border-radius:8px;border:1px solid var(--brassbtn);background:var(--brassbtn);color:#fff;padding:9px 14px;cursor:pointer}
-  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-  .linkbtn{background:none;border:none;color:var(--red);font-size:12.5px;cursor:pointer;padding:6px 4px;font-family:var(--body)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.96rem;border-radius:9px;border:1px solid var(--btn);background:var(--btn);color:var(--btntext);padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;text-align:center}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.ghost{background:var(--panel);color:var(--head);border-color:var(--edge)}
+  .linkbtn{background:none;border:0;color:var(--red);font-size:.94rem;font-weight:600;cursor:pointer;padding:8px 6px;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:3px}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-  .callout{border-left:4px solid var(--brass);background:var(--soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0}
+  .callout{border-left:4px solid var(--brass);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:.96rem;margin:12px 0}
   .callout.green{border-color:var(--green);background:var(--greenbg)}
   .callout.amber{border-color:var(--amber);background:var(--amberbg)}
   .callout.red{border-color:var(--red);background:var(--redbg)}
-  .grid > .callout{margin:0}
-  .progress{height:10px;background:#dfe4ec;border-radius:999px;overflow:hidden}
-  .progress > i{display:block;height:100%;background:var(--green);width:0}
-  dl.facts{margin:0}
-  .facts dt{font-family:var(--mono);font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
-  .facts dd{margin:2px 0 12px;font-size:14px}
-  details{border:1px solid var(--line);border-radius:10px;padding:4px 14px;margin:14px 0;background:var(--soft)}
-  summary{cursor:pointer;font-weight:600;padding:10px 0}
-  .panel{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:10px;padding:14px 16px;margin:12px 0}
-  .panel .pt{font-size:14px;margin:6px 0 12px}
-  .panel .note{margin:10px 0 0}
+  .callout ol{margin:8px 0;padding-left:22px}
+  .bar{height:12px;background:var(--track);border:1px solid var(--edge);border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--green);width:0}
+  dl{margin:0}
+  .facts dt{font-size:.88rem;font-weight:600;color:var(--mute)}
+  .facts dd{margin:0 0 12px}
+  details{border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:16px 0;background:var(--soft)}
+  summary{cursor:pointer;font-weight:600;padding:11px 0;font-size:1.04rem}
+  .panel{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:10px;padding:14px 16px;margin:14px 0}
   .panel .callout{margin:12px 0 0}
-  .panel ol{margin:8px 0;padding-left:20px}
-  .panel li{margin:4px 0}
-  ul.plain{padding-left:18px;margin:8px 0;line-height:1.7;font-size:14px}
-  ol.steps{padding-left:20px;margin:8px 0;line-height:1.7;font-size:14px}
-  .gloss dt{font-family:var(--display);font-size:16px;color:var(--ink);margin-top:14px}
-  .gloss dd{margin:2px 0 0;font-size:13.5px}
+  ul.plain{padding-left:20px;margin:10px 0}
+  ul.plain li,ol.steps li{margin:7px 0}
+  ol.steps{padding-left:22px;margin:10px 0}
+  .gloss dt{font-family:var(--display);font-size:1.08rem;font-weight:600;color:var(--head);margin-top:16px}
+  .gloss dd{margin:2px 0 0}
   .tl{list-style:none;margin:14px 0 0;padding:0 0 0 22px;position:relative}
   .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
   .tl > li{position:relative;padding:12px 14px;margin:0 0 12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
-  .tl > li::before{content:"";position:absolute;left:-21px;top:18px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--brass)}
+  .tl > li::before{content:"";position:absolute;left:-21px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2.5px solid var(--brass)}
   .tl > li.soon{border-color:var(--brass);background:var(--amberbg)}
   .tl > li.past::before{border-color:var(--red)}
   .tl > li.done::before{border-color:var(--green);background:var(--green)}
-  .tl .top{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;font-family:var(--mono);font-size:12.5px}
-  .tl h4{font-family:var(--display);font-size:16.5px;font-weight:600;margin:4px 0 2px}
-  .tl p{font-size:13.5px;margin:4px 0}
+  .tl .top{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;font-size:.92rem;margin-top:2px}
+  .tl p{margin:6px 0}
   .tl .row input[type=text]{flex:1 1 180px;min-width:0}
-  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;font-size:13.5px;max-width:92vw;z-index:50;display:none}
-  #toast.show{display:block}
-  footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:12px;margin-top:24px;text-align:center}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#14202e;color:#fff;border:1px solid #c9a24b;border-radius:10px;padding:12px 18px;width:max-content;max-width:92vw;z-index:50}
+  #toast:empty{display:none}
+  #impMsg:focus,#rateMsg:focus,#instMsg:focus,main:focus{outline:none}
+  .ponly{display:none}
+  .crisis{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 16px;margin:24px 0 0;font-size:.96rem}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mute);font-size:.88rem;margin-top:22px;text-align:center}
   footer p{max-width:680px;margin:0 auto 12px}
-  footer .un{font-family:var(--mono);font-weight:700;letter-spacing:2px;font-size:13px}
-  @media print{nav,.btn,.linkbtn,#toast{display:none!important}.view{display:block!important}}
+  footer .un{font-weight:700;letter-spacing:1.5px;font-size:.98rem}
+  .coffee{display:inline-flex;align-items:center;gap:10px;background:#f3d27a;color:#14202e;border:1px solid #7d5f1f;border-radius:999px;padding:8px 22px 8px 16px;min-height:48px;font-weight:700;font-size:1rem;text-decoration:none}
+  .coffee:hover{text-decoration:underline;text-underline-offset:3px}
+  .coffee svg{width:28px;height:28px}
+  @media(forced-colors:active){.btn,.coffee,.badge,.pill,.dial{border:1px solid}.bar > i{background:Highlight}}
+  @media print{
+    :root{color-scheme:light;--panel:#fff;--bg:#fff;--soft:#fff;--line:#bbb;--text:#000;--mute:#333;--head:#000;--inputbg:#fff;--green:#000;--red:#000;--amber:#000;--greenbg:#fff;--redbg:#fff;--amberbg:#fff;--link:#000;--track:#ddd}
+    nav,.btn,.linkbtn,#toast,.skip,.coffee,#staleRates,#sampleBar,details .panel{display:none!important}
+    header{background:none;color:#000} h1,.eyebrow,.sub,.chip b{color:#000} .brand svg{display:none}
+    .view{display:block!important;break-before:page} #v-dashboard{break-before:auto}
+    body.one .view:not(.active){display:none!important}
+    .card,.tl > li,tr{break-inside:avoid}
+    textarea{display:none!important}.ponly{display:block;white-space:pre-wrap;border:1px solid #bbb;border-radius:8px;padding:8px 10px;min-height:2.6em;font-weight:400}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main content</a>
 <header>
   <div class="wrap hdr">
-    <div>
-      <div class="eyebrow">Unofficial family reference</div>
-      <h1>Benefits Command Center</h1>
-      <div class="sub" id="hdrSub"></div>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="0" fill="#14202e"/><g transform="translate(-15.36 2.64) scale(1.06)"><path d="M131.55 380.45A176 176 0 1 1 380.45 380.45" fill="none" stroke="#3a4a5f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M131.55 380.45A176 176 0 1 1 390.82 142.87" fill="none" stroke="#c9a24b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 270L256 184L348 270" fill="none" stroke="#c9a24b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 300L256 249L312 300V350a13 13 0 0 1-13 13H213a13 13 0 0 1-13-13Z" fill="#ffffff"/></g></svg>
+      <div>
+        <div class="eyebrow">Unofficial and free</div>
+        <h1>Military Benefits Command Center</h1>
+        <div class="sub" id="hdrSub"></div>
+      </div>
     </div>
     <div class="chips" id="hdrChips"></div>
   </div>
 </header>
-<nav aria-label="Sections"><div class="navinner" id="nav"></div></nav>
+<nav aria-label="Sections">
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="nav"><span id="menuNow">Dashboard</span><span class="m"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14M1 8h14M1 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>All sections</span></button>
+  <ul id="nav"></ul>
+</nav>
 
-<main class="wrap">
-  <noscript><div class="callout red">This page needs JavaScript. If you are looking at a preview, save the file and open it in a web browser.</div></noscript>
-  <div class="callout red" id="noSave" style="display:none">This browser isn't letting the page save. Export a backup before you close it, or save the file and open it in a desktop browser.</div>
-  <div class="callout amber" id="staleRates" style="display:none"><span id="staleText"></span> <button class="btn" type="button" data-act="rates" style="margin-top:8px">Update VA figures</button></div>
+<main class="wrap" id="main" tabindex="-1">
+  <noscript><div class="callout red">This page needs JavaScript. If you're looking at a preview, save the file and open it in a web browser.</div></noscript>
+  <div class="callout red" id="noSave" hidden>This browser isn't letting the page save. Export a backup before you close it, or save the file and open it in a desktop browser.</div>
+  <div class="callout amber" id="sampleBar" hidden><b>This is a made-up sample.</b> Look around, then clear it and add your own. <div class="row"><button class="btn ghost" type="button" data-act="sample-clear">Clear the sample</button></div></div>
+  <div class="callout amber" id="staleRates" hidden><span id="staleText"></span> <div class="row"><button class="btn" type="button" data-act="rates">Update VA figures</button></div></div>
 
   <!-- DASHBOARD -->
   <div class="view" id="v-dashboard">
-    <div class="lead">Where things stand</div>
-    <p class="note">What the veteran receives, what the family may be entitled to, and what to look into next. Built so anyone in the family can pick it up.</p>
+    <h2 tabindex="-1">Where things stand</h2>
+    <p class="lead">VA and military retirement benefits in one place: what you receive, what your family may be entitled to, and what to look into next.</p>
     <details id="readMe">
       <summary>New to this? Read me first</summary>
-      <p style="font-size:14px">Start on <b>My Info</b>. Add your ratings, dependents and dates, and the other tabs fill in. Not ready? Load the sample there to look around, then clear it.</p>
+      <p>Add your ratings, dependents and dates on <b>My Info</b>, and the other sections fill in. It takes about 10 minutes with your award letter and rating decision nearby. What you type stays on this device.</p>
+      <div class="row"><a class="btn" href="#info" data-go="info">Start with My Info</a><button class="btn ghost" type="button" data-act="sample">Try it with a made-up sample</button></div>
+      <p style="margin-top:18px"><b>What each section is for</b></p>
       <ul class="plain">
-        <li><b>Rating Simulator:</b> see how a changed rating moves the combined number.</li>
-        <li><b>SMC Planner:</b> check for extra monthly payments.</li>
-        <li><b>Action Tracker:</b> a to-do list with forms and status.</li>
-        <li><b>Meds &amp; Secondary:</b> notes on medicines to go over with your doctor.</li>
-        <li><b>Benefits &amp; Programs:</b> federal programs, and a place for your state's.</li>
-        <li><b>For My Family:</b> what to do and who to call if something happens.</li>
-        <li><b>Milestones:</b> dates that change benefits, counted from today.</li>
-        <li><b>Glossary:</b> plain-English definitions.</li>
+        <li><a href="#simulator" data-go="simulator">Rating Simulator</a>: see how a changed rating moves the combined number.</li>
+        <li><a href="#smc" data-go="smc">SMC Planner</a>: check for extra monthly payments.</li>
+        <li><a href="#tracker" data-go="tracker">Action Tracker</a>: a to-do list with forms and status.</li>
+        <li><a href="#meds" data-go="meds">Meds &amp; Secondary</a>: notes on medicines to go over with your doctor.</li>
+        <li><a href="#benefits" data-go="benefits">Benefits &amp; Programs</a>: federal programs, and a place for your state's.</li>
+        <li><a href="#family" data-go="family">For My Family</a>: what to do and who to call if something happens.</li>
+        <li><a href="#milestones" data-go="milestones">Milestones</a>: dates that change benefits, counted from today.</li>
+        <li><a href="#glossary" data-go="glossary">Glossary</a>: what the short names mean, and help using this page.</li>
       </ul>
       <div class="panel" id="rateCard">
-        <div class="k">VA figures on this page</div>
-        <div id="rateDates" class="pt"></div>
+        <h3 class="k">VA figures on this page</h3>
+        <p id="rateDates"></p>
         <button class="btn" type="button" data-act="rates">Update VA figures</button>
-        <div class="callout" id="rateMsg" role="status" style="display:none"></div>
+        <div class="callout" id="rateMsg" tabindex="-1" hidden></div>
         <p class="note">Downloads the latest public rates. Nothing you typed is sent or changed. VA's own tables: <span id="rateLinks"></span>.</p>
       </div>
       <div class="panel" id="instCard">
-        <div class="k">Install it as an app</div>
-        <div id="instText" class="pt">Put it on your home screen and open it like any other app. It's free, and there's no app store or account.</div>
+        <h3 class="k">Install it as an app</h3>
+        <p id="instText">Put it on your home screen and open it like any other app. It's free, and there's no app store or account.</p>
         <div class="row" id="instBtns" style="margin-top:0"><button class="btn" type="button" data-act="install" data-os="ios">Install on iPhone or iPad</button><button class="btn" type="button" data-act="install" data-os="android">Install on Android</button></div>
-        <div class="callout" id="instMsg" role="status" style="display:none"></div>
+        <div class="callout" id="instMsg" tabindex="-1" hidden></div>
       </div>
     </details>
     <div class="grid cols-3">
-      <section class="card"><div class="dialwrap" style="justify-content:center;align-content:center;flex-direction:column;gap:10px;height:100%"><div class="dial" id="dDial"><div class="inner"><b id="dPct"></b><span>Combined</span></div></div><div class="note" id="dRound"></div></div></section>
+      <section class="card" aria-label="Combined rating"><div class="dialwrap mid"><div class="dial" id="dDial"><div class="inner"><b id="dPct"></b><span>Combined rating</span></div></div><div class="note" id="dRound"></div></div></section>
       <section class="card">
-        <div class="k">Monthly benefit income</div>
+        <h3 class="k">Monthly benefit income</h3>
         <div class="big green" id="dPay"></div>
         <div class="note" id="dPayNote"></div>
-        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0">
-        <div class="k">Status</div>
+        <hr>
+        <h3 class="k">Status</h3>
         <div id="dStatus" style="margin-top:6px"></div>
       </section>
-      <section class="card"><dl class="facts">
+      <section class="card" aria-label="Family"><dl class="facts">
         <dt>Household</dt><dd id="dHouse"></dd>
         <dt>Family health coverage</dt><dd id="dHealth"></dd>
-        <dt>Representative (free help)</dt><dd id="dVso"></dd>
+        <dt>VSO or other representative</dt><dd id="dVso"></dd>
       </dl></section>
     </div>
     <section class="card">
@@ -228,159 +319,169 @@
 
   <!-- MY INFO -->
   <div class="view" id="v-info">
-    <div class="lead">My Info</div>
-    <p class="note">Fill in what you want and skip the rest. It saves in this browser as you type.</p>
-    <div class="callout red"><b>Leave these out:</b> Social Security numbers, VA file numbers, bank or card details, and passwords. First names, nicknames or initials are enough. If a number looks like one of these, the page won't save it.</div>
+    <h2 tabindex="-1">My Info</h2>
+    <p class="lead">Fill in what you want and skip the rest. It saves on this device as you type. The <a href="#glossary" data-go="glossary">Glossary</a> explains the short names.</p>
+    <div class="callout red"><b>Leave these out:</b> Social Security numbers, VA file numbers, bank or card details and passwords. First names, nicknames or initials are enough. If a number looks like one of these, the page won't save it.</div>
     <section class="card">
-      <h3>About</h3>
+      <h3>About you</h3>
       <div class="form">
-        <label>Name for this page<input class="fill" type="text" maxlength="60" data-bind="profile.title" placeholder="e.g., Our family"></label>
-        <label>Accredited representative (VSO)<input class="fill" type="text" maxlength="80" data-bind="profile.vso" placeholder="name or organization"></label>
+        <label>Name for this page<input class="fill" type="text" maxlength="60" data-bind="profile.title" placeholder="e.g., Our family" autocomplete="off"></label>
+        <label>VSO or other representative<input class="fill" type="text" maxlength="80" data-bind="profile.vso" placeholder="name or organization" autocomplete="off"></label>
         <label>Combined rating on your award letter<select class="fill" data-bind="profile.rating" id="ratingSel"></select></label>
-        <label>Rated 100% (or paid at 100% for TDIU) since<input class="fill" type="date" data-bind="profile.since"></label>
+        <label>Rated 100%, or paid at 100% for TDIU, since<span class="hint">Leave this blank if you've never been at 100%.</span><input class="fill" type="date" data-bind="profile.since"></label>
         <label>Military retirement<select class="fill" data-bind="profile.retired"><option value="">Not retired, or not sure</option><option value="years">Retired on years of service</option><option value="medical">Medically retired</option></select></label>
         <label>Family health coverage<select class="fill" data-bind="profile.health"><option value="">Not set</option><option value="tricare">TRICARE</option><option value="champva">CHAMPVA</option><option value="other">Other</option></select></label>
         <label class="chk"><input type="checkbox" data-bind="profile.pt"> <span>My letter says Permanent and Total (P&amp;T)</span></label>
+        <label class="chk"><input type="checkbox" data-bind="profile.tdiu"> <span>I'm paid at the 100% rate for TDIU (Individual Unemployability)</span></label>
       </div>
     </section>
     <section class="card">
       <h3>Rated conditions</h3>
-      <p class="note">Copy these from your rating decision. The side matters for paired arms and legs, and the body area is used for the SMC-S check.</p>
-      <div class="tablewrap"><table><thead><tr><th>Condition</th><th>Rating</th><th>Side</th><th>Body area</th><th></th></tr></thead><tbody id="condRows"></tbody></table></div>
-      <div class="row"><button class="btn ghost" data-act="add-conditions">Add a condition</button><span class="note" id="condSum"></span></div>
+      <p class="note">Copy these from your rating decision, the letter that lists each condition and its rating. The side matters for paired arms and legs, and the body area is used for the SMC-S check.</p>
+      <table class="stack"><caption class="sr">Your rated conditions</caption><thead><tr><th scope="col">Condition</th><th scope="col">Rating</th><th scope="col">Side</th><th scope="col">Body area</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="condRows"></tbody></table>
+      <div class="row"><button class="btn ghost" type="button" data-act="add-conditions">Add a condition</button></div>
+      <p class="note" id="condSum" role="status"></p>
     </section>
     <section class="card">
       <h3>Dependents</h3>
       <p class="note">Birthdays are optional and only used to work out dates. VA adds money for dependents at a combined rating of 30% or higher.</p>
       <div class="form">
-        <label class="chk"><input type="checkbox" data-bind="spouse.on"> <span>Married</span></label>
+        <label class="chk"><input type="checkbox" data-bind="spouse.on"> <span>Married, and my spouse is on my VA award</span></label>
         <label>Dependent parents on the award<select class="fill" data-bind="profile.parents"><option value="0">None</option><option value="1">1</option><option value="2">2</option></select></label>
-        <label>Spouse's first name or initials<input class="fill" type="text" maxlength="40" data-bind="spouse.name"></label>
+        <label>Spouse's first name or initials<input class="fill" type="text" maxlength="40" data-bind="spouse.name" autocomplete="off"></label>
         <label>Spouse's birthday<input class="fill" type="date" data-bind="spouse.dob"></label>
       </div>
-      <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Child</th><th>Birthday</th><th>On the award as</th><th></th></tr></thead><tbody id="kidRows"></tbody></table></div>
-      <div class="row"><button class="btn ghost" data-act="add-kids">Add a child</button></div>
-      <div id="kidWarn" class="note" role="status"></div>
+      <p class="note" id="spouseNote"></p>
+      <table class="stack" style="margin-top:14px"><caption class="sr">Your children</caption><thead><tr><th scope="col">Child</th><th scope="col">Birthday</th><th scope="col">On the award as</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="kidRows"></tbody></table>
+      <div class="row"><button class="btn ghost" type="button" data-act="add-kids">Add a child</button></div>
+      <p id="kidWarn" class="note" role="status"></p>
     </section>
     <section class="card">
       <h3>Monthly pay</h3>
-      <p class="note">The page estimates VA pay from your rating and dependents. Your award letter is always right, so enter its amount if you have it.</p>
+      <p class="note">The page estimates VA pay from your rating and dependents. It leaves out SMC and the extra for a spouse who needs Aid and Attendance. Your award letter is what counts, so enter its amount if you have it.</p>
       <div class="form">
-        <label>VA monthly amount from your letter (optional)<input class="fill" type="text" inputmode="decimal" maxlength="12" data-bind="profile.vaPay" placeholder="leave blank to use the estimate"></label>
+        <label>VA monthly amount from your letter (optional)<input class="fill" type="text" inputmode="decimal" maxlength="12" data-bind="profile.vaPay" placeholder="leave blank to use the estimate" autocomplete="off"></label>
         <div class="fld">Estimate<div class="big" id="estPay"></div></div>
       </div>
-      <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Other monthly benefit</th><th>Amount</th><th></th></tr></thead><tbody id="payRows"></tbody></table></div>
-      <div class="row"><button class="btn ghost" data-act="add-pay">Add other pay</button><span class="note">For example CRSC, retired pay, SSDI.</span></div>
+      <table class="stack" style="margin-top:14px"><caption class="sr">Other monthly benefits</caption><thead><tr><th scope="col">Other monthly benefit</th><th scope="col">Amount</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="payRows"></tbody></table>
+      <div class="row"><button class="btn ghost" type="button" data-act="add-pay">Add other pay</button><span class="note">For example, CRSC, retired pay or SSDI.</span></div>
     </section>
     <section class="card">
       <h3>Backup</h3>
-      <p class="note">Everything you type is in the backup, as plain text. Keep it somewhere private. Importing replaces what is on the page now.</p>
-      <div class="row"><button class="btn" data-act="export">Export a backup</button><button class="btn ghost" data-act="import">Import a backup</button></div>
-      <div class="row"><button class="btn ghost" data-act="sample">Load made-up sample</button><button class="linkbtn" data-act="clear">Clear everything</button></div>
+      <p class="note">Your info is only on this device, so a lost phone or a cleared browser takes it with it. On an iPhone, Safari can also erase it after about a week without a visit. The installed app is safer, and a backup is safest. A backup holds everything you typed as plain text, so keep it somewhere private.</p>
+      <p id="lastBackup"></p>
+      <div class="row"><button class="btn" type="button" data-act="export">Export a backup</button><button class="btn ghost" type="button" data-act="import">Import a backup</button></div>
+      <div class="callout amber" id="impMsg" tabindex="-1" hidden></div>
+      <div class="row"><button class="btn ghost" type="button" data-act="sample">Load a made-up sample</button><button class="linkbtn" type="button" data-act="clear">Erase everything</button></div>
     </section>
   </div>
 
   <!-- RATING SIMULATOR -->
   <div class="view" id="v-simulator">
-    <div class="lead">Rating Simulator</div>
-    <p class="note">A sandbox. Change a rating to see what it does to the total. Nothing is filed or saved.</p>
+    <h2 tabindex="-1">Rating Simulator</h2>
+    <p class="lead">A place to try things. Change a rating to see what it does to the total. Nothing is filed or saved.</p>
     <div class="grid cols-2">
-      <section class="card"><h3>Conditions</h3><div class="tablewrap"><table><thead><tr><th>Condition</th><th>Now</th><th>What if</th></tr></thead><tbody id="simRows"></tbody></table></div>
-        <div class="row"><button class="btn ghost" data-act="sim-reset">Reset</button></div></section>
+      <section class="card"><h3>Conditions</h3><table><caption class="sr">Try a different rating for each condition</caption><thead><tr><th scope="col">Condition</th><th scope="col">Now</th><th scope="col">What if</th></tr></thead><tbody id="simRows"></tbody></table>
+        <div class="row"><button class="btn ghost" type="button" data-act="sim-reset">Reset</button></div></section>
       <section class="card"><h3>Result</h3>
         <div class="dialwrap" style="margin:14px 0"><div class="dial" id="sDial"><div class="inner"><b id="sPct"></b><span>What if</span></div></div>
-          <div><div class="note">Now</div><div class="big" id="sNow"></div><div class="note" style="margin-top:8px">VA rounding, what if</div><div id="sExact" style="font-family:var(--mono)"></div></div></div>
-        <table><tr><td>Estimated VA pay now</td><td class="num" id="sPayNow"></td></tr><tr><td><b>Estimated VA pay, what if</b></td><td class="num" id="sPayNew"></td></tr></table>
-        <div class="callout" id="sNote"></div>
+          <div><div class="note">Now</div><div class="big" id="sNow"></div><div class="note" style="margin-top:8px">What-if total, before and after rounding</div><div id="sExact"></div></div></div>
+        <p class="note" id="sLetter"></p>
+        <table><caption class="sr">Estimated pay</caption><tbody><tr><th scope="row">Estimated VA pay now</th><td class="num" id="sPayNow"></td></tr><tr><th scope="row">Estimated VA pay, what if</th><td class="num" id="sPayNew"></td></tr></tbody></table>
+        <div class="callout" id="sNote" role="status"></div>
       </section>
     </div>
-    <details><summary>How the math works</summary><p class="note">Ratings don't add up like normal numbers. VA starts with the highest and applies each next one to what is left, then rounds once at the end to the nearest 10% (38 CFR 4.25). Totals ending in 1 to 4 round down, and 5 to 9 round up. So 48% pays as 50%, but 44% pays as 40%. When both arms or both legs have a rating of 10% or more, a small bilateral factor is added first (38 CFR 4.26). This page does both. VA's own calculation decides.</p></details>
+    <details><summary>How the math works</summary><p>Ratings don't add up like normal numbers. VA starts with the highest and applies each next one to what is left, then rounds once at the end to the nearest 10% (38 CFR 4.25). Totals ending in 1 to 4 round down, and 5 to 9 round up. So 48% pays as 50%, but 44% pays as 40%.</p><p>When both arms or both legs have a rating of 10% or more, a small bilateral factor is added first. VA leaves a condition out of it if that helps you (38 CFR 4.26). This page does all of that. VA's own calculation decides.</p></details>
   </div>
 
   <!-- SMC PLANNER -->
   <div class="view" id="v-smc">
-    <div class="lead">SMC Planner</div>
-    <p class="note">Special Monthly Compensation (SMC) is extra tax-free pay for certain serious losses or situations. This covers the two most common kinds. There are higher levels a VSO can check.</p>
+    <h2 tabindex="-1">SMC Planner</h2>
+    <p class="lead">Special Monthly Compensation (SMC) is extra tax-free pay for certain serious losses or situations. This covers the two most common kinds. There are higher levels a VSO can check.</p>
     <section class="card">
       <h3>SMC-S, "housebound"</h3>
-      <p class="note">There are two ways in: one condition rated 100% plus separate conditions worth 60% or more in a different part of the body, or being permanently housebound because of service-connected conditions (38 CFR 3.350(i)).</p>
-      <div class="form"><label>Count a TDIU award based on one condition as 100%<select class="fill" id="tdiuSel"></select></label></div>
-      <table style="margin-top:10px"><tbody id="smcsRows"></tbody></table>
-      <div class="callout" id="smcsNote"></div>
+      <p>You first need one single condition rated 100%, or TDIU based on one condition. A combined 100% doesn't count. Then there are two ways in:</p>
+      <ul class="plain"><li>separate conditions that combine to 60% or more, or</li><li>being permanently housebound because of service-connected conditions (38 CFR 3.350(i)).</li></ul>
+      <div class="form"><label>TDIU based on one condition? Choose it to count it as 100%<select class="fill" id="tdiuSel"></select></label></div>
+      <table style="margin-top:12px"><caption class="sr">SMC-S check by ratings</caption><tbody id="smcsRows"></tbody></table>
+      <div class="callout" id="smcsNote" role="status"></div>
     </section>
     <section class="card">
       <h3>SMC-K, loss or loss of use <span class="note" id="kRate"></span></h3>
-      <p class="note">Paid on top of your regular rate for each qualifying loss, up to a legal ceiling. Tick only what a provider could document and link to service or to a service-connected condition.</p>
-      <div id="kRows" class="form"></div>
+      <p class="note">Paid on top of your regular rate for each qualifying loss, up to a legal limit. Check only what a provider could document and link to service or to a service-connected condition.</p>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="sr">Losses that can qualify for SMC-K</legend><div id="kRows" class="form"></div></fieldset>
     </section>
     <section class="card">
       <h3>Projection</h3>
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="smcsOn"> <span>Show the total as if SMC-S were awarded</span></label>
-      <table style="margin-top:10px">
-        <tr><td>VA pay now</td><td class="num" id="pBase"></td></tr>
-        <tr><td>SMC-S difference</td><td class="num" id="pS"></td></tr>
-        <tr><td>SMC-K</td><td class="num" id="pK"></td></tr>
-        <tr><td><b>Projected VA pay</b></td><td class="num" id="pTot"></td></tr>
-      </table>
+      <label class="chk"><input type="checkbox" id="smcsOn"> <span>Show the total as if SMC-S were awarded</span></label>
+      <table style="margin-top:6px"><caption class="sr">Projected monthly VA pay</caption><tbody>
+        <tr><th scope="row">VA pay now</th><td class="num" id="pBase"></td></tr>
+        <tr><th scope="row">SMC-S difference</th><td class="num" id="pS"></td></tr>
+        <tr><th scope="row">SMC-K</th><td class="num" id="pK"></td></tr>
+        <tr><th scope="row">Projected VA pay</th><td class="num" id="pTot"></td></tr>
+      </tbody></table>
+      <div class="callout amber" id="pCap" hidden></div>
       <p class="note">An estimate only. VA decides eligibility.</p>
     </section>
   </div>
 
   <!-- ACTION TRACKER -->
   <div class="view" id="v-tracker">
-    <div class="lead">Action Tracker</div>
-    <p class="note">A starter list. Remove what doesn't apply, add your own, and keep the status current.</p>
+    <h2 tabindex="-1">Action Tracker</h2>
+    <p class="lead">A starter list. Remove what doesn't apply, add your own, and keep the status current.</p>
     <section class="card">
-      <div class="row" style="margin-top:0">
-        <label class="note">Show <select id="trFilter"><option value="all">all priorities</option><option>High</option><option>Med</option><option>Low</option></select></label>
-        <div style="flex:1;min-width:160px"><div class="progress"><i id="trFill"></i></div><div class="note" id="trText"></div></div>
+      <div class="row" style="margin:0 0 14px;gap:14px 24px">
+        <label class="fld" style="flex:0 1 220px">Show<select id="trFilter"><option value="all">All priorities</option><option value="High">High</option><option value="Med">Medium</option><option value="Low">Low</option></select></label>
+        <div style="flex:1;min-width:200px"><div class="note" id="trText" style="margin-bottom:5px"></div><div class="bar" id="trBar" role="progressbar" aria-labelledby="trText" aria-valuemin="0"><i id="trFill"></i></div></div>
       </div>
-      <div class="tablewrap"><table style="min-width:820px"><thead><tr><th>Priority</th><th>Action</th><th>Form or office</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="trRows"></tbody></table></div>
-      <div class="row"><button class="btn ghost" data-act="tr-restore">Bring back removed starters</button></div>
+      <table class="stack"><caption class="sr">Your actions</caption><thead><tr><th scope="col" style="width:112px">Priority</th><th scope="col">Action</th><th scope="col">Form or office</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="trRows"></tbody></table>
+      <div class="row"><button class="btn ghost" type="button" data-act="tr-restore">Bring back removed starters</button></div>
     </section>
     <section class="card"><h3>Add an action</h3>
       <form class="form three" id="trForm" autocomplete="off">
-        <label>What to do<input type="text" id="trTitle" required maxlength="120"></label>
+        <label>What to do (required)<input type="text" id="trTitle" required maxlength="120"></label>
         <label>Form or office<input type="text" id="trWhere" maxlength="120"></label>
-        <label>Priority<select id="trPri"><option>High</option><option selected>Med</option><option>Low</option></select></label>
-        <div><button class="btn" type="submit">Add</button></div>
+        <label>Priority<select id="trPri"><option value="High">High</option><option value="Med" selected>Medium</option><option value="Low">Low</option></select></label>
+        <div><button class="btn" type="submit">Add this action</button></div>
       </form></section>
   </div>
 
   <!-- MEDS -->
   <div class="view" id="v-meds">
-    <div class="lead">Meds &amp; Secondary</div>
-    <p class="note">A new condition caused by a service-connected one can be claimed as "secondary". That can include a side effect of its treatment. Use this list to prepare for a talk with your doctor and VSO.</p>
+    <h2 tabindex="-1">Meds &amp; Secondary</h2>
+    <p class="lead">A new condition caused or made worse by a service-connected one can be claimed as "secondary." That can include a side effect of its treatment. Use this list to prepare for a talk with your doctor and VSO.</p>
     <div class="callout amber"><b>Not medical advice.</b> Don't stop or change a medicine because of anything here. Only claim what is true and in your records.</div>
     <section class="card">
       <h3>Medicines</h3>
-      <div class="tablewrap"><table><thead><tr><th>Medicine</th><th>What it's for</th><th>Side effects or questions to raise</th><th></th></tr></thead><tbody id="medRows"></tbody></table></div>
-      <div class="row"><button class="btn ghost" data-act="add-meds">Add a medicine</button></div>
+      <table class="stack"><caption class="sr">Your medicines</caption><thead><tr><th scope="col">Medicine</th><th scope="col">What it's for</th><th scope="col">Side effects or questions to raise</th><th scope="col"><span class="sr">Remove</span></th></tr></thead><tbody id="medRows"></tbody></table>
+      <div class="row"><button class="btn ghost" type="button" data-act="add-meds">Add a medicine</button></div>
     </section>
     <section class="card">
       <h3>Building a secondary claim</h3>
       <ol class="steps">
-        <li>Get the new condition diagnosed and into your medical records.</li>
-        <li>Ask the provider if it is at least as likely as not caused or made worse by the service-connected condition, and to put the reason in writing.</li>
-        <li>File on VA Form 21-526EZ, with your VSO's help if you can.</li>
+        <li><b>Lock in your start date.</b> Tell VA you <a href="https://www.va.gov/resources/your-intent-to-file-a-va-claim/" target="_blank" rel="noopener noreferrer">intend to file</a>, online or by phone. You then have one year to send the claim, and back pay can start from that day.</li>
+        <li><b>Get it on record.</b> Have the new condition diagnosed and in your medical records.</li>
+        <li><b>Ask for the link in writing.</b> Ask the provider if it is at least as likely as not caused or made worse by the service-connected condition, and why. If it got worse, include records that show how it was before.</li>
+        <li><b>File</b> on VA Form 21-526EZ, with your VSO's help if you can.</li>
       </ol>
     </section>
   </div>
 
   <!-- BENEFITS -->
   <div class="view" id="v-benefits">
-    <div class="lead">Benefits &amp; Programs</div>
-    <p class="note">Common programs and who they are generally for. Check the linked page before you act, because rules change.</p>
-    <div class="callout amber"><b>School-age child? This one is a choice.</b> A child can't be paid Chapter 35 and also bring in the VA school-child add-on (Form 21-674). Once the child starts school on Chapter 35, that choice is final. Taking the add-on first doesn't block Chapter 35 later (38 CFR 21.3023). Ask a VSO before the child applies.</div>
-    <section class="card"><h3>Federal</h3><div class="tablewrap"><table style="min-width:640px"><thead><tr><th>Program</th><th>What it does</th><th>Generally for</th></tr></thead><tbody id="progRows"></tbody></table></div></section>
+    <h2 tabindex="-1">Benefits &amp; Programs</h2>
+    <p class="lead">Common programs and who they're generally for. Check the linked page before you act, because rules change.</p>
+    <div class="callout" id="lawNote"><b>New law, signed December 28, 2026.</b> The Major Richard Star Take Care of America's Veterans Act lets medical retirees with a combat-related disability keep full retired pay along with VA pay. It also changes some survivor benefits. VA and the military pay offices are still working out the details, so ask before you change anything. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9237enr/html/BILLS-119hr9237enr.htm" target="_blank" rel="noopener noreferrer">Read the law</a></div>
+    <div class="callout amber"><b>Child 18 or older in school? This one is a choice.</b> If the veteran is Permanent and Total, the child may be able to get Chapter 35. From age 18, a child can't be paid Chapter 35 and also bring in the VA school-child add-on (Form 21-674). Once the first Chapter 35 payment is made, that choice is final. Taking the add-on first doesn't block Chapter 35 later (38 CFR 21.3023). Ask a VSO before the child applies.</div>
+    <div id="progRows"></div>
     <section class="card">
       <h3>Your state</h3>
       <p class="note">States set their own benefits, and some are large. Search for "[your state] department of veterans affairs", or ask your county veterans office, then keep what you find here.</p>
       <div class="form">
         <label>State veterans office<input class="fill" type="text" maxlength="160" data-bind="state.office" placeholder="name, phone, website"></label>
         <label>County veterans office<input class="fill" type="text" maxlength="160" data-bind="state.county" placeholder="name, phone"></label>
-        <label>Property tax relief<textarea class="fill" maxlength="600" data-bind="state.tax" placeholder="Who qualifies? Is there an income limit? What proof do they want?"></textarea></label>
-        <label>Education for spouse or children<textarea class="fill" maxlength="600" data-bind="state.edu" placeholder="Does it stack with federal benefits?"></textarea></label>
+        <label>Property tax relief<span class="hint">Who qualifies? Is there an income limit? What proof do they want?</span><textarea class="fill" maxlength="600" data-bind="state.tax"></textarea></label>
+        <label>Education for a spouse or children<span class="hint">Can it be used along with federal benefits?</span><textarea class="fill" maxlength="600" data-bind="state.edu"></textarea></label>
         <label>Vehicle, license plates, parks, hunting and fishing<textarea class="fill" maxlength="600" data-bind="state.other"></textarea></label>
         <label>Health and disability programs<textarea class="fill" maxlength="600" data-bind="state.health"></textarea></label>
       </div>
@@ -389,72 +490,93 @@
 
   <!-- FOR MY FAMILY -->
   <div class="view" id="v-family">
-    <div class="lead">For My Family</div>
-    <p class="note">If something happens to the veteran, start here.</p>
-    <section class="card" style="border-color:var(--brass)"><h3>File for DIC within one year</h3>
-      <p style="font-size:14px;margin:8px 0">DIC is the monthly survivor payment. If VA gets the claim (VA Form 21P-534EZ) within one year of the death, pay can go back to the first day of the month the veteran died. After one year, it starts from the date VA gets the claim, and the earlier months are lost.</p>
-      <label class="fld" style="max-width:280px">Date of death, only if it's needed<input class="fill" type="date" data-bind="contacts.passed"></label>
+    <h2 tabindex="-1">For My Family</h2>
+    <p class="lead">If the veteran has died, we're sorry for your loss. Start here. You don't have to do it all today. A VSO, a trained helper from a veterans group, can do the paperwork with you for free.</p>
+    <div class="row"><button class="btn ghost" type="button" data-act="print">Print this page</button></div>
+    <section class="card first"><h3>First steps</h3><ol class="steps">
+      <li><b>Call the funeral home.</b> Ask for several certified copies of the death certificate, including some that show the cause of death. VA, the military pay office and insurers ask for them. For burial in a VA national cemetery, call <a href="tel:+18005351117">1-800-535-1117</a>.</li>
+      <li><b>Call VA</b> at <a href="tel:+18008271000">1-800-827-1000</a> (TTY 711) and press 5 to report the death. Ask about survivor and burial benefits.</li>
+      <li><b>If the veteran was retired from the military, call DFAS</b>, the military pay office, at <a href="tel:+18003211080">1-800-321-1080</a>. Retired pay stops. If the veteran chose the Survivor Benefit Plan (SBP), which pays the family part of the retired pay, those payments aren't automatic. DFAS mails a form, DD 2656-7, to send back with a death certificate. Coast Guard, NOAA and Public Health Service retirees may have a different pay office.</li>
+      <li><b>Call Social Security</b> at <a href="tel:+18007721213">1-800-772-1213</a> (TTY 1-800-325-0778) about survivor benefits. You can't apply for those online.</li>
+      <li><b>Contact the VSO</b><span id="fVso"></span> about filing for DIC, the monthly survivor payment. The next box has the deadline.</li>
+      <li><b>Call any life insurance company.</b> For life insurance through the military (SGLI or VGLI), call <a href="tel:+18004191473">1-800-419-1473</a>. For other VA policies, call <a href="tel:+18006698477">1-800-669-8477</a>.</li>
+      <li><b>Gather papers:</b> the DD-214 (discharge paper), marriage and birth certificates, VA letters and retirement papers.</li>
+      <li><b>Watch for scams.</b> Never sign a blank form. Tell the bank and the credit bureaus about the death.</li>
+    </ol></section>
+    <section class="card first"><h3>File for DIC within one year</h3>
+      <p>DIC is a tax-free monthly payment to survivors. If VA gets the claim (VA Form 21P-534EZ) within one year of the death, pay can go back to the first day of the month the veteran died. After one year, it starts from the date VA gets the claim, and the earlier months are lost.</p>
+      <p><b>Not ready to file?</b> Tell VA you <a href="https://www.va.gov/resources/your-intent-to-file-a-va-claim/" target="_blank" rel="noopener noreferrer">intend to file</a> for DIC, online or by phone. That can hold your date for up to a year while you finish the form.</p>
+      <label class="fld" style="max-width:300px">Date of death (optional)<input class="fill" type="date" data-bind="contacts.passed"></label>
       <div class="callout" id="dicClock" role="status"></div>
-      <p class="note">Source: <a href="https://www.va.gov/disability/effective-date/" target="_blank" rel="noopener noreferrer">effective dates on VA.gov</a>. Survivors who never filed can still apply after a year.</p>
+      <p class="note">Source: <a href="https://www.va.gov/disability/effective-date/" target="_blank" rel="noopener noreferrer">effective dates on VA.gov</a>. Survivors who never filed can still apply after a year. If the death was on active duty, the form is 21P-534a and a casualty assistance officer helps with it.</p>
     </section>
-    <section class="card"><h3>First steps</h3><ol class="steps">
-      <li><b>Call VA</b> at 1-800-827-1000 to report the death and ask about survivor and burial benefits.</li>
-      <li><b>If retired from the military, call DFAS</b> at 1-800-321-1080. Retired pay stops, and any SBP payment to the spouse starts with them.</li>
-      <li><b>Call Social Security</b> at 1-800-772-1213 about survivor benefits.</li>
-      <li><b>Contact the VSO</b><span id="fVso"></span> about filing VA Form 21P-534EZ for DIC. The one-year clock is above.</li>
-      <li><b>Gather papers:</b> DD-214, marriage and birth certificates, VA letters and retirement papers.</li>
-    </ol>
-    <p class="note">Payments that arrive after a death usually have to be returned, so leave that money alone.</p></section>
-    <section class="card"><h3>What survivors may receive</h3><div class="tablewrap"><table style="min-width:620px"><thead><tr><th>Benefit</th><th>What it is</th><th>Good to know</th></tr></thead><tbody id="survRows"></tbody></table></div></section>
+    <section class="card"><h3>Money that arrives after the death</h3>
+      <p>Set it aside until you know whether it has to go back.</p>
+      <ul class="plain">
+        <li><b>VA pay:</b> a surviving spouse can usually keep the veteran's payment for the month of the death. If it doesn't come, or was taken back, call VA.</li>
+        <li><b>Social Security:</b> the payment for the month of the death has to go back.</li>
+        <li><b>Military retired pay:</b> DFAS takes back payments sent after the death, then pays what was owed up to that day. The form for that is SF 1174.</li>
+      </ul>
+      <p>If the veteran had a VA claim or appeal open, a survivor can ask to take it over (VA Form 21P-0847) within one year of the death.</p></section>
+    <section class="card"><h3>What survivors may receive</h3><table class="stack"><caption class="sr">Benefits for survivors</caption><thead><tr><th scope="col">Benefit</th><th scope="col">What it is</th><th scope="col">Good to know</th></tr></thead><tbody id="survRows"></tbody></table></section>
+    <section class="card"><h3>Someone to talk to</h3>
+      <p>Vet Centers offer free grief counseling to some families. Call <a href="tel:+18779278387">1-877-927-8387</a> and ask if you qualify. In a crisis, call <a href="tel:988">988</a> and press 1, or text <a href="sms:838255">838255</a>, any time.</p></section>
     <section class="card"><h3>Contacts and papers</h3>
-      <p class="note">Write where things are kept, not the numbers on them.</p>
+      <p class="note">For the veteran to fill in now. Write where things are kept, not the numbers on them.</p>
       <div class="form">
-        <label>VSO phone or email<input class="fill" type="text" maxlength="120" data-bind="contacts.vso"></label>
-        <label>Attorney or other contact<input class="fill" type="text" maxlength="120" data-bind="contacts.other"></label>
+        <label>VSO phone or email<input class="fill" type="text" maxlength="120" data-bind="contacts.vso" autocomplete="off"></label>
+        <label>Attorney or other contact<input class="fill" type="text" maxlength="120" data-bind="contacts.other" autocomplete="off"></label>
         <label>Papers are kept at<input class="fill" type="text" maxlength="160" data-bind="contacts.papers" placeholder="e.g., fire safe in the office"></label>
         <label>Logins are kept at<input class="fill" type="text" maxlength="160" data-bind="contacts.logins" placeholder="e.g., password manager (no passwords here)"></label>
         <label>SBP election<input class="fill" type="text" maxlength="120" data-bind="contacts.sbp" placeholder="elected? who is covered?"></label>
         <label>Last reviewed<input class="fill" type="date" data-bind="contacts.reviewed"></label>
         <label class="wide">Wishes and notes<textarea class="fill" maxlength="1500" data-bind="contacts.notes"></textarea></label>
       </div>
-      <div class="row"><button class="btn" data-act="export">Export a backup</button></div></section>
+      <div class="row"><button class="btn" type="button" data-act="export">Export a backup</button></div></section>
   </div>
 
   <!-- MILESTONES -->
   <div class="view" id="v-milestones">
-    <div class="lead">Milestones</div>
-    <p class="note">Dates that change benefits, counted from today. Age dates come from the birthdays on My Info.</p>
+    <h2 tabindex="-1">Milestones</h2>
+    <p class="lead">Dates that change benefits, counted from today. Age dates come from the birthdays on <a href="#info" data-go="info">My Info</a>.</p>
     <div class="grid cols-3">
-      <div class="stat"><div class="k">Next up</div><div class="big" id="mNext"></div><div class="note" id="mNextWhat"></div></div>
-      <div class="stat"><div class="k">Next 90 days</div><div class="big" id="m90"></div><div class="note">open items</div></div>
-      <div class="stat"><div class="k">Past, not done</div><div class="big" id="mPast"></div><div class="note">worth checking</div></div>
+      <section class="card"><h3 class="k">Next up</h3><div class="big" id="mNext"></div><div class="note" id="mNextWhat"></div></section>
+      <section class="card"><h3 class="k">Next 90 days</h3><div class="big" id="m90"></div><div class="note">open items</div></section>
+      <section class="card"><h3 class="k">Past, not done</h3><div class="big" id="mPast"></div><div class="note">worth checking</div></section>
     </div>
     <section class="card"><div class="row" style="margin-top:0;justify-content:space-between"><h3>Timeline</h3><label class="chk"><input type="checkbox" id="mDone"> <span>Show done</span></label></div><ul class="tl" id="mList"></ul></section>
     <section class="card"><h3>Add a date</h3>
       <form class="form three" id="msForm" autocomplete="off">
-        <label>What<input type="text" id="msTitle" required maxlength="120" placeholder="e.g., Renew ID cards"></label>
-        <label>Date<input type="date" id="msDate" required></label>
-        <label class="chk" style="align-self:end;padding-bottom:8px"><input type="checkbox" id="msRecur"> <span>Every year</span></label>
+        <label>What (required)<input type="text" id="msTitle" required maxlength="120" placeholder="e.g., Renew ID cards"></label>
+        <label>Date (required)<input type="date" id="msDate" required></label>
+        <label class="chk"><input type="checkbox" id="msRecur"> <span>Every year</span></label>
         <label class="wide">What to do<input type="text" id="msTodo" maxlength="300"></label>
-        <div><button class="btn" type="submit">Add</button></div>
+        <div><button class="btn" type="submit">Add this date</button></div>
       </form></section>
   </div>
 
   <!-- GLOSSARY -->
   <div class="view" id="v-glossary">
-    <div class="lead">Glossary</div>
+    <h2 tabindex="-1">Glossary</h2>
+    <p class="lead">The terms and short names you'll see here and in VA letters.</p>
     <section class="card"><dl class="gloss" id="gloss"></dl></section>
+    <section class="card"><h3>Using this page</h3>
+      <p>It's built and tested against the WCAG 2.2 Level AA accessibility guidelines, so it should work with a keyboard, a screen reader, large text and dark mode. It hasn't been certified by anyone.</p>
+      <p>Something hard to use, or a figure that looks wrong? <a href="https://github.com/asianguy-based/benefits-command-center-template/issues" target="_blank" rel="noopener noreferrer">Report it on GitHub</a>. Reports are public, so leave out anything about you or your claim.</p></section>
   </div>
 
-  <footer>
-    <p class="un">UNOFFICIAL</p>
-    <p>Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: <a href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">find one on VA.gov</a>.</p>
-    <p id="credit">Template created by <b>Jeffrey McConnell, SFC (Retired), US Army</b>. Free to share and change if you keep this credit: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://github.com/asianguy-based/benefits-command-center-template" target="_blank" rel="noopener noreferrer">Get a blank copy</a>.</p>
-    <p><a href="https://buymeacoffee.com/asianguy.based" target="_blank" rel="noopener noreferrer">https://buymeacoffee.com/asianguy.based</a></p>
-  </footer>
+  <aside class="crisis" aria-label="Crisis line"><b>In crisis, or worried about a veteran?</b> Call <a href="tel:988">988</a> and press 1, or text <a href="sms:838255">838255</a>. The Veterans Crisis Line is free, confidential and open all day, every day.</aside>
 </main>
-<div id="toast" role="status" aria-live="polite"></div>
-<input type="file" id="impFile" accept=".json,application/json" style="display:none" aria-label="Backup file">
+<footer><div class="wrap">
+  <p class="un">UNOFFICIAL</p>
+  <p>Not made by, endorsed by or affiliated with the U.S. Department of Veterans Affairs or any government agency. Informational only, not legal, medical or financial advice. An accredited VSO can confirm what applies to you for free: <a href="https://www.va.gov/get-help-from-accredited-representative/find-rep/" target="_blank" rel="noopener noreferrer">find one on VA.gov</a>.</p>
+  <p id="credit">Template created by <b>Jeffrey McConnell, SFC (Retired), US Army</b>. Free to share and change if you keep this credit: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. <a href="https://github.com/asianguy-based/benefits-command-center-template" target="_blank" rel="noopener noreferrer">Get a blank copy</a>.</p>
+  <p style="margin-top:18px"><a class="coffee" href="https://buymeacoffee.com/asianguy.based" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#14202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h16v8a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#fff"/><path d="M22 15h2.5a3.5 3.5 0 0 1 0 7H22"/><path d="M11 4c-1.5 1.8 1.5 3 0 5M17 4c-1.5 1.8 1.5 3 0 5"/></svg>Buy me a coffee</a></p>
+  <p>Optional support for the person who made this. Every part of it is free.</p>
+</div></footer>
+<div id="toast" aria-hidden="true"></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<input type="file" id="impFile" accept=".json,application/json" hidden aria-label="Backup file">
 
 <script>
 "use strict";
@@ -469,7 +591,7 @@ var RATES_URL = "https://raw.githubusercontent.com/asianguy-based/benefits-comma
 var RATES = {
   effective: "2026-12-01",      /* the date these VA rates started. A reminder shows one year later */
   deaEffective: "2026-10-01",   /* the same for Chapter 35 */
-  checked: "2026-12-28",        /* when they were last compared with VA.gov */
+  checked: "2026-12-29",        /* when they were last compared with VA.gov */
 
   /* Monthly pay. Columns are ratings:   30%      40%      50%      60%      70%      80%      90%      100% */
   low: {10:186.92, 20:369.50},
@@ -514,64 +636,91 @@ var SOURCES = [
 
 /* Starter to-do list: [id, priority, action, why, form or office] */
 var STARTERS = [
-  ["t-deps","High","Check who is listed on the award","A missing spouse or child means missed pay at 30% or higher. Someone who should have come off can mean a debt.","VA Form 21-686c"],
+  ["t-deps","High","Check who is listed on the award","A missing spouse or child means missed pay at 30% or higher. Leaving on someone who no longer qualifies can mean you owe VA money.","VA Form 21-686c"],
   ["t-health","High","Confirm the family's health coverage","TRICARE for military retirees, or CHAMPVA for families of P&T veterans who can't get TRICARE.","DEERS / milConnect, or VA Form 10-10d"],
-  ["t-school","High","Child 18 to 23 in school: pick the add-on or Chapter 35","A child can't be paid both ways. See Benefits & Programs.","VA Form 21-674, or VA Form 22-5490"],
+  ["t-school","High","Child 18 to 23 in school: pick the add-on or Chapter 35","Chapter 35 needs a P&T veteran. From 18, a child can't be paid both ways. See Benefits & Programs.","VA Form 21-674, or VA Form 22-5490"],
   ["t-state","High","Look up state and county benefits","Property tax relief and education help vary by state.","State or county veterans office"],
+  ["t-pact","Med","Served around burn pits, Agent Orange or radiation? Check the PACT Act","VA presumes that many conditions came from that service. A claim denied before can be looked at again, and there's no deadline.","VA Form 21-526EZ, or 20-0995 if it was denied before"],
   ["t-second","Med","Ask about secondary conditions","New conditions caused by a rated one, or by its treatment.","VA Form 21-526EZ"],
   ["t-smc","Med","Ask the VSO to check for SMC","SMC-S and SMC-K are easy to miss.","Accredited VSO"],
-  ["t-tdiu","Med","Can't hold a steady job because of service-connected conditions? Ask about TDIU","It pays at the 100% rate.","VA Form 21-8940"],
-  ["t-crsc","Med","Retired with a combat-related disability? Look at CRSC","Tax-free, and you apply through your service branch, not VA.","DD Form 2860"],
-  ["t-care","Med","Need daily personal care? Look at the caregiver program","A monthly stipend for the caregiver, for veterans rated 70% or higher.","VA Form 10-10CG"],
-  ["t-ssdi","Med","Not working? Ask Social Security about SSDI","A 100% P&T rating gets the claim processed faster. It doesn't guarantee approval.","ssa.gov"],
+  ["t-tdiu","Med","Can't hold a steady job because of service-connected conditions? Ask about TDIU","It pays at the 100% rate.","VA Forms 21-8940 and 21-4192"],
+  ["t-crsc","Med","Retired with a combat-related disability? Look at CRSC","Tax-free, and you apply through your service branch, not VA. A new law gives medical retirees another choice, so compare both after tax.","DD Form 2860"],
+  ["t-care","Med","Need daily personal care? Look at the caregiver program","A monthly stipend for the caregiver, for veterans rated 70% or higher who need hands-on help for at least six months.","VA Form 10-10CG"],
+  ["t-ssdi","Med","Not able to work? Ask Social Security about SSDI","A 100% P&T rating gets the claim processed faster. It doesn't guarantee approval.","ssa.gov"],
   ["t-loan","Low","Federal student loans? Ask about discharge","For a 100% service-connected rating or TDIU.","studentaid.gov"],
   ["t-vre","Low","Want training for new work? Look at VR&E","Chapter 31, generally for a 10% rating or higher.","VA Form 28-1900"],
-  ["t-life","Low","Compare life insurance","VALife is up to $40,000 with no health questions. Full coverage starts after two years.","VA.gov"],
-  ["t-family","Low","Walk the family through this page","Fill in For My Family and tell them where the backup is.","Nothing to file"]
+  ["t-home","Low","Buying or refinancing a home? Ask about the VA funding fee","Veterans who get VA disability pay don't owe it on a VA home loan.","Your lender, or your VA Certificate of Eligibility"],
+  ["t-life","Low","Compare life insurance","VA's VALife is up to $40,000 with no health questions. Full coverage starts after two years.","VA.gov"],
+  ["t-family","Low","Walk your family through this page","Fill in For My Family, and tell them where the backup is.","Nothing to file"]
 ];
 
-/* Federal programs: [name, what it does, who it's generally for, link] */
+/* Federal programs, in groups: [name, what it does, who it's generally for, link] */
 var PROGRAMS = [
-  ["Chapter 35 (DEA)",function(){ return "About "+money(RATES.dea)+" a month for full-time college, from "+fmt(parseYMD(RATES.deaEffective))+"."; },"Spouse and children of a P&T veteran","https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/"],
-  ["Dependents on the award","More monthly pay for a spouse, children and dependent parents. A child permanently disabled before 18 can stay on for life.","Combined rating of 30% or higher","https://www.va.gov/manage-dependents/"],
-  ["CHAMPVA","Health coverage for the family.","Family of a P&T veteran, if they can't get TRICARE","https://www.va.gov/family-and-caregiver-benefits/health-and-disability/champva/"],
-  ["TDIU","Pays at the 100% rate when service-connected conditions prevent steady work.","One condition at 60%, or 70% combined with one at 40%","https://www.va.gov/disability/eligibility/special-claims/unemployability/"],
-  ["Caregiver program (PCAFC)","Stipend, training and respite care for a family caregiver.","Rated 70% or higher and needs daily personal care","https://www.caregiver.va.gov/support/support_benefits.asp"],
-  ["VR&E (Chapter 31)","Training, school or job help, and independent-living support.","Rating of 10% or higher","https://www.va.gov/careers-employment/vre/"],
-  ["CRSC","Gives back some or all of the retired pay reduced by VA pay, tax-free. The other program, CRDP, can't be paid at the same time.","Military retirees with combat-related conditions","https://www.va.gov/resources/combat-related-special-compensation-crsc/"],
-  ["Student loan discharge","Cancels federal student loans.","100% service-connected rating or TDIU","https://studentaid.gov/articles/tpd/"],
-  ["VALife","Whole life insurance up to $40,000.","Any service-connected rating, generally age 80 or under","https://www.benefits.va.gov/insurance/valife.asp"],
-  ["Burial and memorial","National cemetery burial, headstone or marker, flag and certificate.","Most veterans, and often a spouse","https://www.cem.va.gov/burial-memorial-benefits/"]
+  ["Monthly pay",[
+    ["Dependents on the award","More monthly pay for a spouse, children and dependent parents. A child permanently disabled before 18 can stay on past 18 if they're unmarried and can't support themselves.","Combined rating of 30% or higher","https://www.va.gov/manage-dependents/"],
+    ["TDIU","Pays at the 100% rate when service-connected conditions prevent steady work.","One condition at 60%, or 70% combined with one at 40%. VA can approve it below these in unusual cases","https://www.va.gov/disability/eligibility/special-claims/unemployability/"],
+    ["PACT Act","VA presumes that many cancers, lung problems and other conditions came from toxic exposure. There's no deadline, and a denied claim can be looked at again.","Service around burn pits, Agent Orange, radiation and other exposures","https://www.va.gov/resources/the-pact-act-and-your-va-benefits/"],
+    ["CRSC","Tax-free pay that replaces some or all of the retired pay lost to VA pay. You can't get it and concurrent retired pay (CRDP) for the same month, so compare them after tax. The new law above gives medical retirees another choice.","Military retirees with combat-related conditions rated 10% or higher","https://www.va.gov/resources/combat-related-special-compensation-crsc/"],
+    ["Caregiver program (PCAFC)","Stipend, training and respite care for a family caregiver. The main caregiver may also get CHAMPVA.","Rated 70% or higher and needs hands-on personal care for at least six months","https://www.caregiver.va.gov/support/support_benefits.asp"],
+    ["Veterans Pension","Monthly pay for wartime veterans with low income, and more if they need daily help (Aid and Attendance). VA pays this or disability compensation, whichever is more, not both.","Age 65 or older, or not able to work because of a disability","https://www.va.gov/pension/"]]],
+  ["Health care",[
+    ["VA health care","A rating of 50% or higher, or TDIU, puts a veteran in Priority Group 1. A 100% rating or TDIU also brings any dental care that's needed.","Most veterans, with priority for higher ratings","https://www.va.gov/health-care/eligibility/priority-groups/"],
+    ["CHAMPVA","Health coverage for the family.","Family of a P&T veteran, and some survivors, if they can't get TRICARE","https://www.va.gov/family-and-caregiver-benefits/health-and-disability/champva/"],
+    ["Travel pay","Pays back mileage and other costs of getting to VA care. File within 30 days of each visit.","Rated 30% or higher, or going for a service-connected condition","https://www.va.gov/health-care/file-travel-pay-reimbursement/"]]],
+  ["School and work",[
+    ["Chapter 35 (DEA)",function(){ return "About "+money(RATES.dea)+" a month for full-time college, from "+fmt(parseYMD(RATES.deaEffective))+"."; },"Spouse and children of a P&T veteran, or of one who died of a service-connected condition","https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/"],
+    ["VR&E (Chapter 31)","Training, school, job help or support for living on your own.","Rating of 10% or higher. If you left service before 2013, there's usually a 12-year limit that VA can extend","https://www.va.gov/careers-employment/vre/"],
+    ["Student loan discharge","Cancels federal student loans. Check the tax rules for your state.","100% service-connected rating or TDIU","https://studentaid.gov/articles/tpd/"]]],
+  ["Home, car and everyday life",[
+    ["Home loan funding fee","The VA funding fee on a VA home loan is waived.","Veterans who get VA disability pay, and some surviving spouses","https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/"],
+    ["Housing and vehicle grants","Money to adapt a home, or toward a vehicle and adaptive equipment. Get VA's approval before you buy.","Certain severe service-connected losses","https://www.va.gov/housing-assistance/disability-housing-grants/"],
+    ["Clothing allowance","A yearly payment when a brace, wheelchair or skin medicine damages clothes. Apply by August 1.","A service-connected condition that needs the device or medicine","https://www.va.gov/disability/eligibility/special-claims/clothing-allowance/"],
+    ["Base stores and Space-A flights","Shop at commissaries and exchanges. Veterans with a permanent 100% rating can also ask about open seats on military flights, though not for family.","Any service-connected rating for the stores. A permanent 100% rating for the flights","https://www.militaryonesource.mil/benefits/space-a-travel/"],
+    ["VALife","Whole life insurance up to $40,000 with no health questions. Full coverage starts after two years.","Any service-connected rating, generally age 80 or under","https://www.benefits.va.gov/insurance/valife.asp"],
+    ["Burial and memorial","National cemetery burial, headstone or marker, flag and certificate.","Most veterans, and often a spouse","https://www.cem.va.gov/burial-memorial-benefits/"]]]
 ];
 
 /* Losses that can qualify for SMC-K, from 38 CFR 3.350(a) */
-var SMCK = ["Loss of use of a creative (reproductive) organ","Loss of use of one hand","Loss of use of one foot","Loss of use of both buttocks","Blindness in one eye, light perception only","Deafness in both ears","Constant inability to speak","Loss of 25% or more of breast tissue (women veterans)"];
+var SMCK = ["Loss, or loss of use, of a creative (reproductive) organ","Loss, or loss of use, of one hand","Loss, or loss of use, of one foot","Loss of use of both buttocks","Blindness in one eye, with light perception only","Deafness in both ears","Constant inability to speak","Loss of 25% or more of breast tissue (women veterans)"];
 
 var GLOSSARY = [
-  ["Accredited representative / VSO","Someone VA has approved to help with claims. Veterans Service Organization representatives do it for free. Attorneys and claims agents can charge."],
+  ["VSO / accredited representative","Someone VA has approved to help with claims. People from a Veterans Service Organization (VSO) do it for free. Attorneys and claims agents can charge."],
   ["Award letter","VA's letter with your rating and monthly amount. When this page and the letter disagree, trust the letter."],
-  ["Bilateral factor","A small extra credit when both arms or both legs have a rating."],
-  ["C&P exam","The medical exam VA uses to decide a claim."],
+  ["Bilateral factor","A small extra credit when both arms or both legs have a rating of 10% or more."],
+  ["C&P exam","Compensation and Pension exam, the medical exam VA uses to decide a claim."],
   ["CHAMPVA / TRICARE","Two family health programs. Anyone who can get TRICARE can't use CHAMPVA."],
-  ["COLA","The yearly cost-of-living change to VA rates. It takes effect December 1."],
+  ["COLA","Cost-of-living adjustment: the yearly change to VA rates. It takes effect December 1."],
+  ["Aid and Attendance","Extra pay for a veteran or spouse who needs help with daily life, like bathing or dressing."],
   ["Combined rating","One overall percentage, worked out from all your ratings. It isn't simple addition."],
-  ["CRSC / CRDP","Two programs that restore retired pay reduced because of VA pay. You can have one at a time."],
+  ["CRSC / CRDP","Two programs that restore retired pay reduced because of VA pay. CRSC is tax-free and CRDP isn't. You can have one at a time."],
+  ["DEERS","The military's record of who is eligible for TRICARE and ID cards. Families update it at an ID card office or on milConnect."],
   ["DEA / Chapter 35","Education money for the spouse and children of a P&T veteran."],
+  ["DD-214","The discharge paper that proves military service. Many claims ask for a copy."],
   ["DIC","Dependency and Indemnity Compensation, a tax-free monthly payment to survivors."],
+  ["DFAS","Defense Finance and Accounting Service, the office that pays military retired pay and SBP."],
+  ["PACT Act","A 2022 law that covers more conditions from burn pits, Agent Orange and other toxic exposures."],
+  ["Rating decision","VA's letter that lists each condition, its rating and why."],
+  ["SGLI / VGLI","Life insurance through the military: SGLI while serving, VGLI after."],
+  ["Space-A","Open seats on military flights, given out by priority."],
+  ["SSDI","Social Security Disability Insurance, monthly pay for people who can't work. It's separate from VA."],
+  ["VR&E","Veteran Readiness and Employment, also called Chapter 31. Training and help finding work."],
   ["Effective date","The date a benefit starts. It decides any back pay."],
-  ["P&T","Permanent and Total: rated 100%, and not expected to improve."],
+  ["Intent to file","A quick notice to VA that holds your date for one year while you finish a claim."],
+  ["P&T","Permanent and Total: rated 100% or paid at 100% for TDIU, and not expected to improve."],
   ["SBP","Survivor Benefit Plan. If a military retiree chose it, it pays a survivor part of the retired pay."],
-  ["Secondary condition","A new condition caused by one that is already service-connected."],
+  ["Secondary condition","A new condition caused or made worse by one that is already service-connected."],
   ["Service-connected","VA agrees the condition was caused or made worse by service."],
   ["SMC","Special Monthly Compensation, extra pay for certain serious losses or situations."],
-  ["TDIU","Total Disability based on Individual Unemployability. Paid at the 100% rate when you can't hold a steady job."]
+  ["TDIU","Total Disability based on Individual Unemployability. Paid at the 100% rate when service-connected conditions keep you from holding a steady job."]
 ];
 
 /* Made-up sample, only loaded when someone presses "Load made-up sample" */
+var SAMPLE = "Sample family (made up)";
 function sampleState(){
   var y = new Date().getFullYear();
   return {
-    profile:{title:"Sample family (made up)", vso:"Your VSO", rating:"", since:"", retired:"", health:"other", pt:false, vaPay:"", parents:"0"},
+    sample:true,
+    profile:{title:SAMPLE, vso:"Your VSO", rating:"", since:"", retired:"", health:"other", pt:false, tdiu:false, vaPay:"", parents:"0"},
     spouse:{on:true, name:"Sam", dob:(y-41)+"-04-09"},
     kids:[{id:"k1", name:"Riley", dob:(y-17)+"-05-20", status:"minor"}],
     conditions:[
@@ -597,22 +746,26 @@ function money(n){ return "$"+Number(n).toLocaleString("en-US",{minimumFractionD
 function num(s){ var n=parseFloat(String(s==null?"":s).replace(/[$,\s]/g,"")); return isFinite(n)&&n>=0&&n<1e6?n:0; }
 function uid(){ return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
-/* True when text looks like an SSN, VA file number, bank or card number */
+/* True when text looks like an SSN, VA file number, bank or card number. Phone numbers, dates and ZIP codes are fine. */
 function looksLikeId(s){
   s=String(s||"");
-  return /(^|\D)\d{3}([- ])\d{2}\2\d{4}(?!\d)/.test(s) || /(^|\D)\d{8,9}(?!\d)/.test(s) || /\d{12,}/.test(s) || /(\d[ -]?){13,19}/.test(s);
+  if(/(^|\D)\d{3}([-. ])\d{2}\2\d{4}(?!\d)/.test(s)||/(^|\D)\d{8,9}(?!\d)/.test(s)||/\d{12,}/.test(s)) return true;
+  var t=s.replace(/(^|\D)(1[-. ]?)?(\(\d{3}\) ?|\d{3}[-. ])\d{3}[-. ]\d{4}(?!\d)/g,"$1|").replace(/\d{4}-\d{2}-\d{2}|\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4}/g,"|");
+  return (t.match(/\d(?:[-. ]?\d){12,18}/g)||[]).some(function(m){   /* card numbers pass this checksum. Other long numbers rarely do */
+    var d=m.replace(/\D/g,""), sum=0, i, n; for(i=0;i<d.length;i++){ n=+d[d.length-1-i]; if(i%2){ n*=2; if(n>9) n-=9; } sum+=n; } return sum%10===0; });
 }
 
 /* ---------- Saved data ---------- */
 function blank(){
-  return {profile:{title:"",vso:"",rating:"",since:"",retired:"",health:"",pt:false,vaPay:"",parents:"0"},
+  return {profile:{title:"",vso:"",rating:"",since:"",retired:"",health:"",pt:false,tdiu:false,vaPay:"",parents:"0"},
     spouse:{on:false,name:"",dob:""}, kids:[], conditions:[], pay:[], meds:[],
     tracker:{state:{},removed:[],custom:[]}, state:{office:"",county:"",tax:"",edu:"",other:"",health:""},
     contacts:{vso:"",other:"",papers:"",logins:"",sbp:"",reviewed:"",passed:"",notes:""},
-    smcK:[], ms:{state:{},custom:[]}};
+    smcK:[], tdiuFor:"", sample:false, ms:{state:{},custom:[]}};
 }
-function txt(v,max){ v = typeof v==="string"||typeof v==="number" ? String(v).slice(0,max||160) : ""; return looksLikeId(v)?"":v; }
-function day(v){ return typeof v==="string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && parseYMD(v) ? v : ""; }
+var dropped=0;   /* how many imported entries were left out because they looked like ID numbers */
+function txt(v,max){ v = typeof v==="string"||typeof v==="number" ? String(v).slice(0,max||160) : ""; if(looksLikeId(v)){ dropped++; return ""; } return v; }
+function day(v){ return typeof v==="string" && /^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(v) && parseYMD(v) ? v : ""; }
 function oneOf(v,list,def){ return list.indexOf(v)>=0 ? v : def; }
 function rows(v,fn){ return (Array.isArray(v)?v:[]).slice(0,200).filter(function(x){ return x&&typeof x==="object"; }).map(fn); }
 function safeId(v){ return typeof v==="string" && /^[\w-]{1,60}$/.test(v) && v!=="__proto__" ? v : uid(); }
@@ -621,7 +774,7 @@ function clean(d){
   var s=blank(); if(!d||typeof d!=="object") return s;
   var p=d.profile||{}, sp=d.spouse||{}, t=d.tracker||{}, st=d.state||{}, c=d.contacts||{}, m=d.ms||{};
   s.profile={title:txt(p.title,60), vso:txt(p.vso,80), rating:oneOf(String(p.rating==null?"":p.rating),["","0","10","20","30","40","50","60","70","80","90","100"],""), since:day(p.since),
-    retired:oneOf(p.retired,["","years","medical"],""), health:oneOf(p.health,["","tricare","champva","other"],""), pt:p.pt===true, vaPay:txt(p.vaPay,12), parents:oneOf(String(p.parents),["0","1","2"],"0")};
+    retired:oneOf(p.retired,["","years","medical"],""), health:oneOf(p.health,["","tricare","champva","other"],""), pt:p.pt===true, tdiu:p.tdiu===true, vaPay:txt(p.vaPay,12), parents:oneOf(String(p.parents),["0","1","2"],"0")};
   s.spouse={on:sp.on===true, name:txt(sp.name,40), dob:day(sp.dob)};
   s.kids=rows(d.kids,function(k){ return {id:safeId(k.id), name:txt(k.name,40), dob:day(k.dob), status:oneOf(k.status,Object.keys(KID),"minor")}; });
   s.conditions=rows(d.conditions,function(k){ var n=Math.round(Number(k.pct)/10)*10; return {id:safeId(k.id), name:txt(k.name,100), pct:n>=0&&n<=100?n:0, side:oneOf(k.side,Object.keys(SIDES),""), sys:oneOf(k.sys,Object.keys(SYS),"")}; });
@@ -633,6 +786,7 @@ function clean(d){
   Object.keys(s.state).forEach(function(k){ s.state[k]=txt(st[k],600); });
   Object.keys(s.contacts).forEach(function(k){ s.contacts[k]= k==="reviewed"||k==="passed" ? day(c[k]) : txt(c[k],k==="notes"?1500:160); });
   s.smcK=(Array.isArray(d.smcK)?d.smcK:[]).filter(function(i){ return Number.isInteger(i)&&i>=0&&i<SMCK.length; });
+  s.tdiuFor=s.conditions.some(function(k){ return k.id===d.tdiuFor; })?d.tdiuFor:""; s.sample=d.sample===true;
   if(m.state&&typeof m.state==="object") Object.keys(m.state).slice(0,300).forEach(function(k){ var v=m.state[k]||{}; if(safeId(k)===k) s.ms.state[k]={done:v.done===true, doneFor:day(v.doneFor), note:txt(v.note,300)}; });
   s.ms.custom=rows(m.custom,function(k){ return {id:safeId(k.id), title:txt(k.title,120), todo:txt(k.todo,300), date:day(k.date), yearly:k.yearly===true}; }).filter(function(k){ return k.date&&k.title; });
   return s;
@@ -640,7 +794,9 @@ function clean(d){
 var S=blank(), canSave=true;
 try{ var raw=localStorage.getItem(KEY); if(raw) S=clean(JSON.parse(raw)); localStorage.setItem(KEY+"_test","1"); localStorage.removeItem(KEY+"_test"); }
 catch(e){ canSave = !(e && !(e instanceof SyntaxError)); }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); canSave=true; }catch(e){ canSave=false; } $("noSave").style.display=canSave?"none":"block"; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); canSave=true; }catch(e){ canSave=false; } if(!canSave&&$("noSave").hidden) say($("noSave").textContent); $("noSave").hidden=canSave; }
+/* The installed app asks the phone not to clear its data when space runs low */
+try{ if(navigator.storage&&navigator.storage.persist&&isApp()) navigator.storage.persist().catch(function(){}); }catch(e){}
 
 /* ---------- Dates ---------- */
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -648,28 +804,32 @@ function parseYMD(s){ var p=String(s||"").split("-").map(Number); if(p.length!==
 function ymd(d){ function z(n){ return String(n).padStart(2,"0"); } return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
 function today(){ var t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
 function fmt(d){ return MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear(); }
-function plusYears(s,n){ var d=parseYMD(s); return new Date(d.getFullYear()+n,d.getMonth(),d.getDate()); }
+function plusYears(s,n){ var d=parseYMD(s), e=new Date(d.getFullYear()+n,d.getMonth(),d.getDate()); return e.getMonth()===d.getMonth()?e:new Date(d.getFullYear()+n,d.getMonth()+1,0); }
 function age(dob){ var d=parseYMD(dob), t=today(), a=t.getFullYear()-d.getFullYear(); if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate())) a--; return a; }
 function days(d){ return Math.round((d-today())/86400000); }
-function span(n){ var a=Math.abs(n); if(a<60) return a+(a===1?" day":" days"); var m=Math.round(a/30.44); if(m<24) return "about "+m+" months"; return "about "+Math.floor(m/12)+" years"; }
+function span(n){ var a=Math.abs(n); if(a<60) return a+(a===1?" day":" days"); var m=Math.round(a/30.44); if(m<24) return "about "+m+" months"; var y=Math.floor(m/12), x=m%12; return "about "+y+" years"+(x&&y<5?" and "+x+(x===1?" month":" months"):""); }
 function countdown(n){ return n===0?"today":n===1?"tomorrow":n<0?span(n)+" ago":"in "+span(n); }
 
 /* ---------- Ratings and pay ---------- */
 function combineList(v){ return v.filter(function(x){return x>0;}).sort(function(a,b){return b-a;}).reduce(function(a,b){ return Math.round(a+b*(100-a)/100+1e-9); },0); }
 function combined(list){
-  var on=list.filter(function(c){ return c.pct>=10; });
-  function has(s){ return on.some(function(c){ return c.side===s; }); }
-  var arms=has("LA")&&has("RA"), legs=has("LL")&&has("RL");
-  var pair=on.filter(function(c){ return (arms&&(c.side==="LA"||c.side==="RA"))||(legs&&(c.side==="LL"||c.side==="RL")); });
-  var rest=on.filter(function(c){ return pair.indexOf(c)<0; });
+  var on=list.filter(function(c){ return c.pct>=10; }), limb=on.filter(function(c){ return c.side; });
   function pct(l){ return l.map(function(c){ return c.pct; }); }
-  var plain=combineList(pct(on)), exact=plain;
-  if(pair.length){ var b=combineList(pct(pair)); b=Math.min(100,Math.round(b*1.1+1e-9)); exact=Math.max(plain,combineList(pct(rest).concat(b))); }
-  return {exact:exact, rounded:Math.min(100,Math.round(exact/10+1e-9)*10), bilateral:pair.length>0};
+  function pairs(l){ function has(s){ return l.some(function(c){ return c.side===s; }); } var A=has("LA")&&has("RA"), L=has("LL")&&has("RL"); return l.filter(function(c){ return /A/.test(c.side)?A:L; }); }
+  var plain=combineList(pct(on)), best=plain, used=false;
+  /* VA leaves a condition out of the bilateral factor when that gives a higher total (38 CFR 4.26), so every choice is tried */
+  function test(l){ if(!l.length) return; var b=combineList(pct(l)); b=Math.min(100,Math.round(b*1.1+1e-9)); var t=combineList(pct(on.filter(function(c){ return l.indexOf(c)<0; })).concat(b)); if(t>best||(t===best&&!used)){ best=t; used=true; } }
+  var all=pairs(limb); test(all);
+  if(all.length<=10) for(var m=1;m<(1<<all.length)-1;m++){ var some=all.filter(function(c,i){ return m>>i&1; }); if(pairs(some).length===some.length) test(some); }
+  return {exact:best, rounded:Math.min(100,Math.round(best/10+1e-9)*10), bilateral:used};
 }
 /* For example: 48% rounds up to 50% */
 function rounding(c){ return c.exact===c.rounded?c.exact+"%, no rounding needed":c.exact+"% rounds "+(c.rounded>c.exact?"up":"down")+" to "+c.rounded+"%"; }
 function currentRating(){ return S.profile.rating!=="" ? +S.profile.rating : S.conditions.length ? combined(S.conditions).rounded : null; }
+/* TDIU pays at the 100% rate without changing the rating itself */
+function payRating(){ return S.profile.tdiu ? 100 : currentRating(); }
+/* The date only counts while the pay is at the 100% rate */
+function totalSince(){ return payRating()===100?S.profile.since:""; }
 function household(){
   var f={minor:0,school:0}; S.kids.forEach(function(k){ if(k.status==="minor"||k.status==="helpless") f.minor++; else if(k.status==="school") f.school++; });
   f.row=(S.spouse.on?"spouse":"alone")+(S.profile.parents==="1"?"1parent":S.profile.parents==="2"?"2parents":""); return f;
@@ -680,13 +840,15 @@ function estimate(r){
   return (f.minor?RATES.oneChild:RATES.noChild)[f.row][i] + Math.max(0,f.minor-1)*RATES.eachMoreChild[i] + f.school*RATES.eachSchoolChild[i];
 }
 function estimateS(){ var f=household(); return RATES.smcS[f.minor?"oneChild":"noChild"][f.row] + Math.max(0,f.minor-1)*RATES.eachMoreChild[7] + f.school*RATES.eachSchoolChild[7]; }
-function vaPay(){ return num(S.profile.vaPay) || estimate(currentRating()); }
+function vaPay(){ return num(S.profile.vaPay) || estimate(payRating()); }
 function smcS(tdiuId){
-  var best={total:null, other:0};
+  var best={total:null, other:0, wide:0};
   S.conditions.forEach(function(c){
     if(c.pct<100 && c.id!==tdiuId) return;
-    var o=combineList(S.conditions.filter(function(x){ return x!==c && x.sys!==c.sys && x.sys && c.sys; }).map(function(x){ return x.pct; }));
-    if(!best.total||o>best.other) best={total:c, other:o};
+    var rest=S.conditions.filter(function(x){ return x!==c; });
+    var o=combineList(rest.filter(function(x){ return x.sys&&c.sys&&(x.sys!==c.sys); }).map(function(x){ return x.pct; }));
+    var w=combineList(rest.map(function(x){ return x.pct; }));   /* counting the ones in the same body area too, which VA may see as separate */
+    if(!best.total||o>best.other||(o===best.other&&w>best.wide)) best={total:c, other:o, wide:w};
   });
   return best;
 }
@@ -704,24 +866,27 @@ function cleanRates(d){
   }
   try{ var r=walk(BUILTIN,d); return days(parseYMD(r.checked))>1?null:r; }catch(e){ return null; }
 }
+/* A law signed Dec 28, 2026 raises DIC a little more, back to Dec 1. This note goes away by itself once VA posts the new amount. */
+function dicNote(){ return RATES.effective==="2026-12-01"&&RATES.dic===1760.53?"\nA law signed Dec 28, 2026 raises this a little more, counted from Dec 1. VA hasn't posted the new amount yet.":""; }
 /* Newer means neither set of figures goes back in time */
 function newer(a,b){ return a.effective>=b.effective&&a.deaEffective>=b.deaEffective&&(a.effective>b.effective||a.deaEffective>b.deaEffective||a.checked>b.checked); }
 try{ var kept=cleanRates(JSON.parse(localStorage.getItem(RKEY)||"null")); if(kept&&newer(kept,RATES)) RATES=kept; }catch(e){}
 function overdue(){ var o=[]; if(today()>=plusYears(RATES.effective,1)) o.push("VA pay"); if(today()>=plusYears(RATES.deaEffective,1)) o.push("Chapter 35"); return o; }
 function drawRates(){
   var o=overdue(), links=SOURCES.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+["disability pay","SMC","DIC","Chapter 35"][i]+'</a>'; }).join(", ");
-  $("rateDates").innerHTML='VA pay took effect <b>'+fmt(parseYMD(RATES.effective))+'</b>. Chapter 35 took effect <b>'+fmt(parseYMD(RATES.deaEffective))+'</b>. Last compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'.';
+  $("rateDates").innerHTML='The VA pay rates here started <b>'+fmt(parseYMD(RATES.effective))+'</b>. The Chapter 35 rate started <b>'+fmt(parseYMD(RATES.deaEffective))+'</b>. Last compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'.';
   $("rateLinks").innerHTML=links;
-  $("staleRates").style.display=o.length?"block":"none";
+  $("staleRates").hidden=!o.length;
   $("staleText").textContent=o.length?"The "+o.join(" and ")+" figures here are more than a year old, so VA has likely changed them.":"";
-  $("progRows").innerHTML=PROGRAMS.map(function(p){ return '<tr><td><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(p[0])+'</b></a></td><td>'+esc(typeof p[1]==="function"?p[1]():p[1])+'</td><td class="note">'+esc(p[2])+'</td></tr>'; }).join("");
+  $("progRows").innerHTML=PROGRAMS.map(function(g){ return '<section class="card"><h3>'+esc(g[0])+'</h3><table class="stack"><caption class="sr">'+esc(g[0])+'</caption><thead><tr><th scope="col" style="width:22%">Program</th><th scope="col">What it does</th><th scope="col" style="width:33%">Generally for</th></tr></thead><tbody>'+g[1].map(function(p){ return '<tr><th scope="row"><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer">'+esc(p[0])+'</a></th><td>'+esc(typeof p[1]==="function"?p[1]():p[1])+'</td><td data-l="Generally for">'+esc(p[2])+'</td></tr>'; }).join("")+'</tbody></table></section>'; }).join("");
+  dress();
 }
-function rateMsg(kind,t){ var m=$("rateMsg"); m.className="callout"+(kind?" "+kind:""); m.textContent=t; m.style.display="block"; }
+function rateMsg(kind,t){ var m=$("rateMsg"); m.className="callout"+(kind?" "+kind:""); m.textContent=t; m.hidden=false; say(t); }
 var busy=false;
 function updateRates(){
-  if(busy) return; busy=true; go("dashboard"); $("readMe").open=true; rateMsg("","Checking for newer figures…");
+  if(busy) return; busy=true; var fromBar=$("staleRates").contains(document.activeElement); go("dashboard"); $("readMe").open=true; rateMsg("","Checking for newer figures…"); reveal($("rateCard")); if(fromBar) $("rateCard").querySelector("button").focus();
   var had=fmt(parseYMD(RATES.effective)), stop=typeof AbortController==="function"?new AbortController():null, timer=setTimeout(function(){ if(stop) stop.abort(); },15000);
-  function fail(why){ rateMsg("amber",why+" Nothing changed. This page still uses the VA pay that took effect "+had+". Try again later, or compare with VA's own tables below."); }
+  function fail(why){ rateMsg("amber",why+" Nothing changed. This page still uses the VA pay rates that started "+had+". Try again later, or compare with VA's own tables below."); }
   Promise.resolve().then(function(){ return fetch(RATES_URL,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:stop?stop.signal:undefined}); })
     .then(function(r){ if(!r.ok) throw 0; return r.text(); })
     .then(function(t){
@@ -729,7 +894,7 @@ function updateRates(){
       if(!d){ fail("The figures that came back didn't look right, so they weren't used."); return; }
       var changed=d.effective>RATES.effective||d.deaEffective>RATES.deaEffective||JSON.stringify(Object.assign({},d,{checked:""}))!==JSON.stringify(Object.assign({},cleanRates(RATES),{checked:""})), use=newer(d,RATES), saved=true;
       if(use){ RATES=d; try{ localStorage.setItem(RKEY,JSON.stringify(d)); }catch(e){ saved=false; } refresh(); drawMilestones(); }
-      var o=overdue(), took="VA pay took effect "+fmt(parseYMD(RATES.effective))+", and Chapter 35 took effect "+fmt(parseYMD(RATES.deaEffective))+".";
+      var o=overdue(), took="The VA pay rates started "+fmt(parseYMD(RATES.effective))+", and the Chapter 35 rate started "+fmt(parseYMD(RATES.deaEffective))+".";
       if(o.length) rateMsg("amber",(use&&changed?"Some figures were updated, but newer ":"Newer ")+o.join(" and ")+" figures aren't available here yet. "+took+" Check VA's tables below, and trust your award letter.");
       else if(use&&changed) rateMsg("green","Updated. "+took+(num(S.profile.vaPay)?" Your VA amount on My Info stays as you typed it, so change it when your new letter comes.":"")+(saved?"":" This browser can't save them, so press the button again next time."));
       else rateMsg("green","You have the latest figures. "+took);
@@ -743,17 +908,17 @@ function updateRates(){
 var APP_HOME="https://asianguy-based.github.io/benefits-command-center-template/";
 var online=location.protocol==="https:"&&window.top===window, askInstall=null;
 function isApp(){ try{ return navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches; }catch(e){ return false; } }
-function drawInstall(){ if(!isApp()) return; $("instText").textContent="You're using the installed app. Export a backup now and then from My Info, because your info is only on this device."; $("instBtns").style.display="none"; $("instMsg").style.display="none"; }
-function installMsg(h){ $("instMsg").innerHTML=h; $("instMsg").style.display="block"; }
+function drawInstall(){ if(!isApp()) return; $("instText").textContent="You're using the installed app. Export a backup now and then from My Info, because your info is only on this device."; $("instBtns").hidden=true; $("instMsg").hidden=true; }
+function installMsg(h){ $("instMsg").innerHTML=h; $("instMsg").hidden=false; dress(); try{ $("instMsg").focus({preventScroll:true}); reveal($("instMsg")); }catch(e){} }
 function install(os){
   var move='<p style="margin:8px 0 0"><b>Already added your info?</b> Export a backup from My Info first, then import it in the app.', ios=os==="ios";
   if(!online){ installMsg('Phones install from a web address, not from a saved file. On your '+(ios?"iPhone or iPad, open this in Safari":"Android phone, open this in Chrome")+', then press the button there: <a href="'+APP_HOME+'" target="_blank" rel="noopener noreferrer">'+APP_HOME.replace("https://","")+'</a>'+move+'</p>'); return; }
-  if(ios){ installMsg('<b>On your iPhone or iPad:</b><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>. On newer iPhones it can be behind the <b>...</b> button.</li><li>Tap <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.</li><li>Tap <b>Add</b>.</li></ol>'+move+' The app keeps its own info, apart from Safari.</p>'); return; }
+  if(ios){ installMsg('<b>On your iPhone or iPad:</b><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>. On newer iPhones it can be behind the <b>More</b> button, the one with three dots.</li><li>Tap <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.</li><li>Tap <b>Add</b>.</li></ol>'+move+' The app keeps its own info, apart from Safari.</p>'); return; }
   if(askInstall){ var e=askInstall; askInstall=null; e.prompt(); return; }
   installMsg('<b>On your Android phone:</b><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>three dots</b> at the top.</li><li>Tap <b>Install app</b> or <b>Add to home screen</b>, then <b>Install</b>.</li></ol>');
 }
 window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); askInstall=e; });
-window.addEventListener("appinstalled",function(){ installMsg("Installed. Look for <b>Benefits</b> with your other apps."); });
+window.addEventListener("appinstalled",function(){ installMsg("Installed. Look for <b>Mil Benefits</b> with your other apps."); });
 if(online){
   var man=document.createElement("link"); man.rel="manifest"; man.href="manifest.webmanifest"; document.head.appendChild(man);
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
@@ -766,25 +931,25 @@ function milestones(){
   var out=[], t=today(), h=S.profile.health;
   function add(id,date,title,todo,keepUntil){ if(!date) return; if(days(date)<-365 && !(keepUntil&&days(keepUntil)>0)) return; out.push({id:id,date:date,title:title,todo:todo}); }
   function yearly(id,m,d,title,todo){ var x=new Date(t.getFullYear(),m,d); if(x<t) x=new Date(t.getFullYear()+1,m,d); out.push({id:id,date:x,title:title,todo:todo,yearly:true}); }
-  yearly("m-cola",11,1,"VA rates change","Compare the new amount with VA.gov or your next letter, then press Update VA figures on the Dashboard.");
-  if(S.profile.since){ var sd=parseYMD(S.profile.since); yearly("m-review",sd.getMonth(),sd.getDate(),"Yearly family review","Go through this page together: dependents, health coverage, contacts and papers. Export a fresh backup."); }
+  yearly("m-cola",11,1,"VA rates change","Press Update VA figures on the Dashboard, then compare the new amount with your next letter.");
+  if(totalSince()){ var sd=parseYMD(totalSince()); yearly("m-review",sd.getMonth(),sd.getDate(),"Yearly family review","Go through this page together: dependents, health coverage, contacts and papers. Export a fresh backup."); }
   else yearly("m-review",0,15,"Yearly family review","Go through this page together: dependents, health coverage, contacts and papers. Export a fresh backup.");
-  if(S.profile.since){
-    if(S.spouse.on) add("m-8yr",plusYears(S.profile.since,8),"Eight years rated totally disabled","If the veteran dies after eight full years rated totally disabled and married to the same spouse, DIC pays the spouse an extra "+money(RATES.dicEightYear)+" a month at current rates.");
-    add("m-10yr",plusYears(S.profile.since,10),"Ten years rated totally disabled","From here, survivors can qualify for DIC whatever the cause of death. Nothing to file now. Make sure the family knows.");
+  if(totalSince()){
+    if(S.spouse.on) add("m-8yr",plusYears(totalSince(),8),"Eight years rated totally disabled","If the veteran dies after eight full years rated totally disabled and married to the same spouse, DIC pays the spouse an extra "+money(RATES.dicEightYear)+" a month at current rates. For a death from ALS, the eight years aren't required.");
+    add("m-10yr",plusYears(totalSince(),10),"Ten years rated totally disabled","From this date, survivors can qualify for DIC for almost any cause of death, as long as the rating stays in place. Some families qualify after five years, if the veteran was rated totally disabled ever since leaving active duty. Nothing to file now. Make sure the family knows.");
   }
-  if(dicDeadline()) add("m-dic",dicDeadline(),"Last day to file for DIC with full back pay","VA needs the claim (VA Form 21P-534EZ) by this date to pay back to the month of the death. Don't wait for the last week.");
+  if(dicDeadline()) add("m-dic",dicDeadline(),"Last day to file for DIC with full back pay","VA needs the claim (VA Form 21P-534EZ) by this date to pay back to the month of the death. Not ready? Tell VA you intend to file, which can hold the date.");
   S.kids.forEach(function(k){
     if(!k.dob) return; var n=k.name||"Child", hl=k.status==="helpless", d23=plusYears(k.dob,23);
     if(hl){ add("m-"+k.id+"-18",plusYears(k.dob,18),n+" turns 18","Confirm VA has approved "+n+" as permanently disabled before 18, so benefits continue."); return; }
-    add("m-"+k.id+"-18",plusYears(k.dob,18),n+" turns 18: comes off the award unless in school","Staying in school? Choose between the school add-on (VA Form 21-674) and Chapter 35 (VA Form 22-5490). They can't be paid together, and starting school on Chapter 35 is final."+(h==="champva"?" CHAMPVA also needs proof of school from 18.":""),d23);
-    if(h==="tricare") add("m-"+k.id+"-21",plusYears(k.dob,21),n+" turns 21: TRICARE ends unless a full-time student","Update DEERS with proof of full-time college, or look at TRICARE Young Adult, which runs to 26.",d23);
-    add("m-"+k.id+"-23",d23,n+" turns 23: school-child add-on ends"+(h==="tricare"||h==="champva"?", and student health coverage too":""),"Expect the monthly amount to drop. Check the next letter.");
+    add("m-"+k.id+"-18",plusYears(k.dob,18),n+" turns 18: comes off the award unless in school","Staying in school? Send VA Form 21-674 before the birthday to keep the school add-on. If the veteran is P&T, Chapter 35 (VA Form 22-5490) is the other choice. They can't be paid together, and the choice is final once Chapter 35 pays."+(h==="champva"?" CHAMPVA also needs proof of school every year from 18.":""),d23);
+    if(h==="tricare") add("m-"+k.id+"-21",plusYears(k.dob,21),n+" turns 21: TRICARE ends unless a full-time student","Update DEERS with proof of full-time college. That coverage ends at graduation or 23, whichever comes first. TRICARE Young Adult can be bought until 26. There are 90 days after the birthday to change plans.",d23);
+    add("m-"+k.id+"-23",d23,n+" turns 23: school-child add-on ends"+(h==="tricare"||h==="champva"?", and student health coverage too":""),"Expect the monthly amount to drop, and check the next letter."+(h==="tricare"?" TRICARE Young Adult can be bought until 26.":""));
   });
   if(S.spouse.on&&S.spouse.dob){
     var sn=S.spouse.name||"Spouse";
-    add("m-sp55",plusYears(S.spouse.dob,55),sn+" turns 55: remarriage no longer ends DIC","A surviving spouse who remarries at 55 or older can keep DIC. Nothing to file.");
-    if(h==="tricare"||h==="champva") add("m-sp65",plusYears(S.spouse.dob,65),sn+" turns 65: sign up for Medicare Part B",(h==="tricare"?"TRICARE":"CHAMPVA")+" generally needs Medicare Part A and Part B once someone is eligible for Medicare. Ask Social Security a few months ahead.");
+    if(h==="champva") add("m-sp55",plusYears(S.spouse.dob,55),sn+" turns 55: remarriage no longer ends CHAMPVA","A surviving spouse who remarries before 55 loses CHAMPVA. Nothing to file.");
+    if(h==="tricare"||h==="champva") add("m-sp65",plusYears(S.spouse.dob,65),sn+" turns 65: sign up for Medicare Part A and Part B",(h==="tricare"?"TRICARE":"CHAMPVA")+" generally needs both once someone is eligible for Medicare. Sign up at least two months before the birthday, or coverage can lapse.");
   }
   S.ms.custom.forEach(function(c){ var d=parseYMD(c.date); if(c.yearly) yearly(c.id,d.getMonth(),d.getDate(),c.title,c.todo); else out.push({id:c.id,date:d,title:c.title,todo:c.todo}); out[out.length-1].custom=true; });
   out.forEach(function(m){ var s=S.ms.state[m.id]||{}; m.days=days(m.date); m.note=s.note||""; m.done=s.done===true&&(!m.yearly||s.doneFor===ymd(m.date)); m.cls=m.done?"done":m.days<0?"past":m.days<=30?"soon":""; });
@@ -792,30 +957,35 @@ function milestones(){
 }
 
 /* ---------- Drawing ---------- */
+/* Changes text only when it is different, so a screen reader doesn't repeat it on every letter */
+function put(id,t){ var e=$(id); if(e.textContent!==t) e.textContent=t; }
+var liveT; function say(t){ var e=$("live"); e.textContent=""; clearTimeout(liveT); liveT=setTimeout(function(){ e.textContent=t; },60); }
 function opts(map,sel){ return Object.keys(map).map(function(k){ return '<option value="'+esc(k)+'"'+(k===sel?" selected":"")+'>'+esc(map[k])+'</option>'; }).join(""); }
 function pctOpts(sel){ var h=""; for(var p=0;p<=100;p+=10) h+='<option value="'+p+'"'+(p===sel?" selected":"")+'>'+p+'%</option>'; return h; }
-function cell(list,id,f,val,ph,label,max){ return '<input class="fill" type="text" maxlength="'+max+'" data-list="'+list+'" data-id="'+esc(id)+'" data-f="'+f+'" value="'+esc(val)+'" placeholder="'+esc(ph)+'" aria-label="'+esc(label)+'">'; }
-function rm(list,id){ return '<button class="linkbtn" data-act="del" data-list="'+list+'" data-id="'+esc(id)+'">Remove</button>'; }
-function none(n,t){ return '<tr><td colspan="'+n+'" class="note">'+t+'</td></tr>'; }
+function cell(list,id,f,val,ph,label,max){ return '<input class="fill" type="text" maxlength="'+max+'" autocomplete="off" data-list="'+list+'" data-id="'+esc(id)+'" data-f="'+f+'" value="'+esc(val)+'" placeholder="'+esc(ph)+'" aria-label="'+esc(label)+'">'; }
+/* The label shows above the value on a narrow screen, where Rating and Side, and Priority and Status, sit side by side */
+function td(label,h,st){ var half=/^(Rating|Side|Priority|Status)$/.test(label); return '<td data-l="'+esc(label)+'"'+(half?' class="half"':label==="Form or office"?' class="t2"':'')+(st?' style="'+st+'"':'')+'>'+h+'</td>'; }
+function rm(list,id,what){ return '<td><button class="linkbtn" type="button" data-act="del" data-list="'+list+'" data-id="'+esc(id)+'">Remove<span class="sr"> '+esc(what)+'</span></button></td>'; }
+function none(n,t){ return '<tr class="none"><td colspan="'+n+'" class="note">'+t+'</td></tr>'; }
 
 /* The editable lists. Redrawn only when a row is added or removed, so typing isn't interrupted. */
 function drawLists(){
-  $("condRows").innerHTML=S.conditions.map(function(c){ var a='data-list="conditions" data-id="'+esc(c.id)+'"'; return '<tr><td style="min-width:180px">'+cell("conditions",c.id,"name",c.name,"as written on your decision","Condition name",100)+'</td><td><select '+a+' data-f="pct" aria-label="Rating">'+pctOpts(c.pct)+'</select></td><td><select '+a+' data-f="side" aria-label="Side">'+opts(SIDES,c.side)+'</select></td><td><select '+a+' data-f="sys" aria-label="Body area">'+opts(SYS,c.sys)+'</select></td><td>'+rm("conditions",c.id)+'</td></tr>'; }).join("")||none(5,"No conditions yet.");
-  $("kidRows").innerHTML=S.kids.map(function(k){ var a='data-list="kids" data-id="'+esc(k.id)+'"'; return '<tr><td style="min-width:140px">'+cell("kids",k.id,"name",k.name,"first name or initials","Child name",40)+'</td><td><input class="fill" type="date" '+a+' data-f="dob" value="'+esc(k.dob)+'" aria-label="Child birthday"></td><td><select '+a+' data-f="status" aria-label="On the award as">'+opts(KID,k.status)+'</select></td><td>'+rm("kids",k.id)+'</td></tr>'; }).join("")||none(4,"No children added.");
-  $("payRows").innerHTML=S.pay.map(function(p){ return '<tr><td>'+cell("pay",p.id,"name",p.name,"e.g., CRSC","Benefit name",60)+'</td><td>'+cell("pay",p.id,"amt",p.amt,"0.00","Monthly amount",12)+'</td><td>'+rm("pay",p.id)+'</td></tr>'; }).join("")||none(3,"Nothing added.");
-  $("medRows").innerHTML=S.meds.map(function(m){ return '<tr><td>'+cell("meds",m.id,"name",m.name,"name","Medicine name",80)+'</td><td>'+cell("meds",m.id,"use",m.use,"condition it treats","What it is for",160)+'</td><td>'+cell("meds",m.id,"ask",m.ask,"what to ask about","Questions",300)+'</td><td>'+rm("meds",m.id)+'</td></tr>'; }).join("")||none(4,"No medicines added.");
-  document.querySelectorAll("[data-bind]").forEach(function(e){ var p=e.dataset.bind.split("."), v=S[p[0]][p[1]]; e.classList.remove("blocked"); if(e.type==="checkbox") e.checked=v; else e.value=v; });
+  $("condRows").innerHTML=S.conditions.map(function(c,i){ var a='data-list="conditions" data-id="'+esc(c.id)+'"', n="condition "+(i+1); return '<tr>'+td("Condition",cell("conditions",c.id,"name",c.name,"as written on your decision","Name of "+n,100),"min-width:180px")+td("Rating",'<select '+a+' data-f="pct" aria-label="Rating for '+n+'">'+pctOpts(c.pct)+'</select>')+td("Side",'<select '+a+' data-f="side" aria-label="Side for '+n+'">'+opts(SIDES,c.side)+'</select>')+td("Body area",'<select '+a+' data-f="sys" aria-label="Body area for '+n+'">'+opts(SYS,c.sys)+'</select>')+rm("conditions",c.id,c.name||n)+'</tr>'; }).join("")||none(5,"No conditions yet.");
+  $("kidRows").innerHTML=S.kids.map(function(k,i){ var a='data-list="kids" data-id="'+esc(k.id)+'"', n="child "+(i+1); return '<tr>'+td("Child",cell("kids",k.id,"name",k.name,"first name or initials","Name of "+n,40),"min-width:140px")+td("Birthday",'<input class="fill" type="date" '+a+' data-f="dob" value="'+esc(k.dob)+'" aria-label="Birthday of '+n+'">')+td("On the award as",'<select '+a+' data-f="status" aria-label="On the award as, '+n+'">'+opts(KID,k.status)+'</select>')+rm("kids",k.id,k.name||n)+'</tr>'; }).join("")||none(4,"No children added.");
+  $("payRows").innerHTML=S.pay.map(function(p,i){ var n="benefit "+(i+1); return '<tr>'+td("Other monthly benefit",cell("pay",p.id,"name",p.name,"e.g., CRSC","Name of "+n,60))+td("Amount",cell("pay",p.id,"amt",p.amt,"0.00","Monthly amount for "+n,12).replace('type="text"','type="text" inputmode="decimal"'))+rm("pay",p.id,p.name||n)+'</tr>'; }).join("")||none(3,"Nothing added.");
+  $("medRows").innerHTML=S.meds.map(function(m,i){ var n="medicine "+(i+1); return '<tr>'+td("Medicine",cell("meds",m.id,"name",m.name,"name","Name of "+n,80))+td("What it's for",cell("meds",m.id,"use",m.use,"condition it treats","What "+n+" is for",160))+td("Side effects or questions to raise",cell("meds",m.id,"ask",m.ask,"what to ask about","Questions about "+n,300))+rm("meds",m.id,m.name||n)+'</tr>'; }).join("")||none(4,"No medicines added.");
+  document.querySelectorAll("[data-bind]").forEach(function(e){ var p=e.dataset.bind.split("."), v=S[p[0]][p[1]]; flag(e,""); if(e.type==="checkbox") e.checked=v; else e.value=v; });
   $("kRows").innerHTML=SMCK.map(function(k,i){ return '<label class="chk"><input type="checkbox" data-k="'+i+'"'+(S.smcK.indexOf(i)>=0?" checked":"")+'> <span>'+esc(k)+'</span></label>'; }).join("");
-  sim={}; drawSim(); drawTracker(); drawMilestones();
+  sim={}; drawSim(); drawTracker(); drawMilestones(); dress();
 }
 
 var sim={};
-function drawSim(){ $("simRows").innerHTML=S.conditions.map(function(c){ return '<tr><td>'+esc(c.name||"Unnamed condition")+'</td><td style="font-family:var(--mono)">'+c.pct+'%</td><td><select data-sim="'+esc(c.id)+'" aria-label="What-if rating">'+pctOpts(c.id in sim?sim[c.id]:c.pct)+'</select></td></tr>'; }).join("")||none(3,"Add conditions on My Info first."); updateSim(); }
+function drawSim(){ $("simRows").innerHTML=S.conditions.map(function(c){ return '<tr><th scope="row">'+esc(c.name||"Unnamed condition")+'</th><td>'+c.pct+'%</td><td><select data-sim="'+esc(c.id)+'" aria-label="What-if rating for '+esc(c.name||"unnamed condition")+'">'+pctOpts(c.id in sim?sim[c.id]:c.pct)+'</select></td></tr>'; }).join("")||none(3,"Add conditions on My Info first."); updateSim(); }
 function updateSim(){
   var now=S.conditions.length?combined(S.conditions):null, nw=now&&combined(S.conditions.map(function(c){ return {pct:c.id in sim?sim[c.id]:c.pct, side:c.side}; }));
-  $("sDial").style.setProperty("--p",nw?nw.rounded:0); $("sPct").textContent=nw?nw.rounded+"%":"—"; $("sNow").textContent=now?now.rounded+"%":"—"; $("sExact").textContent=nw?rounding(nw):"—";
-  $("sPayNow").textContent=now?money(estimate(now.rounded)):"—"; $("sPayNew").textContent=nw?money(estimate(nw.rounded)):"—";
-  $("sNote").textContent=!nw?"Your ratings will show here.":nw.rounded===now.rounded?"No change to the combined rating.":(nw.rounded>now.rounded?"Up":"Down")+" from "+now.rounded+"% to "+nw.rounded+"%."+(nw.bilateral?" Includes the bilateral factor.":"");
+  $("sDial").style.setProperty("--p",nw?nw.rounded:0); $("sPct").textContent=nw?nw.rounded+"%":"—"; $("sNow").textContent=now?now.rounded+"%":"—"; put("sLetter",now&&S.profile.rating!==""&&+S.profile.rating!==now.rounded?"Your letter says "+S.profile.rating+"%. This page works only from the conditions you listed, so check them on My Info.":""); $("sExact").textContent=nw?rounding(nw):"—";
+  $("sPayNow").textContent=now?money(estimate(S.profile.tdiu?100:now.rounded)):"—"; $("sPayNew").textContent=nw?money(estimate(S.profile.tdiu?100:nw.rounded)):"—";
+  put("sNote",!nw?"Your ratings will show here.":nw.rounded===now.rounded?"No change to the combined rating.":(nw.rounded>now.rounded?"Up":"Down")+" from "+now.rounded+"% to "+nw.rounded+"%."+(nw.bilateral?" Includes the bilateral factor.":"")+(S.profile.tdiu?" Pay stays at the 100% rate while you're on TDIU.":""));
 }
 
 function trackerItems(){
@@ -826,17 +996,17 @@ function trackerItems(){
 function drawTracker(){
   var f=$("trFilter").value;
   $("trRows").innerHTML=trackerItems().filter(function(r){ return f==="all"||r.pri===f; }).map(function(r){ var a='data-tr="'+esc(r.id)+'"';
-    return '<tr><td><select '+a+' data-f="pri" aria-label="Priority">'+opts({High:"High",Med:"Med",Low:"Low"},r.pri)+'</select></td><td><b>'+esc(r.title)+'</b><div class="note">'+esc(r.why)+'</div></td><td class="note">'+esc(r.where)+'</td><td><select '+a+' data-f="status" aria-label="Status">'+STATUS.map(function(s){ return '<option'+(s===r.status?" selected":"")+'>'+esc(s)+'</option>'; }).join("")+'</select></td><td><input type="text" class="fill" maxlength="300" '+a+' data-f="note" value="'+esc(r.note)+'" placeholder="date filed, who you spoke to" aria-label="Notes" style="min-width:150px"></td><td><button class="linkbtn" data-act="tr-del" data-id="'+esc(r.id)+'">Remove</button></td></tr>'; }).join("")||none(6,"Nothing here.");
-  progress();
+    return '<tr>'+td("Priority",'<select '+a+' data-f="pri" aria-label="Priority: '+esc(r.title)+'">'+opts({High:"High",Med:"Medium",Low:"Low"},r.pri)+'</select>')+'<td class="t1"><b>'+esc(r.title)+'</b>'+(r.why?'<div class="note">'+esc(r.why)+'</div>':'')+'</td>'+(r.where?td("Form or office",esc(r.where)):'<td class="t2"></td>')+td("Status",'<select '+a+' data-f="status" aria-label="Status: '+esc(r.title)+'">'+STATUS.map(function(s){ return '<option'+(s===r.status?" selected":"")+'>'+esc(s)+'</option>'; }).join("")+'</select>')+td("Notes",'<input type="text" class="fill" maxlength="300" autocomplete="off" '+a+' data-f="note" value="'+esc(r.note)+'" placeholder="date filed, who you spoke to" aria-label="Notes: '+esc(r.title)+'" style="min-width:140px">')+'<td><button class="linkbtn" type="button" data-act="tr-del" data-id="'+esc(r.id)+'">Remove<span class="sr"> '+esc(r.title)+'</span></button></td></tr>'; }).join("")||none(6,"Nothing here.");
+  progress(); dress();
 }
-function progress(){ var a=trackerItems().filter(function(r){ return r.status!=="Doesn't apply"; }), d=a.filter(function(r){ return r.status==="Submitted"||r.status==="Approved"; }).length; $("trFill").style.width=(a.length?d/a.length*100:0)+"%"; $("trText").textContent=d+" of "+a.length+" submitted or approved"; }
+function progress(){ var a=trackerItems().filter(function(r){ return r.status!=="Doesn't apply"; }), d=a.filter(function(r){ return r.status==="Submitted"||r.status==="Approved"; }).length; $("trFill").style.width=(a.length?d/a.length*100:0)+"%"; put("trText",d+" of "+a.length+" submitted or approved"); $("trBar").setAttribute("aria-valuemax",a.length||1); $("trBar").setAttribute("aria-valuenow",d); $("trBar").setAttribute("aria-valuetext",$("trText").textContent); }
 
 function drawMilestones(){
   var all=milestones(), show=$("mDone").checked;
   $("mList").innerHTML=all.filter(function(m){ return show||!m.done; }).map(function(m){ var a='data-ms="'+esc(m.id)+'" data-for="'+ymd(m.date)+'"';
-    return '<li class="'+m.cls+'"><div class="top"><b>'+fmt(m.date)+(m.yearly?" (every year)":"")+'</b><span>'+(m.done?"":esc(countdown(m.days)))+'</span></div><h4>'+esc(m.title)+'</h4>'+(m.todo?'<p>'+esc(m.todo)+'</p>':'')+
+    return '<li class="'+m.cls+'"><h4>'+esc(m.title)+'</h4><div class="top"><b>'+fmt(m.date)+(m.yearly?" (every year)":"")+'</b><span>'+(m.done?"":esc(countdown(m.days)))+'</span></div>'+(m.todo?'<p>'+esc(m.todo)+'</p>':'')+
       (m.cls?'<span class="pill '+m.cls+'">'+({done:"Done",past:"Past, check it",soon:"Coming up"}[m.cls])+'</span>':'')+
-      '<div class="row"><label class="chk"><input type="checkbox" '+a+' data-f="done"'+(m.done?" checked":"")+'> <span>'+(m.yearly?"Done this time":"Done")+'</span></label><input type="text" maxlength="300" '+a+' data-f="note" value="'+esc(m.note)+'" placeholder="note" aria-label="Note">'+(m.custom?'<button class="linkbtn" data-act="ms-del" data-id="'+esc(m.id)+'">Remove</button>':'')+'</div></li>'; }).join("");
+      '<div class="row"><label class="chk"><input type="checkbox" '+a+' data-f="done"'+(m.done?" checked":"")+'> <span>'+(m.yearly?"Done this time":"Done")+'<span class="sr">: '+esc(m.title)+'</span></span></label><input type="text" maxlength="300" '+a+' data-f="note" value="'+esc(m.note)+'" placeholder="note" autocomplete="off" aria-label="Note: '+esc(m.title)+'">'+(m.custom?'<button class="linkbtn" type="button" data-act="ms-del" data-id="'+esc(m.id)+'">Remove<span class="sr"> '+esc(m.title)+'</span></button>':'')+'</div></li>'; }).join("");
   summary();
 }
 function summary(){
@@ -846,137 +1016,236 @@ function summary(){
 }
 
 function topMove(){
-  if(currentRating()===null) return '<b>Start here.</b> Add your ratings and dependents on <a href="#info" data-go="info">My Info</a> and this page fills in.';
-  var r=currentRating(), s=smcS(null), one60=S.conditions.some(function(c){ return c.pct>=60; }), one40=S.conditions.some(function(c){ return c.pct>=40; });
-  if(s.total&&s.other>=60) return '<b>Ask about SMC-S.</b> One condition is at 100% and separate ones reach '+s.other+'%. If your letter doesn\'t show SMC-S, raise it with a VSO. <a href="#smc" data-go="smc">Open SMC Planner</a>';
-  if(r<100&&(one60||(r>=70&&one40))) return '<b>Not able to hold a steady job?</b> These ratings meet the usual percentages for TDIU, which pays at the 100% rate. Ask a VSO.';
-  if(S.kids.some(function(k){ return k.status==="school"||(k.dob&&age(k.dob)>=17&&age(k.dob)<23); })) return '<b>Plan for school.</b> A child in college can use Chapter 35 or stay on the award as a school child, but not both. <a href="#benefits" data-go="benefits">See the choice</a>';
+  if(currentRating()===null) return '<b>Start here.</b> Add your ratings and dependents on <a href="#info" data-go="info">My Info</a>, and this page fills in.';
+  var r=currentRating(), s=smcS(S.tdiuFor), one60=S.conditions.some(function(c){ return c.pct>=60; }), one40=S.conditions.some(function(c){ return c.pct>=40; });
+  if(s.total&&s.other>=60) return '<b>Ask about SMC-S.</b> One condition counts as 100% and separate ones reach '+s.other+'%. If your letter doesn\'t show SMC-S, raise it with a VSO. <a href="#smc" data-go="smc">Open SMC Planner</a>';
+  if(S.profile.tdiu&&S.conditions.length>1&&!S.tdiuFor) return '<b>On TDIU? Check SMC-S.</b> If your TDIU rests on one condition, the others may add up to extra pay. <a href="#smc" data-go="smc">Open SMC Planner</a>';
+  if(!S.profile.tdiu&&r<100&&(one60||(r>=70&&one40))) return '<b>Not able to hold a steady job?</b> These ratings meet the usual percentages for TDIU, which pays at the 100% rate. Ask a VSO.';
+  if(S.kids.some(function(k){ return k.status!=="helpless"&&k.status!=="off"&&(k.status==="school"||(k.dob&&age(k.dob)>=17&&age(k.dob)<23)); })) return S.profile.pt?'<b>Plan for school.</b> From 18, a child in college can use Chapter 35 or stay on the award as a school child, but not both. <a href="#benefits" data-go="benefits">See the choice</a>':'<b>Plan for school.</b> VA Form 21-674 keeps a child in school on the award from 18 to 23, at a rating of 30% or higher. <a href="#tracker" data-go="tracker">Open Action Tracker</a>';
   if(S.profile.pt) return '<b>P&amp;T opens doors for the family.</b> Look at Chapter 35 education, health coverage and state property tax relief. <a href="#benefits" data-go="benefits">Open Benefits</a>';
-  return '<b>Ask about secondary conditions.</b> Anything new that a rated condition or its treatment caused may be ratable. <a href="#meds" data-go="meds">Prepare the talk</a>';
+  return '<b>Ask about secondary conditions.</b> Anything new that a rated condition or its treatment caused may count. <a href="#meds" data-go="meds">Get ready for that talk</a>';
 }
 
 /* Everything worked out from the saved data. Safe to call while someone is typing. */
 function refresh(){
-  var p=S.profile, r=currentRating(), va=vaPay(), extra=S.pay.reduce(function(a,b){ return a+num(b.amt); },0), known=va||extra, dash="—";
+  var p=S.profile, r=currentRating(), pr=payRating(), va=vaPay(), extra=S.pay.reduce(function(a,b){ return a+num(b.amt); },0), known=va||extra||r===0, dash="—";
   var place=p.title||"Blank template. Start on My Info.";
   $("hdrSub").textContent=place;
-  $("hdrChips").innerHTML='<div class="chip">Combined <b>'+(r===null?dash:r+"%")+'</b>'+(p.pt?" P&amp;T":"")+'</div><div class="chip">Monthly <b>'+(known?money(va+extra):dash)+'</b></div>';
+  $("hdrChips").innerHTML='<div class="chip">Combined <b>'+(r===null?dash:r+"%")+'</b>'+(p.tdiu?" TDIU":"")+(p.pt?" P&amp;T":"")+'</div><div class="chip">Monthly <b>'+(known?money(va+extra):dash)+'</b></div>';
   $("dDial").style.setProperty("--p",r||0); $("dPct").textContent=r===null?dash:r+"%"; $("dRound").textContent=p.rating!==""?"From your award letter":S.conditions.length?rounding(combined(S.conditions)):"";
   $("dPay").textContent=known?money(va+extra):dash;
-  $("dPayNote").textContent=!known?"Shows once you add ratings.":"VA "+money(va)+(num(p.vaPay)?" (from your letter)":" (estimate)")+S.pay.filter(function(x){ return num(x.amt); }).map(function(x){ return " + "+(x.name||"Other")+" "+money(num(x.amt)); }).join("");
-  $("dStatus").innerHTML=(p.pt?'<span class="badge yes">Permanent and Total</span>':'<span class="badge">'+(r===null?"Not set":"Not marked P&amp;T")+'</span>')+(p.since?' <span class="note">since '+fmt(parseYMD(p.since))+'</span>':'');
-  var h=[]; if(S.spouse.on) h.push("Spouse"+(S.spouse.name?" "+S.spouse.name:"")); S.kids.forEach(function(k){ h.push((k.name||"Child")+(k.dob?" ("+age(k.dob)+")":"")); }); if(p.parents!=="0") h.push(p.parents+" dependent parent"+(p.parents==="2"?"s":""));
+  $("dPayNote").textContent=r===0&&!va&&!extra?"A 0% rating has no monthly pay, but it can still open other benefits.":!known?"Shows once you add ratings.":"VA "+money(va)+(num(p.vaPay)?" (from your letter)":" (estimate)")+S.pay.filter(function(x){ return num(x.amt); }).map(function(x){ return " + "+(x.name||"Other")+" "+money(num(x.amt)); }).join("");
+  $("dStatus").innerHTML=(p.tdiu?'<span class="badge yes">Paid at 100% for TDIU</span> ':'')+(p.pt?'<span class="badge yes">Permanent and Total</span>':'<span class="badge">'+(r===null?"Not set":"Not marked P&amp;T")+'</span>')+(totalSince()?'<div class="note" style="margin-top:6px">At the 100% rate since '+fmt(parseYMD(p.since))+'</div>':'');
+  var h=[]; if(S.spouse.on||S.spouse.name) h.push("Spouse"+(S.spouse.name?" "+S.spouse.name:"")); S.kids.forEach(function(k){ h.push((k.name||"Child")+(k.dob?" ("+age(k.dob)+")":"")); }); if(p.parents!=="0") h.push(p.parents+" dependent parent"+(p.parents==="2"?"s":""));
   $("dHouse").textContent=h.join(", ")||dash; $("dHealth").textContent={"":dash,tricare:"TRICARE",champva:"CHAMPVA",other:"Other"}[p.health]; $("dVso").textContent=p.vso||dash; $("fVso").textContent=p.vso?" ("+p.vso+")":"";
   $("dMove").innerHTML=topMove();
-  $("estPay").textContent=r===null?dash:money(estimate(r));
-  if(S.conditions.length){ var c=combined(S.conditions); $("condSum").textContent="Combined: "+rounding(c)+"."+(p.rating!==""&&+p.rating!==c.rounded?" Your letter says "+p.rating+"%, so check the ratings and sides. The page is using your letter.":""); } else $("condSum").textContent="";
-  $("kidWarn").textContent=S.kids.filter(function(k){ return k.dob&&((k.status==="minor"&&age(k.dob)>=18)||(k.status==="school"&&(age(k.dob)<18||age(k.dob)>=23))); }).map(function(k){ return (k.name||"A child")+" is "+age(k.dob)+", so check the \"On the award as\" choice."; }).join(" ");
+  $("estPay").textContent=pr===null?dash:money(estimate(pr));
+  $("sampleBar").hidden=!S.sample;
+  $("lastBackup").textContent=backupLine();
+  if(S.conditions.length){ var c=combined(S.conditions); put("condSum","Combined: "+rounding(c)+"."+(p.rating!==""&&+p.rating!==c.rounded?" Your letter says "+p.rating+"%, so check the ratings and sides. The page uses your letter.":"")); } else put("condSum","");
+  put("kidWarn",S.kids.filter(function(k){ return k.dob&&((k.status==="minor"&&age(k.dob)>=18)||(k.status==="school"&&(age(k.dob)<18||age(k.dob)>=23))); }).map(function(k){ return (k.name||"A child")+" is "+age(k.dob)+", so check the \"On the award as\" choice."; }).join(" "));
+  put("spouseNote",!S.spouse.on&&(S.spouse.name||S.spouse.dob)?"Your spouse isn't counted in the pay estimate. If they're already on your award, check the box above. If not, VA Form 21-686c adds them.":"");
   drawSmc(); drawSurvivors(); summary();
 }
 
 function drawSmc(){
-  var sel=$("tdiuSel"), cur=sel.value; sel.innerHTML='<option value="">No TDIU, or not sure</option>'+S.conditions.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.name||"Unnamed condition")+'</option>'; }).join(""); sel.value=S.conditions.some(function(c){ return c.id===cur; })?cur:"";
+  var sel=$("tdiuSel"), cur=S.tdiuFor; sel.innerHTML='<option value="">No TDIU, or not sure</option>'+S.conditions.map(function(c){ return '<option value="'+esc(c.id)+'">'+esc(c.name||"Unnamed condition")+'</option>'; }).join(""); sel.value=S.conditions.some(function(c){ return c.id===cur; })?cur:"";
   var s=smcS(sel.value), miss=S.conditions.some(function(c){ return c.pct>0&&!c.sys; });
-  $("smcsRows").innerHTML='<tr><td>One condition at 100%, or TDIU based on one condition</td><td>'+(s.total?'<span class="badge yes">Yes</span>':'<span class="badge">No</span>')+'</td></tr><tr><td>Other conditions, in a different body area, worth 60%</td><td>'+(!s.total?'<span class="badge">—</span>':s.other>=60?'<span class="badge yes">Yes, '+s.other+'%</span>':s.other>=55?'<span class="badge maybe">Close, '+s.other+'%</span>':'<span class="badge">No, '+s.other+'%</span>')+'</td></tr>';
-  $("smcsNote").textContent=(!S.conditions.length?"Add conditions on My Info first.":s.total&&s.other>=60?"This lines up with SMC-S, about "+money(estimateS())+" a month in place of the 100% rate. Ask a VSO to confirm.":s.total&&s.other>=55?"Very close. Ask a VSO how VA would count it.":"Not by ratings alone. Being permanently housebound is the other way in.")+(miss?" Some conditions have no body area yet, so they aren't counted.":"");
+  $("smcsRows").innerHTML='<tr><th scope="row">One condition at 100%, or TDIU based on one condition</th><td>'+(s.total?'<span class="badge yes">Yes</span>':'<span class="badge">No</span>')+'</td></tr><tr><th scope="row">Other conditions, in a different body area, that combine to 60%</th><td>'+(!s.total?'<span class="badge">—</span>':s.other>=60?'<span class="badge yes">Yes, '+s.other+'%</span>':s.other>=55?'<span class="badge maybe">Close, '+s.other+'%</span>':s.wide>=60?'<span class="badge maybe">Maybe</span>':'<span class="badge">No, '+s.other+'%</span>')+'</td></tr>';
+  put("smcsNote",(!S.conditions.length?"Add conditions on My Info first.":s.total&&s.other>=60?"This lines up with SMC-S, about "+money(estimateS())+" a month in place of the 100% rate. Ask a VSO to confirm.":s.total&&s.other>=55?"Very close. Ask a VSO how VA would count it.":s.total&&s.wide>=60?"Maybe. Counting conditions in the same body area, it reaches "+s.wide+"%. VA decides if they are separate enough, so ask a VSO.":s.total?"Not by ratings alone. Being permanently housebound is the other way in.":"SMC-S needs one single condition at 100%, or TDIU based on one condition. A combined 100% doesn't count.")+(miss?" Some conditions have no body area yet, so they aren't counted.":""));
   $("kRate").textContent="("+money(RATES.smcK)+" a month each)";
   var on=$("smcsOn").checked, base=vaPay(), d=on?Math.max(0,estimateS()-base):0, k=S.smcK.length*RATES.smcK;
   $("pBase").textContent=money(base); $("pS").textContent=money(d); $("pK").textContent=money(k); $("pTot").textContent=money(base+d+k);
+  /* The legal limit is the SMC-L rate. The room left for SMC-K is 3 of them on top of SMC-S and 6 on top of 100%, at any year's rates. */
+  var over=S.smcK.length>(on?3:6)&&(on||payRating()===100); $("pCap").hidden=!over; $("pCap").textContent=over?"VA limits how much SMC-K can be added, and this many goes over the limit. The real amount would be lower.":"";
 }
 
 function drawSurvivors(){
   var dl=dicDeadline(), left=dl?days(dl):0;
   $("dicClock").className="callout"+(dl?(left<0?" red":left<=90?" amber":" green"):"");
-  $("dicClock").textContent=!dl?(S.contacts.passed?"That date is in the future, so check it.":"The clock starts when a date is entered. Until then, this is here so the family knows about it."):left<0?"The one-year mark was "+fmt(dl)+". File as soon as you can, because DIC now starts from the date VA gets the claim.":"File by "+fmt(dl)+" ("+(left<60?countdown(left):countdown(left)+", "+left+" days")+") to keep the full back pay.";
-  var minors=S.kids.filter(function(k){ return k.status==="minor"; }).length, d=RATES.dic+minors*RATES.dicChild, first=minors?RATES.dicFirstTwoYears:0, ten=S.profile.since?plusYears(S.profile.since,10):null;
+  put("dicClock",!dl?(S.contacts.passed?"That date is in the future, so check it.":"Enter the date to see the filing deadline."):left<0?"The one-year mark was "+fmt(dl)+". File as soon as you can, because DIC now starts from the date VA gets the claim.":"File by "+fmt(dl)+" ("+(left<60?countdown(left):countdown(left)+", "+left+" days")+") to keep the full back pay.");
+  var minors=S.kids.filter(function(k){ return k.status==="minor"; }).length, d=RATES.dic+minors*RATES.dicChild, first=minors?RATES.dicFirstTwoYears:0, ten=totalSince()?plusYears(totalSince(),10):null;
   var R=[
-    ["DIC","Tax-free monthly pay to a surviving spouse: "+money(RATES.dic)+", plus "+money(RATES.dicChild)+" for each child under 18."+(S.spouse.on?" With the family entered here, about "+money(d+first)+" a month"+(first?" for the first two years, then "+money(d):"")+".":""),"File within one year of the death to keep the full back pay. For a service-connected death. Also payable for any cause after ten years rated totally disabled"+(ten?", which here is "+fmt(ten):"")+"."],
-    ["SBP","Part of the military retired pay, if the retiree chose it.","Since 2023 a spouse can receive full SBP and full DIC together. DFAS can confirm the election."],
-    ["Health coverage",S.profile.health==="tricare"?"TRICARE can continue for a retiree's survivors.":S.profile.health==="champva"?"CHAMPVA can continue for eligible survivors.":"TRICARE or CHAMPVA may be available, depending on service.","Report the change so cards stay valid."],
+    ["DIC","Tax-free monthly pay to a surviving spouse: "+money(RATES.dic)+", plus "+money(RATES.dicChild)+" for each child under 18."+(S.spouse.on?"\nWith the family entered here, about "+money(d+first)+" a month"+(first?" for up to two years, then "+money(d):"")+".":"")+dicNote()+"\nChildren 18 to 23 in school, and adult children disabled before 18, can get their own. A spouse who needs daily help can get more.","For a service-connected death. Also for most other causes if the veteran was rated totally disabled for the last ten years"+(ten?" (here, from "+fmt(ten)+")":"")+", for at least five years straight since leaving active duty or for one year as a former prisoner of war. Not sure? Apply anyway, and ask a VSO."],
+    ["SBP","Survivor Benefit Plan: part of the military retired pay, if the retiree chose it.","A spouse can receive full SBP and full DIC together. DFAS can confirm the election."],
+    ["Health coverage",S.profile.health==="tricare"?"TRICARE can continue for a retiree's survivors.":S.profile.health==="champva"?"CHAMPVA can continue for eligible survivors.":"TRICARE or CHAMPVA may be available, depending on service.","Report the change so cards stay valid. Remarriage ends a spouse's TRICARE, though under the new law it can come back if that marriage ends. Remarriage before 55 ends CHAMPVA."],
     ["Chapter 35","Education money for the spouse and children.","About "+money(RATES.dea)+" a month for full-time college. A child gives up their own DIC when starting it. A spouse doesn't."],
-    ["Social Security","Monthly benefits for some spouses and children.","A child disabled before 22 may qualify as an adult."],
-    ["Burial","National cemetery, headstone, flag, certificate and an allowance toward costs.","Ask VA or the funeral home."]];
-  $("survRows").innerHTML=R.map(function(x){ return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td><td class="note">'+esc(x[2])+'</td></tr>'; }).join("");
+    ["Social Security","Monthly pay for a spouse who is 60 or older (50 if disabled), a spouse of any age caring for the veteran's young child, and children under 18 (19 if in high school).","A child disabled before 22 may qualify as an adult. There's also a one-time $255 payment to ask for within two years."],
+    ["Burial","National cemetery, headstone, flag, certificate and an allowance toward costs.","The allowance is VA Form 21P-530EZ. File within two years of the burial if the death wasn't service-connected."],
+    ["Remarriage","A law signed Dec 28, 2026 says remarriage no longer ends a surviving spouse's DIC or SBP, at any age.","SBP that stopped for a remarriage before 55 can start again, in most cases a year after the signing. VA and DFAS are still working out the details, so ask them or a VSO."]];
+  $("survRows").innerHTML=R.map(function(x){ return '<tr><th scope="row">'+esc(x[0])+'</th><td>'+esc(x[1]).replace(/\n([^\n]*)/g,'<span class="gap">$1</span>')+'</td>'+td("Good to know",esc(x[2]))+'</tr>'; }).join(""); dress();
 }
 
 /* ---------- Tabs ---------- */
 var VIEWS=[["dashboard","Dashboard"],["info","My Info"],["simulator","Rating Simulator"],["smc","SMC Planner"],["tracker","Action Tracker"],["meds","Meds & Secondary"],["benefits","Benefits & Programs"],["family","For My Family"],["milestones","Milestones"],["glossary","Glossary"]];
-$("nav").innerHTML=VIEWS.map(function(v){ return '<button data-go="'+v[0]+'">'+esc(v[1])+'</button>'; }).join("");
-function go(name){
+$("nav").innerHTML=VIEWS.map(function(v){ return '<li><a href="#'+v[0]+'" data-go="'+v[0]+'">'+esc(v[1])+'</a></li>'; }).join("");
+var current="", menu=document.querySelector("nav"), TITLE="Military Benefits Command Center";
+function openMenu(on){ menu.classList.toggle("open",on); $("menuBtn").setAttribute("aria-expanded",on?"true":"false"); }
+function reveal(e){ try{ e.scrollIntoView({block:"center"}); }catch(x){} }
+function known(name){ return VIEWS.some(function(v){ return v[0]===name; }); }
+function show(name,moved){
+  var was=menu.classList.contains("open"), head=document.querySelector("#v-"+name+" h2"); openMenu(false);
+  if(name===current){ if(was&&moved) head.focus({preventScroll:true}); return; }
+  current=name;
   document.querySelectorAll(".view").forEach(function(x){ x.classList.toggle("active",x.id==="v-"+name); });
-  document.querySelectorAll("#nav button").forEach(function(b){ var on=b.dataset.go===name; b.classList.toggle("active",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  document.querySelectorAll("#nav a").forEach(function(b){ if(b.dataset.go===name) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  var label=VIEWS.filter(function(v){ return v[0]===name; })[0][1]; $("menuNow").textContent=label; document.title=(name==="dashboard"?"":label+" | ")+TITLE+" (unofficial)";
   if(name==="simulator") drawSim(); if(name==="milestones") drawMilestones();
   try{ window.scrollTo(0,0); }catch(e){}
+  /* Moves a screen reader or keyboard to the new section's heading */
+  if(moved) try{ head.focus({preventScroll:true}); }catch(e){}
+}
+/* Each section has its own address, so the phone's Back button returns to the last one */
+function go(name){ if(name!==current) try{ if(location.hash!=="#"+name) location.hash=name; }catch(e){} show(name,true); }
+window.addEventListener("hashchange",function(){ var h=location.hash.slice(1); if(known(h)) show(h,true); else if(!h) show("dashboard",true); });
+$("menuBtn").addEventListener("click",function(){ openMenu(!menu.classList.contains("open")); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&menu.classList.contains("open")){ openMenu(false); $("menuBtn").focus(); } });
+
+/* Finishing touches for screen readers: table roles that survive the narrow-screen layout, and a note on links that open a new tab */
+function dress(){
+  document.querySelectorAll("table.stack:not([role])").forEach(function(t){ t.setAttribute("role","table"); });
+  document.querySelectorAll("table.stack thead:not([role]),table.stack tbody:not([role])").forEach(function(t){ t.setAttribute("role","rowgroup"); });
+  document.querySelectorAll("table.stack tr:not([role])").forEach(function(t){ t.setAttribute("role","row"); });
+  document.querySelectorAll("table.stack thead th:not([role])").forEach(function(t){ t.setAttribute("role","columnheader"); });
+  document.querySelectorAll("table.stack tbody th:not([role])").forEach(function(t){ t.setAttribute("role","rowheader"); });
+  document.querySelectorAll("table.stack td:not([role])").forEach(function(t){ t.setAttribute("role","cell"); });
+  document.querySelectorAll('a[target="_blank"]:not([data-new])').forEach(function(a){ a.dataset.new="1"; var s=document.createElement("span"); s.className="sr"; s.textContent=" (opens in a new tab)"; a.appendChild(s); });
 }
 
 /* ---------- Typing and choosing ---------- */
-var toastT; function toast(m){ var t=$("toast"); t.textContent=m; t.className="show"; clearTimeout(toastT); toastT=setTimeout(function(){ t.className=""; },5000); }
+var toastT; function toast(m){ var t=$("toast"); t.textContent=m; say(m); clearTimeout(toastT); toastT=setTimeout(function(){ t.textContent=""; },8000); }
+/* Shows an error right under the field, tied to it for screen readers. An empty message clears it. */
+var ID_ERR="This looks like an ID or account number, so it wasn't saved. Write where to find it instead.", YEAR_ERR="Enter the full date with a four-digit year, like 1985.";
+function flag(e,msg){
+  var old=e.dataset.err&&$(e.dataset.err); if(old) old.remove(); delete e.dataset.err;
+  if(!msg){ e.removeAttribute("aria-invalid"); e.removeAttribute("aria-describedby"); return; }
+  var s=document.createElement("span"); s.className="err"; s.id=uid(); s.setAttribute("aria-hidden","true"); s.textContent=msg; say(msg); e.insertAdjacentElement("afterend",s);
+  e.dataset.err=s.id; e.setAttribute("aria-invalid","true"); e.setAttribute("aria-describedby",s.id);
+}
 function find(list,id){ return S[list].filter(function(x){ return x.id===id; })[0]; }
+/* Puts one field's value into the saved data */
+function store(e,v){
+  var d=e.dataset, p, row, t;
+  if(d.bind){ p=d.bind.split("."); S[p[0]][p[1]]=v; }
+  else if(d.list){ row=find(d.list,d.id); if(row) row[d.f]=d.f==="pct"?+v:v; }
+  else if(d.tr){ t=S.tracker.state[d.tr]=S.tracker.state[d.tr]||{}; t[d.f]=v; }
+  else if(d.ms){ t=S.ms.state[d.ms]=S.ms.state[d.ms]||{}; t[d.f]=v; if(d.f==="done") t.doneFor=d.for; }
+  else if(d.k){ S.smcK=S.smcK.filter(function(i){ return i!==+d.k; }); if(v) S.smcK.push(+d.k); }
+}
+/* What a field held when it was entered, so half of an ID number is never kept */
+var before=new WeakMap();
+document.addEventListener("focusin",function(ev){ var e=ev.target; if(e.matches&&e.matches("input:not([type=checkbox]),textarea")&&!e.dataset.err) before.set(e,e.value); });
+document.addEventListener("focusout",function(ev){ var e=ev.target; if(e.type==="date"&&e.dataset&&(e.id==="msDate"||e.dataset.bind||e.dataset.list)&&(e.validity&&e.validity.badInput||e.value&&!day(e.value))) flag(e,YEAR_ERR); });
 document.addEventListener("input",function(ev){
   var e=ev.target, d=e.dataset, v=e.type==="checkbox"?e.checked:e.value;
-  if(!d||!(d.bind||d.list||d.tr||d.ms||d.k||d.sim)) return;
+  if(!d) return;
+  if(/^(tr|ms)(Title|Where|Todo|Date)$/.test(e.id)){ if(d.err&&!looksLikeId(v)) flag(e,""); return; }
+  if(!(d.bind||d.list||d.tr||d.ms||d.k||d.sim)) return;
   if(d.sim){ sim[d.sim]=+v; updateSim(); return; }
-  if(typeof v==="string"&&e.type!=="date"&&looksLikeId(v)){ e.classList.add("blocked"); toast("That looks like an ID or account number, so it wasn't saved. Write where to find it instead."); return; }
-  e.classList.remove("blocked");
-  if(d.bind){ var p=d.bind.split("."); S[p[0]][p[1]]=v; }
-  else if(d.list){ var row=find(d.list,d.id); if(row) row[d.f]=d.f==="pct"?+v:v; }
-  else if(d.tr){ var t=S.tracker.state[d.tr]=S.tracker.state[d.tr]||{}; t[d.f]=v; if(d.f==="pri"){ save(); drawTracker(); return; } progress(); }
-  else if(d.ms){ var m=S.ms.state[d.ms]=S.ms.state[d.ms]||{}; m[d.f]=v; if(d.f==="done"){ m.doneFor=d.for; save(); drawMilestones(); return; } }
-  else if(d.k){ S.smcK=S.smcK.filter(function(i){ return i!==+d.k; }); if(v) S.smcK.push(+d.k); }
-  save(); refresh();
+  if(typeof v==="string"&&e.type!=="date"&&looksLikeId(v)){ if(!d.err){ flag(e,ID_ERR); store(e,looksLikeId(before.get(e))?"":before.get(e)||""); save(); refresh(); } return; }
+  if(e.type==="date"&&v&&!day(v)) return;   /* still typing the year. It's checked again when the field is left */
+  if(d.err) flag(e,"");
+  store(e,v); save();
+  if(d.tr&&d.f==="pri"){ drawTracker(); if(!refocus('[data-tr="'+d.tr+'"][data-f="pri"]')){ $("trFilter").focus(); toast("Moved to "+{High:"High",Med:"Medium",Low:"Low"}[v]+" priority."); } return; }
+  if(d.tr) progress();
+  if(d.ms&&d.f==="done"){ drawMilestones(); if(!refocus('[data-ms="'+d.ms+'"][data-f="done"]')){ toast("Marked done. Check Show done to see it."); $("mDone").focus(); } return; }
+  refresh();
 });
-["trFilter","mDone","tdiuSel","smcsOn"].forEach(function(id){ $(id).addEventListener("change",function(){ if(id==="trFilter") drawTracker(); else if(id==="mDone") drawMilestones(); else drawSmc(); }); });
+["trFilter","mDone","tdiuSel","smcsOn"].forEach(function(id){ $(id).addEventListener("change",function(){ if(id==="trFilter") drawTracker(); else if(id==="mDone") drawMilestones(); else { if(id==="tdiuSel"){ S.tdiuFor=$(id).value; save(); } drawSmc(); $("dMove").innerHTML=topMove(); } }); });
 
-function twice(b,msg){ if(b.dataset.sure) return true; var old=b.textContent; b.dataset.sure="1"; b.textContent=msg; setTimeout(function(){ if(b.isConnected){ delete b.dataset.sure; b.textContent=old; } },4000); return false; }
+function refocus(q){ var e=document.querySelector(q); if(e) e.focus(); return !!e; }
+/* The first press asks, the second does it. A double-click counts as one press, there's no time limit, and choosing anything else cancels. */
+var armed=null, armedAt=0, armedWas="";
+function disarm(){ if(armed&&armed.isConnected) armed.innerHTML=armedWas; armed=null; }
+function twice(b,msg){
+  if(armed===b){ if(Date.now()-armedAt<500) return false; disarm(); return true; }
+  disarm(); armed=b; armedAt=Date.now(); armedWas=b.innerHTML; b.textContent=msg; b.focus(); toast(msg+". Choose anything else to cancel."); return false;
+}
+/* On a tap, Safari can move focus to the page around the button, which isn't a new choice */
+document.addEventListener("focusin",function(e){ if(armed&&!e.target.contains(armed)&&!armed.contains(e.target)) disarm(); });
+/* Adds a row, then puts the cursor in it */
+function add(list,row){ S[list].push(row); redraw(); refocus('[data-list="'+list+'"][data-id="'+row.id+'"]'); }
 function redraw(){ save(); drawLists(); refresh(); }
 document.addEventListener("click",function(ev){
-  var g=ev.target.closest&&ev.target.closest("[data-go]"); if(g){ ev.preventDefault(); go(g.dataset.go); return; }
+  if(!ev.target.closest) return;
+  if(armed&&ev.target.closest("button")!==armed) disarm();
+  if(ev.target.closest(".skip")){ ev.preventDefault(); document.querySelector(".view.active h2").focus(); return; }
+  var g=ev.target.closest("[data-go]"); if(g){ if(ev.ctrlKey||ev.metaKey||ev.shiftKey) return; ev.preventDefault(); go(g.dataset.go); return; }
+  if(!ev.target.closest||!ev.target.closest("nav")) openMenu(false);
   var b=ev.target.closest&&ev.target.closest("[data-act]"); if(!b) return; var a=b.dataset.act;
-  if(a==="add-conditions"){ S.conditions.push({id:uid(),name:"",pct:10,side:"",sys:""}); redraw(); }
-  else if(a==="add-kids"){ S.kids.push({id:uid(),name:"",dob:"",status:"minor"}); redraw(); }
-  else if(a==="add-pay"){ S.pay.push({id:uid(),name:"",amt:""}); redraw(); }
-  else if(a==="add-meds"){ S.meds.push({id:uid(),name:"",use:"",ask:""}); redraw(); }
-  else if(a==="del"){ if(twice(b,"Tap again")){ S[b.dataset.list]=S[b.dataset.list].filter(function(x){ return x.id!==b.dataset.id; }); redraw(); } }
-  else if(a==="tr-del"){ if(twice(b,"Tap again")){ var id=b.dataset.id; if(STARTERS.some(function(r){ return r[0]===id; })) S.tracker.removed.push(id); else S.tracker.custom=S.tracker.custom.filter(function(x){ return x.id!==id; }); redraw(); } }
-  else if(a==="tr-restore"){ S.tracker.removed=[]; redraw(); }
-  else if(a==="ms-del"){ if(twice(b,"Tap again")){ S.ms.custom=S.ms.custom.filter(function(x){ return x.id!==b.dataset.id; }); delete S.ms.state[b.dataset.id]; redraw(); } }
+  if(a==="add-conditions"){ add("conditions",{id:uid(),name:"",pct:0,side:"",sys:""}); }
+  else if(a==="add-kids"){ add("kids",{id:uid(),name:"",dob:"",status:"minor"}); }
+  else if(a==="add-pay"){ add("pay",{id:uid(),name:"",amt:""}); }
+  else if(a==="add-meds"){ add("meds",{id:uid(),name:"",use:"",ask:""}); }
+  else if(a==="del"){ if(twice(b,"Press again to remove")){ S[b.dataset.list]=S[b.dataset.list].filter(function(x){ return x.id!==b.dataset.id; }); var l=b.dataset.list; redraw(); refocus('[data-act="add-'+l+'"]'); toast("Removed."); } }
+  else if(a==="tr-del"){ if(twice(b,"Press again to remove")){ var id=b.dataset.id, at=[].indexOf.call(document.querySelectorAll('[data-act="tr-del"]'),b); if(STARTERS.some(function(r){ return r[0]===id; })) S.tracker.removed.push(id); else S.tracker.custom=S.tracker.custom.filter(function(x){ return x.id!==id; }); redraw(); var left=document.querySelectorAll('[data-act="tr-del"]'); (left[Math.min(at,left.length-1)]||$("trFilter")).focus(); toast("Removed."); } }
+  else if(a==="tr-restore"){ S.tracker.removed=[]; redraw(); toast("The starter list is back."); }
+  else if(a==="ms-del"){ if(twice(b,"Press again to remove")){ S.ms.custom=S.ms.custom.filter(function(x){ return x.id!==b.dataset.id; }); delete S.ms.state[b.dataset.id]; redraw(); $("mDone").focus(); toast("Removed."); } }
   else if(a==="sim-reset"){ sim={}; drawSim(); }
-  else if(a==="sample"){ if(isBlank()||twice(b,"Replace what's here? Tap again")){ S=clean(sampleState()); redraw(); toast("Sample loaded. Every name and rating in it is made up."); } }
-  else if(a==="clear"){ if(twice(b,"Erase everything? Tap again")){ S=blank(); redraw(); toast("Cleared."); } }
+  else if(a==="sample"){ if(isBlank()||twice(b,"Replace what's here? Press again")){ S=clean(sampleState()); redraw(); go("dashboard"); $("readMe").open=false; try{ window.scrollTo(0,0); }catch(e){} toast("Sample loaded."); } }
+  else if(a==="sample-clear"){ if(JSON.stringify(S)!==JSON.stringify(clean(sampleState()))&&!twice(b,"Erase your changes too? Press again")) return; S=blank(); redraw(); $("readMe").open=true; go("info"); toast("Sample cleared. Add your own info here."); }
+  else if(a==="print"){ document.body.classList.add("one"); try{ window.print(); }catch(e){} }
+  else if(a==="clear"){ if(twice(b,"Erase everything? Press again")){ S=blank(); redraw(); toast("Everything is erased."); } }
   else if(a==="rates") updateRates();
   else if(a==="install") install(b.dataset.os);
   else if(a==="export") exportData();
   else if(a==="import") $("impFile").click();
+  else if(a==="imp-yes"){ if(waiting){ var w=waiting; waiting=null; restore(w); } }
+  else if(a==="imp-no"){ waiting=null; $("impMsg").hidden=true; refocus('[data-act="import"]'); }
 });
 function isBlank(){ return JSON.stringify(S)===JSON.stringify(blank()); }
-$("trForm").addEventListener("submit",function(ev){ ev.preventDefault(); var t=$("trTitle").value.trim(), w=$("trWhere").value.trim(); if(!t) return; if(looksLikeId(t)||looksLikeId(w)){ toast("That looks like an ID or account number, so it wasn't added."); return; } S.tracker.custom.push({id:uid(),pri:$("trPri").value,title:t,where:w}); ev.target.reset(); redraw(); });
-$("msForm").addEventListener("submit",function(ev){ ev.preventDefault(); var t=$("msTitle").value.trim(), d=day($("msDate").value), w=$("msTodo").value.trim(); if(!t||!d) return; if(looksLikeId(t)||looksLikeId(w)){ toast("That looks like an ID or account number, so it wasn't added."); return; } S.ms.custom.push({id:uid(),title:t,todo:w,date:d,yearly:$("msRecur").checked}); ev.target.reset(); redraw(); });
+$("trForm").addEventListener("submit",function(ev){ ev.preventDefault(); var t=$("trTitle").value.trim(), w=$("trWhere").value.trim(); if(!t){ flag($("trTitle"),"Enter what to do."); $("trTitle").focus(); return; } flag($("trTitle"),looksLikeId(t)?ID_ERR:""); flag($("trWhere"),looksLikeId(w)?ID_ERR:""); if(looksLikeId(t)||looksLikeId(w)){ $(looksLikeId(t)?"trTitle":"trWhere").focus(); return; } S.tracker.custom.push({id:uid(),pri:$("trPri").value,title:t,where:w}); ev.target.reset(); redraw(); $("trTitle").focus(); toast("Added to your list."); });
+$("msForm").addEventListener("submit",function(ev){ ev.preventDefault(); var t=$("msTitle").value.trim(), d=day($("msDate").value), w=$("msTodo").value.trim(); flag($("msDate"),d?"":YEAR_ERR); if(!t) flag($("msTitle"),"Enter a name for this date."); if(!t||!d){ $(t?"msDate":"msTitle").focus(); return; } flag($("msTitle"),looksLikeId(t)?ID_ERR:""); flag($("msTodo"),looksLikeId(w)?ID_ERR:""); if(looksLikeId(t)||looksLikeId(w)){ $(looksLikeId(t)?"msTitle":"msTodo").focus(); return; } S.ms.custom.push({id:uid(),title:t,todo:w,date:d,yearly:$("msRecur").checked}); ev.target.reset(); redraw(); $("msTitle").focus(); toast("Added to the timeline."); });
+
+/* Another copy, like the installed app beside the browser, may have saved something newer. Picks it up instead of overwriting it. */
+function catchUp(){ try{ var raw=localStorage.getItem(KEY); if(!raw||raw===JSON.stringify(S)) return; var n=clean(JSON.parse(raw)); if(JSON.stringify(n)===JSON.stringify(S)) return; S=n; drawLists(); refresh(); }catch(e){} }
+window.addEventListener("storage",function(e){ if(e.key===KEY) catchUp(); });
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"&&canSave) catchUp(); });
+
+/* Paper shows only the visible part of a text box, so printing uses plain text in its place */
+window.addEventListener("beforeprint",function(){ document.querySelectorAll("textarea").forEach(function(t){ var d=document.createElement("div"); d.className="ponly"; d.textContent=t.value; t.insertAdjacentElement("afterend",d); }); });
+window.addEventListener("afterprint",function(){ document.querySelectorAll(".ponly").forEach(function(d){ d.remove(); }); document.body.classList.remove("one"); });
 
 /* ---------- Backup ---------- */
+var BKEY=KEY+"_backup";
+function backupLine(){ var d=""; try{ d=day(localStorage.getItem(BKEY)); }catch(e){} return d?"Last backup from this device: "+fmt(parseYMD(d))+".":"No backup from this device yet."; }
+function backedUp(){ try{ localStorage.setItem(BKEY,ymd(new Date())); }catch(e){} $("lastBackup").textContent=backupLine(); }
 function exportData(){
   try{
-    var name="benefits-backup-"+ymd(new Date())+".json", json=JSON.stringify({app:APP_ID,version:1,exported:new Date().toISOString(),data:S},null,2);
+    var name="military-benefits-backup-"+ymd(new Date())+".json", json=JSON.stringify({app:APP_ID,version:1,exported:new Date().toISOString(),data:S},null,2);
     if(navigator.standalone===true&&navigator.canShare){ /* the installed iPhone app saves through the share sheet */
       var f=new File([json],name,{type:"application/json"});
-      if(navigator.canShare({files:[f]})){ navigator.share({files:[f]}).then(function(){ toast("Backup shared. Keep it somewhere private."); },function(){}); return; }
+      if(navigator.canShare({files:[f]})){ navigator.share({files:[f]}).then(function(){ backedUp(); toast("Backup shared. Keep it somewhere private."); },function(){}); return; }
     }
     var url=URL.createObjectURL(new Blob([json],{type:"application/json"})), a=document.createElement("a");
     a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },1500);
-    toast("Exported "+name+". Keep it somewhere private.");
+    backedUp(); toast("Exported "+name+". Keep it somewhere private.");
   }catch(e){ toast("This browser blocked the export. Open the saved file in a desktop browser and try again."); }
 }
+var waiting=null;
+function impMsg(kind,t,ask){ var m=$("impMsg"); m.className="callout"+(kind?" "+kind:""); m.textContent=t; m.hidden=false;
+  if(ask){ var row=document.createElement("div"); row.className="row"; row.innerHTML='<button class="btn" type="button" data-act="imp-yes">Replace it</button><button class="btn ghost" type="button" data-act="imp-no">Keep what\'s here</button>'; m.appendChild(row); }
+  reveal(m); m.focus(); }
+function restore(d){ dropped=0; S=clean(d); var lost=dropped; redraw(); impMsg(lost?"amber":"green","Backup restored."+(lost?" "+lost+(lost===1?" entry was":" entries were")+" left out because "+(lost===1?"it":"they")+" looked like an ID or account number.":"")); }
 $("impFile").addEventListener("change",function(){
   var f=this.files[0]; this.value=""; if(!f) return; var r=new FileReader();
-  r.onload=function(){ try{ var d=JSON.parse(r.result); if(!d||d.app!==APP_ID||!d.data) throw 0; S=clean(d.data); redraw(); toast("Backup restored."); }catch(e){ toast("That isn't a backup from this page. Nothing changed."); } };
+  r.onerror=function(){ impMsg("red","That file couldn't be opened. Nothing changed."); };
+  r.onload=function(){
+    var d=null; try{ d=JSON.parse(r.result); }catch(e){}
+    if(!d||d.app!==APP_ID||!d.data||typeof d.data!=="object"||!Object.keys(d.data).length){ impMsg("red","That isn't a backup from this page. Nothing changed."); return; }
+    if(isBlank()||S.sample){ restore(d.data); return; }
+    waiting=d.data; var when=day(String(d.exported||"").slice(0,10));
+    impMsg("amber","Replace what's on the page now with the backup"+(when?" from "+fmt(parseYMD(when)):"")+"? Export first if you want to keep it.",true);
+  };
   r.readAsText(f);
 });
 
 /* ---------- Start ---------- */
 $("ratingSel").innerHTML='<option value="">Work it out from my conditions</option>'+pctOpts(null);
-$("gloss").innerHTML=GLOSSARY.map(function(g){ return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'; }).join("");
-if(!canSave) $("noSave").style.display="block";
+$("gloss").innerHTML=GLOSSARY.slice().sort(function(a,b){ return a[0].toLowerCase()<b[0].toLowerCase()?-1:1; }).map(function(g){ return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'; }).join("");
+if(!canSave) $("noSave").hidden=false;
 if(isBlank()) $("readMe").open=true;
-drawRates(); drawInstall(); drawLists(); refresh(); go("dashboard");
+drawRates(); drawInstall(); drawLists(); refresh(); dress(); show(known(location.hash.slice(1))?location.hash.slice(1):"dashboard",false);
 </script>
 </body>
 </html>

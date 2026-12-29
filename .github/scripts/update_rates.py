@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reads the public rate tables on VA.gov and writes them to rates.json.
 
-Benefits Command Center, by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0.
+Military Benefits Command Center, by Jeffrey McConnell, SFC (Retired), US Army. CC BY 4.0.
 Standard library only. If anything on a page isn't what this expects, it stops and leaves rates.json alone.
 Usage: python3 update_rates.py rates.json [folder with saved pages, for testing]
 """
@@ -180,10 +180,12 @@ def main(target, folder=None):
             need(a[k] is not None, "no figure for " + k)
             need(b[k] * 0.97 <= a[k] <= b[k] * 1.15, "%s went from %s to %s, which is too big a jump to trust" % (k, b[k], a[k]))
     need(new["effective"] >= old["effective"] and new["deaEffective"] >= old["deaEffective"], "VA.gov shows an older date than the file")
+    # One exception: a law signed Dec 28, 2026 raises DIC by about 1 point more, back to Dec 1, 2026, so VA may post it under the same date.
+    law = {".dic": (1775.0, 1780.0)} if new["effective"] == "2026-12-01" else {}
     # VA only changes these amounts together with the date, so a new amount under an old date is most likely a misread page.
     for k in b:
         dated = "deaEffective" if k == ".dea" else "effective"
-        need(k[1:] in ("effective", "deaEffective", "checked") or a[k] == b[k] or new[dated] > old[dated], "%s went from %s to %s but VA's date didn't change" % (k, b[k], a[k]))
+        need(k[1:] in ("effective", "deaEffective", "checked") or a[k] == b[k] or new[dated] > old[dated] or (k in law and law[k][0] <= a[k] <= law[k][1]), "%s went from %s to %s but VA's date didn't change" % (k, b[k], a[k]))
     same = {**new, "checked": ""} == {**old, "checked": ""}
     today = datetime.date.today()
     # Same figures: only refresh the "checked" date, about once a month, so the history stays short.
