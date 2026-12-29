@@ -15,6 +15,11 @@ A free, unofficial dashboard for keeping a veteran's VA benefits, family informa
 2. Open the downloaded file in a desktop browser.
 3. Fill in the My Info tab. Everything else updates from it.
 
+**Put it on your phone like an app**
+1. Open https://asianguy-based.github.io/benefits-command-center-template/ in Safari on an iPhone or iPad, or in Chrome on Android.
+2. Open **New to this? Read me first** and press the install button for your phone.
+3. Add your info in the app. It stays on that phone. An iPhone app keeps its own info apart from Safari, so bring over anything you already entered with an export and import.
+
 **Have an AI build your own**
 1. Copy everything in [benefits-dashboard-prompt.txt](benefits-dashboard-prompt.txt).
 2. Paste it into an AI chat and answer its questions.
@@ -27,6 +32,7 @@ Dashboard, rating simulator, SMC planner, action tracker, meds and secondary con
 ## What's new
 
 **December 29, 2026**
+- You can install the dashboard as an app on iPhone, iPad and Android.
 - The VA figures and their **Update VA figures** button are now inside **New to this? Read me first** on the Dashboard, and the footer is simpler.
 
 **December 28, 2026**

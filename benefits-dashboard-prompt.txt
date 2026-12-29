@@ -53,6 +53,7 @@ Navy (#14202e) header and tab bar, brass (#b08d3f) accents, white cards on pale 
 HOW IT WORKS
 - Plain HTML, CSS and JavaScript in one file. No libraries, web fonts or trackers. The update button is the only network request. Everything else works offline.
 - Save to localStorage as I type, with a unique key prefix. If saving is blocked, keep working and tell me.
+- Don't add an "install as an app" button. Phones only install pages from a web address, and my file has my answers in it, so tell me not to post it online. The blank version at https://asianguy-based.github.io/benefits-command-center-template/ can be installed instead.
 - Export everything to a dated JSON file, and import it back. Check an imported file before using it. Remind me the backup is plain text and private.
 - My answers will be inside the file you build, so tell me not to share that file. Add an "Erase everything" button that leaves the page blank and doesn't bring my answers back.
 - Treat everything I type as text, never as HTML.
