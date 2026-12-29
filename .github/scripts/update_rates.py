@@ -135,7 +135,7 @@ def read(pages):
                     out.setdefault("dic", number(cell))
             elif "children who are under 18" in label:
                 out.setdefault("dicChild", number(cell))
-    m = re.search(r"added monthly amount:\s*\$([\d,.]*\d)", dic.text)
+    m = re.search(r"added monthly amount:\s*\$([\d,.]*\d)\s*for up to 2 years", dic.text)
     need(m, "no transitional benefit on the DIC page")
     out["dicFirstTwoYears"] = number(m.group(1))
     m = re.search(r"Full-time enrollment:\s*\$([\d,.]*\d)", dea.text)
@@ -180,6 +180,10 @@ def main(target, folder=None):
             need(a[k] is not None, "no figure for " + k)
             need(b[k] * 0.97 <= a[k] <= b[k] * 1.15, "%s went from %s to %s, which is too big a jump to trust" % (k, b[k], a[k]))
     need(new["effective"] >= old["effective"] and new["deaEffective"] >= old["deaEffective"], "VA.gov shows an older date than the file")
+    # VA only changes these amounts together with the date, so a new amount under an old date is most likely a misread page.
+    for k in b:
+        dated = "deaEffective" if k == ".dea" else "effective"
+        need(k[1:] in ("effective", "deaEffective", "checked") or a[k] == b[k] or new[dated] > old[dated], "%s went from %s to %s but VA's date didn't change" % (k, b[k], a[k]))
     same = {**new, "checked": ""} == {**old, "checked": ""}
     today = datetime.date.today()
     # Same figures: only refresh the "checked" date, about once a month, so the history stays short.
