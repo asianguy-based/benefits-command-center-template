@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- This rule stops the page from contacting any server. What you type stays in your browser. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<!-- This rule lets the page contact one place only: the public file of VA figures that the "Update VA figures" button downloads.
+     The page asks for that file and sends nothing you typed. What you type stays in your browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://raw.githubusercontent.com/asianguy-based/benefits-command-center-template/; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Benefits Command Center (blank template)</title>
 <meta name="description" content="A blank, unofficial template for keeping a veteran's VA benefits, family information and key dates in one place.">
 <meta name="theme-color" content="#14202e">
@@ -31,7 +32,7 @@
   other government agency. Informational only. An accredited representative (VSO) can confirm what
   applies to you, at no cost.
 
-  To update it each year: change the RATES block near the top of the script.
+  To update it each year: press "Update VA figures" on the Dashboard. Or change the RATES block near the top of the script.
 -->
 <style>
   :root{
@@ -156,12 +157,20 @@
 <main class="wrap">
   <noscript><div class="callout red">This page needs JavaScript. If you are looking at a preview, save the file and open it in a web browser.</div></noscript>
   <div class="callout red" id="noSave" style="display:none">This browser isn't letting the page save. Export a backup before you close it, or save the file and open it in a desktop browser.</div>
-  <div class="callout amber" id="staleRates" style="display:none"></div>
+  <div class="callout amber" id="staleRates" style="display:none"><span id="staleText"></span> <button class="btn" type="button" data-act="rates" style="margin-top:8px">Update VA figures</button></div>
 
   <!-- DASHBOARD -->
   <div class="view" id="v-dashboard">
     <div class="lead">Where things stand</div>
     <p class="note">What the veteran receives, what the family may be entitled to, and what to look into next. Built so anyone in the family can pick it up.</p>
+    <section class="card" id="rateCard" style="padding:14px 18px">
+      <div class="row" style="margin-top:0;justify-content:space-between;align-items:center">
+        <div style="flex:1 1 300px"><div class="k">VA figures on this page</div><div id="rateDates" style="font-size:14px;margin-top:4px"></div></div>
+        <button class="btn" type="button" data-act="rates">Update VA figures</button>
+      </div>
+      <div class="callout" id="rateMsg" role="status" style="display:none;margin:12px 0 0"></div>
+      <p class="note" style="margin:8px 0 0">Downloads the latest public rates. Nothing you typed is sent or changed. VA's own tables: <span id="rateLinks"></span>.</p>
+    </section>
     <details id="readMe">
       <summary>New to this? Read me first</summary>
       <p style="font-size:14px">Start on <b>My Info</b>. Add your ratings, dependents and dates, and the other tabs fill in. Not ready? Load the sample there to look around, then clear it.</p>
@@ -434,14 +443,16 @@
 "use strict";
 
 /* =====================================================================================
-   RATES: the one block to update.
+   RATES: the figures this copy starts with.
    VA changes these every December 1. The Chapter 35 rate changes every October 1.
-   Copy the new numbers from the pages listed under "sources", then change the dates.
+   The "Update VA figures" button replaces them with newer ones from RATES_URL.
+   To do it by hand, copy the new numbers from the pages listed under SOURCES, then change the dates.
    ===================================================================================== */
+var RATES_URL = "https://raw.githubusercontent.com/asianguy-based/benefits-command-center-template/main/rates.json";
 var RATES = {
-  effective: "2026-12-01",      /* the date these VA rates started */
-  nextChange: "2027-12-01",     /* the page shows a reminder from this date on */
-  checked: "December 27, 2026", /* when someone last compared them with VA.gov */
+  effective: "2026-12-01",      /* the date these VA rates started. A reminder shows one year later */
+  deaEffective: "2026-10-01",   /* the same for Chapter 35 */
+  checked: "2026-12-28",        /* when they were last compared with VA.gov */
 
   /* Monthly pay. Columns are ratings:   30%      40%      50%      60%      70%      80%      90%      100% */
   low: {10:186.92, 20:369.50},
@@ -474,16 +485,15 @@ var RATES = {
   /* Survivors: DIC for a spouse */
   dic: 1760.53, dicChild: 436.15, dicEightYear: 373.84, dicFirstTwoYears: 371.00,
 
-  /* Chapter 35, full-time college. Effective October 1, 2026. */
-  dea: 1621.00, deaEffective: "October 1, 2026",
-
-  sources: [
-    "https://www.va.gov/disability/compensation-rates/veteran-rates/",
-    "https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/",
-    "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/survivor-rates/",
-    "https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/rates/"
-  ]
+  /* Chapter 35, full-time college */
+  dea: 1621.00
 };
+var SOURCES = [
+  "https://www.va.gov/disability/compensation-rates/veteran-rates/",
+  "https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/",
+  "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/survivor-rates/",
+  "https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/rates/"
+];
 
 /* Starter to-do list: [id, priority, action, why, form or office] */
 var STARTERS = [
@@ -505,7 +515,7 @@ var STARTERS = [
 
 /* Federal programs: [name, what it does, who it's generally for, link] */
 var PROGRAMS = [
-  ["Chapter 35 (DEA)","About "+money(RATES.dea)+" a month for full-time college, from "+RATES.deaEffective+".","Spouse and children of a P&T veteran","https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/"],
+  ["Chapter 35 (DEA)",function(){ return "About "+money(RATES.dea)+" a month for full-time college, from "+fmt(parseYMD(RATES.deaEffective))+"."; },"Spouse and children of a P&T veteran","https://www.va.gov/family-and-caregiver-benefits/education-and-careers/dependents-education-assistance/"],
   ["Dependents on the award","More monthly pay for a spouse, children and dependent parents. A child permanently disabled before 18 can stay on for life.","Combined rating of 30% or higher","https://www.va.gov/manage-dependents/"],
   ["CHAMPVA","Health coverage for the family.","Family of a P&T veteran, if they can't get TRICARE","https://www.va.gov/family-and-caregiver-benefits/health-and-disability/champva/"],
   ["TDIU","Pays at the 100% rate when service-connected conditions prevent steady work.","One condition at 60%, or 70% combined with one at 40%","https://www.va.gov/disability/eligibility/special-claims/unemployability/"],
@@ -664,6 +674,55 @@ function smcS(tdiuId){
   return best;
 }
 
+/* ---------- VA figures: the built-in ones, or newer ones the button downloaded ---------- */
+var RKEY=KEY+"_rates", BUILTIN=RATES;
+/* Copies only the figures this page knows. Returns null if any is missing, isn't a number, or is far from what it should be. */
+function cleanRates(d){
+  function walk(t,v){
+    if(typeof t==="number"){ if(typeof v!=="number"||!isFinite(v)||v<t*0.9||v>t*3) throw 0; return Math.round(v*100)/100; }
+    if(typeof t==="string"){ if(!day(v)) throw 0; return v; }
+    if(!v||typeof v!=="object") throw 0;
+    if(Array.isArray(t)){ if(!Array.isArray(v)||v.length!==t.length) throw 0; return t.map(function(x,i){ return walk(x,v[i]); }); }
+    var o={}; Object.keys(t).forEach(function(k){ if(!Object.prototype.hasOwnProperty.call(v,k)) throw 0; o[k]=walk(t[k],v[k]); }); return o;
+  }
+  try{ var r=walk(BUILTIN,d); return days(parseYMD(r.checked))>1?null:r; }catch(e){ return null; }
+}
+/* Newer means neither set of figures goes back in time */
+function newer(a,b){ return a.effective>=b.effective&&a.deaEffective>=b.deaEffective&&(a.effective>b.effective||a.deaEffective>b.deaEffective||a.checked>b.checked); }
+try{ var kept=cleanRates(JSON.parse(localStorage.getItem(RKEY)||"null")); if(kept&&newer(kept,RATES)) RATES=kept; }catch(e){}
+function overdue(){ var o=[]; if(today()>=plusYears(RATES.effective,1)) o.push("VA pay"); if(today()>=plusYears(RATES.deaEffective,1)) o.push("Chapter 35"); return o; }
+function drawRates(){
+  var o=overdue(), links=SOURCES.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+["disability pay","SMC","DIC","Chapter 35"][i]+'</a>'; }).join(", ");
+  $("rateDates").innerHTML='VA pay took effect <b>'+fmt(parseYMD(RATES.effective))+'</b>. Chapter 35 took effect <b>'+fmt(parseYMD(RATES.deaEffective))+'</b>. Last compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'.';
+  $("rateLinks").innerHTML=links;
+  $("rateNote").innerHTML='VA rates effective '+fmt(parseYMD(RATES.effective))+', compared with VA.gov on '+fmt(parseYMD(RATES.checked))+'. They change every December, and Chapter 35 every October. Sources: '+links+'.';
+  $("staleRates").style.display=o.length?"block":"none";
+  $("staleText").textContent=o.length?"The "+o.join(" and ")+" figures here are more than a year old, so VA has likely changed them.":"";
+  $("progRows").innerHTML=PROGRAMS.map(function(p){ return '<tr><td><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(p[0])+'</b></a></td><td>'+esc(typeof p[1]==="function"?p[1]():p[1])+'</td><td class="note">'+esc(p[2])+'</td></tr>'; }).join("");
+}
+function rateMsg(kind,t){ var m=$("rateMsg"); m.className="callout"+(kind?" "+kind:""); m.textContent=t; m.style.display="block"; }
+var busy=false;
+function updateRates(){
+  if(busy) return; busy=true; go("dashboard"); rateMsg("","Checking for newer figures…");
+  var had=fmt(parseYMD(RATES.effective)), stop=typeof AbortController==="function"?new AbortController():null, timer=setTimeout(function(){ if(stop) stop.abort(); },15000);
+  function fail(why){ rateMsg("amber",why+" Nothing changed. This page still uses the VA pay that took effect "+had+". Try again later, or compare with VA's tables below."); }
+  Promise.resolve().then(function(){ return fetch(RATES_URL,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:stop?stop.signal:undefined}); })
+    .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+    .then(function(t){
+      var d=null; try{ d=t.length<20000?cleanRates(JSON.parse(t)):null; }catch(e){}
+      if(!d){ fail("The figures that came back didn't look right, so they weren't used."); return; }
+      var changed=d.effective>RATES.effective||d.deaEffective>RATES.deaEffective||JSON.stringify(Object.assign({},d,{checked:""}))!==JSON.stringify(Object.assign({},cleanRates(RATES),{checked:""})), use=newer(d,RATES), saved=true;
+      if(use){ RATES=d; try{ localStorage.setItem(RKEY,JSON.stringify(d)); }catch(e){ saved=false; } refresh(); drawMilestones(); }
+      var o=overdue(), took="VA pay took effect "+fmt(parseYMD(RATES.effective))+", and Chapter 35 took effect "+fmt(parseYMD(RATES.deaEffective))+".";
+      if(o.length) rateMsg("amber",(use&&changed?"Some figures were updated, but newer ":"Newer ")+o.join(" and ")+" figures aren't available here yet. "+took+" Check VA's tables below, and trust your award letter.");
+      else if(use&&changed) rateMsg("green","Updated. "+took+(num(S.profile.vaPay)?" Your VA amount on My Info stays as you typed it, so change it when your new letter comes.":"")+(saved?"":" This browser can't save them, so press the button again next time."));
+      else rateMsg("green","You have the latest figures. "+took);
+      drawRates();
+    })
+    .catch(function(){ fail("Couldn't get the latest figures. You may be offline, or this browser may block it."); })
+    .then(function(){ clearTimeout(timer); busy=false; });
+}
+
 /* ---------- Milestones ---------- */
 /* One year from the date of death, or null when no date (or a future one) is entered */
 function dicDeadline(){ var p=S.contacts.passed; return p&&days(parseYMD(p))<=0?plusYears(p,1):null; }
@@ -671,7 +730,7 @@ function milestones(){
   var out=[], t=today(), h=S.profile.health;
   function add(id,date,title,todo,keepUntil){ if(!date) return; if(days(date)<-365 && !(keepUntil&&days(keepUntil)>0)) return; out.push({id:id,date:date,title:title,todo:todo}); }
   function yearly(id,m,d,title,todo){ var x=new Date(t.getFullYear(),m,d); if(x<t) x=new Date(t.getFullYear()+1,m,d); out.push({id:id,date:x,title:title,todo:todo,yearly:true}); }
-  yearly("m-cola",11,1,"VA rates change","Compare the new amount with VA.gov or your next letter, then update the RATES block in this file.");
+  yearly("m-cola",11,1,"VA rates change","Compare the new amount with VA.gov or your next letter, then press Update VA figures on the Dashboard.");
   if(S.profile.since){ var sd=parseYMD(S.profile.since); yearly("m-review",sd.getMonth(),sd.getDate(),"Yearly family review","Go through this page together: dependents, health coverage, contacts and papers. Export a fresh backup."); }
   else yearly("m-review",0,15,"Yearly family review","Go through this page together: dependents, health coverage, contacts and papers. Export a fresh backup.");
   if(S.profile.since){
@@ -848,6 +907,7 @@ document.addEventListener("click",function(ev){
   else if(a==="sim-reset"){ sim={}; drawSim(); }
   else if(a==="sample"){ if(isBlank()||twice(b,"Replace what's here? Tap again")){ S=clean(sampleState()); redraw(); toast("Sample loaded. Every name and rating in it is made up."); } }
   else if(a==="clear"){ if(twice(b,"Erase everything? Tap again")){ S=blank(); redraw(); toast("Cleared."); } }
+  else if(a==="rates") updateRates();
   else if(a==="export") exportData();
   else if(a==="import") $("impFile").click();
 });
@@ -871,13 +931,10 @@ $("impFile").addEventListener("change",function(){
 
 /* ---------- Start ---------- */
 $("ratingSel").innerHTML='<option value="">Work it out from my conditions</option>'+pctOpts(null);
-$("progRows").innerHTML=PROGRAMS.map(function(p){ return '<tr><td><a href="'+esc(p[3])+'" target="_blank" rel="noopener noreferrer"><b>'+esc(p[0])+'</b></a></td><td>'+esc(p[1])+'</td><td class="note">'+esc(p[2])+'</td></tr>'; }).join("");
 $("gloss").innerHTML=GLOSSARY.map(function(g){ return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'; }).join("");
-$("rateNote").innerHTML='VA rates effective '+fmt(parseYMD(RATES.effective))+', compared with VA.gov on '+esc(RATES.checked)+'. They change every December, and Chapter 35 every October. Sources: '+RATES.sources.map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+["disability pay","SMC","DIC","Chapter 35"][i]+'</a>'; }).join(", ")+'.';
-if(today()>=parseYMD(RATES.nextChange)){ $("staleRates").style.display="block"; $("staleRates").textContent="The rates in this file are from "+fmt(parseYMD(RATES.effective))+" and are out of date. Use your award letter, or update the RATES block."; }
 if(!canSave) $("noSave").style.display="block";
 if(isBlank()) $("readMe").open=true;
-drawLists(); refresh(); go("dashboard");
+drawRates(); drawLists(); refresh(); go("dashboard");
 </script>
 </body>
 </html>

@@ -26,11 +26,13 @@ Dashboard, rating simulator, SMC planner, action tracker, meds and secondary con
 
 ## What's new
 
-**December 28, 2026**, both suggested by readers on Reddit:
+**December 28, 2026**
+- The Dashboard has an **Update VA figures** button. It refreshes every rate on the page at once: disability pay, dependents, SMC, DIC and Chapter 35. If the rates are more than a year old, a reminder shows at the top of every tab.
+- The next two were suggested by readers on Reddit.
 - The family page has a one-year clock for filing a DIC claim, so survivors don't lose back pay.
 - Ratings show the total before and after VA rounding, like "48% rounds up to 50%". The math was already rounding, but it wasn't easy to see.
 
-Already using an older copy? Export a backup from it, download the new template, and import the backup there.
+Already using an older copy? Export a backup from it, download the new template, and import the backup there. Copies from before this date don't have the button.
 
 ## Keep it private
 
@@ -40,7 +42,11 @@ Already using an older copy? Export a backup from it, download the new template,
 
 ## Rates
 
-VA rates are the ones effective December 1, 2026, compared with VA.gov on December 27, 2026. They change every December, and Chapter 35 changes every October. To update them, edit the `RATES` block near the top of the script in the template.
+VA pay rates change every December 1, and Chapter 35 changes every October 1. Press **Update VA figures** on the Dashboard to get the latest ones.
+
+- The button downloads [rates.json](rates.json) from this page, because VA.gov doesn't let other pages read its tables directly. It sends nothing you typed and doesn't change your entries.
+- The file has the rates effective December 1, 2026, and Chapter 35 from October 1, 2026, compared with VA.gov on December 28, 2026.
+- After a yearly change there can be a wait before the new rates are here. The dashboard says so and links to VA's own tables. If your award letter shows a different amount, trust the letter.
 
 ## Share it, with credit
 
